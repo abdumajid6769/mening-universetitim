@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "siteName": "O‘zbekiston Prezidenti profili",
+    "description": "O‘zbekiston Prezidenti tarjimai holi, faoliyati, prezidentlik davri va hujjatlashtirilgan suv islohotlariga bag‘ishlangan mustaqil axborot platformasi."
+  },
+  "brand": {
+    "name": "O‘zbekiston",
+    "descriptor": "Prezident profili"
+  },
+  "nav": {
+    "label": "Asosiy navigatsiya",
+    "footerLabel": "Sahifa oxiridagi navigatsiya",
+    "language": "Tilni tanlash",
+    "open": "Menyuni ochish",
+    "close": "Menyuni yopish",
+    "skip": "Asosiy mazmunga o‘tish",
+    "home": "Bosh sahifa"
+  },
+  "home": {
+    "eyebrow": "O‘zbekiston Respublikasi",
+    "firstName": "Shavkat Miromonovich",
+    "lastName": "Mirziyoyev",
+    "office": "O‘zbekiston Respublikasi Prezidenti",
+    "description": "Prezidentning tarjimai holi, davlat xizmatidagi faoliyati va O‘zbekistonning suv siyosati bilan birlamchi manbalar orqali tanishing.",
+    "browse": "Profil bilan tanishish",
+    "sourceAction": "Manbalarni ko‘rish",
+    "portraitAlt": "Shavkat Mirziyoyev O‘zbekiston bayrog‘i yonida",
+    "portraitLabel": "Prezident portreti",
+    "sectionsTitle": "Profil bo‘limlari",
+    "sectionsIntro": "Tarjimai hol, davlat xizmati, prezidentlik davri va suv siyosati."
+  },
+  "sections": {
+    "biography": {
+      "title": "Tarjimai hol",
+      "description": "Hayoti va ta’limi haqida ma’lumotlar.",
+      "status": "Tarjimai hol bo‘limi tayyorlanmoqda. E’lon qilingan tarjimai hol bilan quyidagi manbada tanishish mumkin."
+    },
+    "career": {
+      "title": "Davlat xizmati",
+      "description": "Kasbiy faoliyati va davlat lavozimlari.",
+      "status": "Faoliyat bo‘limi tayyorlanmoqda. Kasbiy faoliyat va lavozimlar haqida e’lon qilingan tarjimai holda ma’lumot berilgan."
+    },
+    "timeline": {
+      "title": "Prezidentlik davri",
+      "description": "Prezidentlik davridagi voqealar xronologiyasi.",
+      "status": "Prezidentlik davri xronologiyasi tayyorlanmoqda. E’lon qilingan voqealar va xabarlarni Prezident veb-saytida ko‘rish mumkin."
+    },
+    "water-reforms": {
+      "title": "Prezident va suv islohotlari",
+      "description": "Shavkat Mirziyoyevning rasmiy tarjimayi holi va O‘zbekistonda 2016–2026-yillardagi suv siyosati, qarorlar, maqsadlar hamda e’lon qilingan natijalar.",
+      "status": "Suv islohotlari bo‘limi tayyorlanmoqda. E’lon qilingan huquqiy hujjatlar bilan qonunchilik bazasida tanishish mumkin."
+    },
+    "documents": {
+      "title": "Davlat hujjatlari",
+      "description": "Suv siyosatiga oid qonunchilik va birlamchi hujjatlar.",
+      "status": "Hujjatlar to‘plami tayyorlanmoqda. E’lon qilingan huquqiy hujjatlarni milliy qonunchilik bazasidan topish mumkin."
+    },
+    "statistics": {
+      "title": "Statistika",
+      "description": "Manbalari ko‘rsatilgan suv sohasiga oid ko‘rsatkichlar.",
+      "status": "Tekshirilgan statistik qatorlar jamlanganidan so‘ng shu bo‘limda e’lon qilinadi."
+    },
+    "sources": {
+      "title": "Manbalar",
+      "description": "Birlamchi manbalar va portret muallifi.",
+      "status": ""
+    }
+  },
+  "references": {
+    "heading": "Birlamchi manbalar",
+    "biography": "Prezidentning tarjimai holi",
+    "presidency": "Prezident veb-sayti",
+    "legislation": "Milliy qonunchilik bazasi",
+    "portraitHeading": "Portret muallifi",
+    "portraitCredit": "O‘zbekiston Respublikasi Prezidenti Matbuot xizmati / president.uz. Rasm sahifada qirqilgan holda ko‘rsatiladi.",
+    "portraitFile": "Portretning asl fayli",
+    "license": "CC BY-SA 4.0"
+  },
+  "detail": {
+    "breadcrumb": "Sahifa yo‘li",
+    "collection": "To‘plam holati",
+    "related": "Bog‘liq bo‘limlar"
+  },
+  "footer": {
+    "description": "O‘zbekiston prezidentligi va suv siyosatiga bag‘ishlangan mustaqil axborot platformasi.",
+    "sections": "Bo‘limlar",
+    "references": "Ma’lumotnomalar",
+    "disclaimer": "Davlat idoralariga aloqador bo‘lmagan mustaqil axborot loyihasi."
+  }
+}

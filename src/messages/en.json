@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "siteName": "Uzbekistan Presidential Profile",
+    "description": "An independent information platform for the presidential biography, career, timeline and documented water reforms of Uzbekistan."
+  },
+  "brand": {
+    "name": "Uzbekistan",
+    "descriptor": "Presidential profile"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "footerLabel": "Footer navigation",
+    "language": "Choose language",
+    "open": "Open menu",
+    "close": "Close menu",
+    "skip": "Skip to content",
+    "home": "Overview"
+  },
+  "home": {
+    "eyebrow": "Republic of Uzbekistan",
+    "firstName": "Shavkat Miromonovich",
+    "lastName": "Mirziyoyev",
+    "office": "President of the Republic of Uzbekistan",
+    "description": "Explore the presidential biography, public service, and water policy of Uzbekistan through primary sources.",
+    "browse": "Explore the profile",
+    "sourceAction": "View sources",
+    "portraitAlt": "Shavkat Mirziyoyev beside the flag of Uzbekistan",
+    "portraitLabel": "Presidential portrait",
+    "sectionsTitle": "Explore the profile",
+    "sectionsIntro": "Biography, public service, the presidency and water policy."
+  },
+  "sections": {
+    "biography": {
+      "title": "Biography",
+      "description": "Personal background and education.",
+      "status": "The biography collection is being prepared. Consult the published biography through the source below."
+    },
+    "career": {
+      "title": "Public service",
+      "description": "Professional career and public appointments.",
+      "status": "The career collection is being prepared. Consult the published biography for career and appointment information."
+    },
+    "timeline": {
+      "title": "Presidential timeline",
+      "description": "A chronology of the presidency.",
+      "status": "The presidential timeline is being prepared. Consult the presidential website for published events and releases."
+    },
+    "water-reforms": {
+      "title": "Water reforms",
+      "description": "Water policy and documented reform measures.",
+      "status": "The water reform collection is being prepared. Consult the legislation database for published legal acts."
+    },
+    "documents": {
+      "title": "Government documents",
+      "description": "Legislation and primary documents related to water policy.",
+      "status": "The document collection is being prepared. Consult the national legislation database for published legal acts."
+    },
+    "statistics": {
+      "title": "Statistics",
+      "description": "Water indicators with traceable sources.",
+      "status": "Verified statistical series will appear here once they have been compiled."
+    },
+    "sources": {
+      "title": "Sources",
+      "description": "Primary references and image attribution.",
+      "status": ""
+    }
+  },
+  "references": {
+    "heading": "Primary references",
+    "biography": "Presidential biography",
+    "presidency": "Presidential website",
+    "legislation": "National legislation database",
+    "portraitHeading": "Portrait attribution",
+    "portraitCredit": "Press Service of the President of the Republic of Uzbekistan / president.uz. The image is cropped for display.",
+    "portraitFile": "Original portrait file",
+    "license": "CC BY-SA 4.0"
+  },
+  "detail": {
+    "breadcrumb": "Breadcrumb",
+    "collection": "Collection status",
+    "related": "Related collections"
+  },
+  "footer": {
+    "description": "An independent information platform on the presidency and water policy of Uzbekistan.",
+    "sections": "Explore",
+    "references": "References",
+    "disclaimer": "Independent informational project. No government affiliation."
+  }
+}
