@@ -492,7 +492,7 @@ footer { background: #102f32; }
 .history-archive .section-heading h3 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.2rem); }
 .history-archive .chapter-card h4 { margin: 0 0 .55rem; font-size: 1.15rem; }
 .history-archive .chapter-card p { flex: none; }
-.history-archive .chapter-card > a { margin-top: auto; }
+.history-archive-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .history-archive-gallery img { height: auto; object-fit: contain; background: #ecece5; }
 .future-division { scroll-margin-top: 7rem; }
 .chapter-future { background: #eaf0ef; }
