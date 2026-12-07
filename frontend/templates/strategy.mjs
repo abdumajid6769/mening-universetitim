@@ -1,28 +1,12 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-
-const read = (name) => JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8"));
-const documents = read("strategy-documents.json");
-const catalogues = new Map([
-  ["pf-21", read("strategy-goals-pf21.json")],
-  ["pf-60", read("strategy-goals-pf60.json")],
-]);
-const goalEvidence = read("strategy-evidence.json");
-const output = new URL("../strategiya/", import.meta.url);
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 })[char]);
 const link = (url, label) => `<a href="${escape(url)}">${escape(label)}</a>`;
 const textLink = (url, text) => url + "#:~:text=" + encodeURIComponent(text).replace(/-/g, "%2D");
-const goalFile = (number) => `maqsad-${String(number).padStart(2, "0")}.html`;
-const documentFile = (document) => `${document.id}/index.html`;
+export const goalFile = (number) => `maqsad-${String(number).padStart(2, "0")}.html`;
+export const documentFile = (document) => `${document.id}/index.html`;
 const interpretation = "Natijalar e’lon qilingan davrga tegishli. Yakuniy ijro holati rasmiy tasdiq asosida ko‘rsatiladi.";
 const noEvidence = "Bu maqsadning ijrosi bo‘yicha katalogga kiritilgan ochiq tasdiq hozircha yo‘q.";
-
-function write(file, html) {
-  const target = new URL(file, output);
-  mkdirSync(new URL(".", target), { recursive: true });
-  writeFileSync(target, html.replace(/^[ \t]+$/gm, ""));
-}
 
 function page(title, description, content, { nested = false, catalogue = false } = {}) {
   const base = nested ? "../../" : "../";
@@ -112,8 +96,7 @@ function planRecord([period, title, details, owner], document) {
   return record(period, title, `<p>${escape(details)}</p><p><strong>Mas’ul</strong> · ${escape(owner)}</p>`, link(document.source, document.sourceLabel ?? document.code));
 }
 
-function documentPage(document) {
-  const data = catalogues.get(document.id);
+export function documentPage(document, data) {
   const links = [];
   const blocks = [];
   if (data) {
@@ -170,8 +153,7 @@ const taskSources = {
   "PF-27": "https://www.lex.uz/acts/-6396146",
 };
 
-function goalPage(document, goal, direction) {
-  const evidence = goalEvidence[document.id]?.[goal.number];
+export function goalPage(document, goal, direction, evidence) {
   const official = textLink(document.source, goal.title);
   const title = `${goal.number}-maqsad. ${goal.title}`;
   const hasIndicators = Boolean(goal.indicators?.length || goal.note);
@@ -225,7 +207,7 @@ function goalCatalogue(entries, localCode) {
   return block("maqsadlar", "Maqsadlar katalogi", `${controls}\n        ${goalLists}`);
 }
 
-function catalogPage() {
+export function catalogPage(documents, catalogues) {
   const intro = "Davlat va tarmoq strategiyalaridagi maqsadlar, rejalashtirilgan vazifalar va rasmiy manbalarda e’lon qilingan natijalar.";
   const cards = documents.map((document) => `<article class="strategy-card"><span>${escape(document.code)} · ${escape(document.period)}</span><h3>${link(documentFile(document), document.title)}</h3><p>${escape(document.intro)}</p></article>`).join("\n          ");
   return page("Taraqqiyot strategiyasi", intro, [
@@ -237,23 +219,3 @@ function catalogPage() {
     "    </div>",
   ].join("\n"), { catalogue: true });
 }
-
-for (const document of documents) {
-  write(documentFile(document), documentPage(document));
-  const data = catalogues.get(document.id);
-  if (!data) continue;
-  if (data.goals.length !== 100 || data.goals.some((goal, index) => goal.number !== index + 1)) {
-    throw new Error(`Maqsad raqamlari to‘liq emas: ${document.code}`);
-  }
-  const directions = new Map(data.groups.map(({ id, title }) => [id, `${id}. ${title}`]));
-  const allowedTaskSources = document.id === "pf-21" ? ["PF-22"] : ["PF-60", "PF-27"];
-  for (const goal of data.goals) {
-    if (!directions.has(goal.direction)) throw new Error(`Yo‘nalish topilmadi: ${document.code}, ${goal.number}`);
-    if (goal.tasks.some(({ source }) => !allowedTaskSources.includes(source))) {
-      throw new Error(`Maqsadga boshqa strategiyaning dasturi biriktirilgan: ${document.code}, ${goal.number}`);
-    }
-    write(`${document.id}/${goalFile(goal.number)}`, goalPage(document, goal, directions.get(goal.direction)));
-  }
-}
-write("index.html", catalogPage());
-console.log("strategiya/index.html (uz)");

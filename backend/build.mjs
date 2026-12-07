@@ -9,13 +9,15 @@ const locales = [
   ["kk", "Қазақша", "kk.html"],
 ];
 const site = "https://abdumajid6769.github.io/mening-universetitim/";
-const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
-const template = read("template.html");
-const aboutTemplate = read("about-template.html");
+const templates = new URL("../frontend/templates/", import.meta.url);
+const output = new URL("../frontend/public/", import.meta.url);
+const data = new URL("./data/", import.meta.url);
+const template = readFileSync(new URL("template.html", templates), "utf8");
+const aboutTemplate = readFileSync(new URL("about-template.html", templates), "utf8");
 const copy = new Map();
 
 for (const file of ["ui.txt", "stories.txt", "projects.txt", "reforms.txt", "university.txt", "about.txt"]) {
-  for (const line of read(file).trim().split(/\r?\n/)) {
+  for (const line of readFileSync(new URL(file, data), "utf8").trim().split(/\r?\n/)) {
     if (line.startsWith("#")) continue;
     const [key, ...translations] = line.split("|").map((value) => value.trim());
     if (copy.has(key) || translations.length !== locales.length || translations.some((value) => !value)) {
@@ -163,7 +165,7 @@ for (const [index, [lang, , file]] of locales.entries()) {
     aboutFile: about,
   };
   for (const [target, html] of [[file, render(template, fragments)], [about, render(aboutTemplate, aboutFragments)]]) {
-    writeFileSync(new URL("../" + target, import.meta.url), html);
+    writeFileSync(new URL(target, output), html);
     console.log(target + " (" + lang + ")");
   }
 }
