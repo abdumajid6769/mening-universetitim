@@ -41,10 +41,11 @@ const pageLinks = (current, getFile, getUrl) => {
     '<link rel="alternate" hreflang="' + code + '" href="' + getUrl(getFile(home)) + '">');
   alternateLinks.push('<link rel="alternate" hreflang="x-default" href="' + getUrl(getFile(locales[0][2])) + '">');
 
-  const languageLinks = locales.map(([code, name, home]) => {
+  const languageOrder = ["uz", "ru", "en", "kk", "tk", "zh-Hans"];
+  const languageLinks = [...locales].sort(([a], [b]) => languageOrder.indexOf(a) - languageOrder.indexOf(b)).map(([code, name, home]) => {
     const target = getFile(home);
     const active = target === current ? ' aria-current="page"' : "";
-    return '<a lang="' + code + '" hreflang="' + code + '" href="' + target + '"' + active + '>' + escape(name) + '</a>';
+    return '<a class="language-option" lang="' + code + '" hreflang="' + code + '" href="' + target + '"' + active + '>' + escape(name) + '</a>';
   });
 
   return { alternateLinks: alternateLinks.join("\n  "), languageLinks: languageLinks.join("") };

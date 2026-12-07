@@ -300,7 +300,7 @@
   .portal-home .top .brand { font-size: clamp(.95rem, 4vw, 1.2rem); }
   .portal-home .main-nav { gap: .15rem .45rem; }
   .portal-home .main-nav [role="tab"] { padding-inline: .55rem; }
-  .portal-home .language-inner > span { flex-basis: auto; }
+  .portal-home .language-inner > span { flex-basis: 100%; }
   .portal-home .top .university-mark { max-width: 100px; }
   .headline-card:nth-child(n+2) .headline-link { flex-direction: row; }
   .headline-card:nth-child(n+2) .headline-image {

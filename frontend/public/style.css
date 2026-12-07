@@ -197,8 +197,23 @@ footer a { color: #deffeb; }
   padding-block: .45rem;
 }
 .language-inner span { font-size: .86rem; font-weight: 800; margin-inline-end: .35rem; color: var(--muted); }
-.language-inner a { padding: .2rem .55rem; border-radius: .35rem; font-size: .91rem; }
-.language-inner a[aria-current="page"] { background: var(--ink); color: white; }
+.language-inner a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: .2rem .65rem;
+  border: 1px solid #cbd8ce;
+  border-radius: 999px;
+  background: #fff;
+  color: #34505d;
+  font-size: .91rem;
+  text-decoration: none;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.language-inner a:hover { border-color: var(--teal); background: var(--teal); color: #fff; }
+.language-inner a:focus-visible { outline: 3px solid #dfb94d; outline-offset: 2px; }
+.language-inner a[aria-current="page"] { border-color: var(--ink); background: var(--ink); color: white; }
 .hero-copy { max-width: 56rem; }
 .hero-copy h1 { overflow-wrap: anywhere; }
 .hero-copy h1 em { font-size: .78em; }
