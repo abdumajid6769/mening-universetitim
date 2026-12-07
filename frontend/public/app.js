@@ -2,55 +2,75 @@
 
 const mainPanels = [...document.querySelectorAll("[data-main-panel]")];
 const sectionSwitches = [...document.querySelectorAll("[data-section-switch]")];
+const mainTabs = [...document.querySelectorAll('.main-nav [role="tab"]')];
 
-function activateMainPanel(id, updateAddress = true, shouldScroll = true) {
-  for (const panel of mainPanels) panel.hidden = panel.id !== id;
-  for (const control of sectionSwitches) {
-    const selected = control.dataset.sectionSwitch === id;
-    control.setAttribute("aria-pressed", String(selected));
-    if (control.matches('[role="tab"]')) control.setAttribute("aria-selected", String(selected));
+function activateMainPanel(target, { updateAddress = false, scroll = false } = {}) {
+  const chapter = target?.closest("[data-main-panel]");
+  if (!chapter) return false;
+
+  const categories = [...chapter.querySelectorAll("[data-category-panel]")];
+  const activeCategory = target.closest("[data-category-panel]") ?? categories[0];
+  for (const panel of mainPanels) panel.hidden = panel !== chapter;
+  for (const category of categories) category.hidden = category !== activeCategory;
+  for (const link of chapter.querySelectorAll("[data-category-nav] a")) {
+    if (link.hash === "#" + activeCategory.id) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
   }
-  if (updateAddress && location.hash !== "#" + id) history.pushState(null, "", "#" + id);
-  if (shouldScroll) document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  for (const control of sectionSwitches) {
+    const selected = control.dataset.sectionSwitch === chapter.id;
+    if (control.matches('[role="tab"]')) {
+      control.setAttribute("aria-selected", String(selected));
+      control.tabIndex = selected ? 0 : -1;
+    } else {
+      control.setAttribute("aria-pressed", String(selected));
+    }
+  }
+
+  const hash = "#" + target.id;
+  if (updateAddress && location.hash !== hash) history.pushState(null, "", hash);
+  if (scroll) {
+    const destination = target === activeCategory ? chapter : target;
+    destination.scrollIntoView({ block: "start" });
+  }
+  return true;
 }
 
 for (const control of sectionSwitches) {
-  control.addEventListener("click", () => activateMainPanel(control.dataset.sectionSwitch));
+  control.addEventListener("click", () => {
+    activateMainPanel(document.getElementById(control.dataset.sectionSwitch), { updateAddress: true, scroll: true });
+  });
 }
 
-for (const tab of document.querySelectorAll('.main-nav [role="tab"]')) {
+for (const [index, tab] of mainTabs.entries()) {
   tab.addEventListener("keydown", (event) => {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
-    const tabs = [...document.querySelectorAll('.main-nav [role="tab"]')];
-    const index = tabs.indexOf(tab);
-    const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
-    tabs[next].focus();
-    activateMainPanel(tabs[next].dataset.sectionSwitch);
+    const last = mainTabs.length - 1;
+    const next = event.key === "Home" ? 0 : event.key === "End" ? last :
+      (index + (event.key === "ArrowRight" ? 1 : last)) % mainTabs.length;
+    mainTabs[next].focus();
+    mainTabs[next].click();
   });
 }
 
 for (const link of document.querySelectorAll('a[href^="#"]')) {
   link.addEventListener("click", (event) => {
-    const target = document.querySelector(link.getAttribute("href"));
-    const panel = target?.closest("[data-main-panel]");
-    if (!panel) return;
-    event.preventDefault();
-    activateMainPanel(panel.id, false, false);
-    history.pushState(null, "", link.getAttribute("href"));
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (activateMainPanel(target, { updateAddress: true, scroll: true })) event.preventDefault();
   });
 }
 
-const initialTarget = location.hash ? document.querySelector(location.hash) : null;
-const initialPanel = initialTarget?.closest("[data-main-panel]");
-activateMainPanel(initialPanel?.id || "tarix", false, false);
-if (initialPanel) requestAnimationFrame(() => initialTarget.scrollIntoView({ block: "start" }));
-window.addEventListener("popstate", () => {
-  const target = location.hash ? document.querySelector(location.hash) : null;
-  const panel = target?.closest("[data-main-panel]") || (target?.matches("[data-main-panel]") ? target : null);
-  activateMainPanel(panel?.id || "tarix", false, false);
-  if (panel && target) target.scrollIntoView({ block: "start" });
+const initialTarget = document.getElementById(location.hash.slice(1));
+if (initialTarget?.closest("[data-main-panel]")) {
+  requestAnimationFrame(() => activateMainPanel(initialTarget, { scroll: true }));
+} else {
+  activateMainPanel(mainPanels[0]);
+}
+window.addEventListener("hashchange", () => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (location.hash) activateMainPanel(target, { scroll: true });
+  else activateMainPanel(mainPanels[0]);
 });
 
 function normalizeSearch(value) {

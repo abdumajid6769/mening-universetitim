@@ -88,160 +88,173 @@
       </div>
     </section>
 
-    <section class="chapter chapter-history" id="tarix" data-main-panel role="tabpanel" aria-labelledby="tab-tarix" tabindex="0">
-      <div class="wrap section">
-        <div class="section-heading split-heading"><h2>{{historyTitle}}</h2><p>{{historyIntro}}</p></div>
-        <figure class="history-feature-photo" id="history-building"><img src="assets/history-campus.jpg" alt="{{historyBuildingAlt}}" fetchpriority="high"><figcaption>{{historyBuildingCaption}} <a href="https://yangihayot.tashkent.uz/uz/city/interesting-places/56">{{source}}</a></figcaption></figure>
-        <nav class="chapter-subnav" aria-label="{{historyTitle}}">
-          <a href="#history-overview">{{historyFoundingTitle}}</a><a href="#history-archive">{{historyArchiveTitle}}</a><a href="#history-timeline">{{hTimelineTitle}}</a><a href="#history-gallery">{{historyAnniversaryAlt}}</a>
-        </nav>
-        <div class="chapter-grid chapter-grid-four" id="history-overview">
-          <article class="chapter-card"><span class="chapter-label">{{hOriginLabel}}</span><h3>{{hOriginTitle}}</h3><p>{{hOriginText}}</p><a href="https://www.tiiame.uz/university/university_history/history">{{source}}</a></article>
-          <article class="chapter-card"><span class="chapter-label">{{hTimelineLabel}}</span><h3>{{historyFoundingTitle}}</h3><p>{{historyFoundingText}}</p><a href="https://www.tiiame.uz/university/university_history/history">{{source}}</a></article>
-          <article class="chapter-card"><span class="chapter-label">1934–1938</span><h3>{{historyDirectorTitle}}</h3><p>{{historyDirectorText}}</p><a href="https://staff.tiiame.uz/storage/users/589/books/YSjJTa3PWS67PiD1ZsnuCTH5UojufE1kteS0IKU5.pdf#page=5">{{source}}</a></article>
-          <article class="chapter-card"><span class="chapter-label">{{hHeritageLabel}}</span><h3>{{hHeritageTitle}}</h3><p>{{hHeritageText}}</p><a href="https://www.tiiame.uz/faculties/faculties?id=6">{{source}}</a></article>
-        </div>
-        <section class="history-archive" id="history-archive" aria-labelledby="history-archive-heading">
-          <div class="section-heading split-heading"><h3 id="history-archive-heading">{{historyArchiveTitle}}</h3><p>{{historyArchiveIntro}}</p></div>
-          <article class="chapter-card"><h4>{{historyCampusTitle}}</h4><p>{{historyCampusText}}</p><p>{{historyCampusTeam}}</p><a href="https://tashkent.uz/uz/city/interesting-places/111">{{source}}</a></article>
-          <div class="history-gallery history-archive-gallery">
-            <figure><a href="assets/history-campus-early.jpg"><img src="assets/history-campus-early.jpg" alt="{{historyEarlyPhotoAlt}}" loading="lazy" width="800" height="519"></a><figcaption>{{historyEarlyPhotoCaption}} <a href="https://mytashkent.uz/2017/12/07/institut-irrigatsii-kak-byvshij-tsentr-mira/">{{source}}</a></figcaption></figure>
-            <figure><a href="assets/history-campus-1978.webp"><img src="assets/history-campus-1978.webp" alt="{{history1978PhotoAlt}}" loading="lazy" width="725" height="751"></a><figcaption>{{history1978PhotoCaption}} <a href="https://uzbekistan-old.ru/photo.php?id=841734">{{source}}</a></figcaption></figure>
+    <section class="category-chapter" id="tarix" data-main-panel role="tabpanel" aria-labelledby="tab-tarix" tabindex="0">
+      <div class="wrap category-shell">
+        <header class="category-header"><h2>{{historyTitle}}</h2><p>{{historyIntro}}</p></header>
+        <div class="category-layout">
+          <nav class="category-nav" data-category-nav aria-label="{{historyTitle}}">
+            <a href="#history-overview">{{foundingMenu}}</a>
+            <a href="#history-archive">{{archiveMenu}}</a>
+            <a href="#history-timeline">{{historyTimelineLabel}}</a>
+            <a href="#history-gallery">{{anniversaryMenu}}</a>
+          </nav>
+          <div class="category-content">
+            <section class="category-panel" id="history-overview" data-category-panel aria-labelledby="history-overview-title">
+              <header class="category-panel-heading"><h3 id="history-overview-title">{{historyFoundingTitle}}</h3></header>
+              <div class="chapter-grid chapter-grid-four">
+                <article class="chapter-card"><span class="chapter-label">{{hOriginLabel}}</span><h4>{{hOriginTitle}}</h4><p>{{hOriginText}}</p><a href="https://www.tiiame.uz/university/university_history/history">{{source}}</a></article>
+                <article class="chapter-card"><span class="chapter-label">{{hTimelineLabel}}</span><h4>{{hist1934Title}}</h4><p>{{historyFoundingText}}</p><a href="https://www.tiiame.uz/university/university_history/history">{{source}}</a></article>
+                <article class="chapter-card"><span class="chapter-label">1934–1938</span><h4>{{historyDirectorTitle}}</h4><p>{{historyDirectorText}}</p><a href="https://staff.tiiame.uz/storage/users/589/books/YSjJTa3PWS67PiD1ZsnuCTH5UojufE1kteS0IKU5.pdf#page=5">{{source}}</a></article>
+                <article class="chapter-card"><span class="chapter-label">{{hHeritageLabel}}</span><h4>{{hHeritageTitle}}</h4><p>{{hHeritageText}}</p><a href="https://www.tiiame.uz/faculties/faculties?id=6">{{source}}</a></article>
+              </div>
+            </section>
+            <section class="history-archive category-panel" id="history-archive" data-category-panel aria-labelledby="history-archive-heading">
+              <header class="category-panel-heading"><h3 id="history-archive-heading">{{historyArchiveTitle}}</h3><p>{{historyArchiveIntro}}</p></header>
+              <article class="chapter-card"><h4>{{historyCampusTitle}}</h4><p>{{historyCampusText}}</p><p>{{historyCampusTeam}}</p><a href="https://tashkent.uz/uz/city/interesting-places/111">{{source}}</a></article>
+              <div class="history-gallery history-archive-gallery">
+                <figure><a href="assets/history-campus-early.jpg"><img src="assets/history-campus-early.jpg" alt="{{historyEarlyPhotoAlt}}" loading="lazy" width="800" height="519"></a><figcaption>{{historyEarlyPhotoCaption}} <a href="https://mytashkent.uz/2017/12/07/institut-irrigatsii-kak-byvshij-tsentr-mira/">{{source}}</a></figcaption></figure>
+                <figure><a href="assets/history-campus-1978.webp"><img src="assets/history-campus-1978.webp" alt="{{history1978PhotoAlt}}" loading="lazy" width="725" height="751"></a><figcaption>{{history1978PhotoCaption}} <a href="https://uzbekistan-old.ru/photo.php?id=841734">{{source}}</a></figcaption></figure>
+              </div>
+              <figure class="history-feature-photo" id="history-building"><img src="assets/history-campus.jpg" alt="{{historyBuildingAlt}}" loading="lazy"><figcaption>{{historyBuildingCaption}} <a href="https://yangihayot.tashkent.uz/uz/city/interesting-places/56">{{source}}</a></figcaption></figure>
+            </section>
+            <section class="category-panel" id="history-timeline" data-category-panel aria-labelledby="history-timeline-heading">
+              <header class="category-panel-heading"><h3 id="history-timeline-heading">{{hTimelineTitle}}</h3></header>
+              <div class="history-timeline">
+                <article><time>1923</time><h4>{{hist1923Title}}</h4><p>{{hOriginText}}</p></article>
+                <article><time>1929–1934</time><h4>{{hist1934Title}}</h4><p>{{hist1934Text}}</p></article>
+                <article><time>2004</time><h4>{{hist2004Title}}</h4><p>{{hist2004Text}}</p></article>
+                <article><time>2017–2021</time><h4>{{hist2021Title}}</h4><p>{{hist2021Text}}</p></article>
+              </div>
+            </section>
+            <section class="category-panel" id="history-gallery" data-category-panel aria-labelledby="history-gallery-heading">
+              <header class="category-panel-heading"><h3 id="history-gallery-heading">{{historyAnniversaryAlt}}</h3></header>
+              <div class="history-gallery">
+                <figure><img src="assets/history-anniversary-main.jpg" alt="{{historyAnniversaryAlt}}" loading="lazy"><figcaption>{{historyAnniversaryCaption}} <a href="https://www.tiiame.uz/news?id=8586">{{source}}</a></figcaption></figure>
+                <figure><img src="assets/history-anniversary-2.jpg" alt="{{historyAnniversaryAlt}}" loading="lazy"><figcaption>{{historyAnniversaryCaption}} <a href="https://www.tiiame.uz/news?id=8586">{{source}}</a></figcaption></figure>
+                <figure><img src="assets/history-anniversary-3.jpg" alt="{{historyAnniversaryAlt}}" loading="lazy"><figcaption>{{historyAnniversaryCaption}} <a href="https://www.tiiame.uz/news?id=8586">{{source}}</a></figcaption></figure>
+              </div>
+            </section>
           </div>
-        </section>
-        <div class="history-timeline" id="history-timeline" aria-label="{{historyTimelineLabel}}">
-          <article><time>1923</time><h3>{{hist1923Title}}</h3><p>{{hOriginText}}</p></article>
-          <article><time>1929–1934</time><h3>{{hist1934Title}}</h3><p>{{hist1934Text}}</p></article>
-          <article><time>2004</time><h3>{{hist2004Title}}</h3><p>{{hist2004Text}}</p></article>
-          <article><time>2017–2021</time><h3>{{hist2021Title}}</h3><p>{{hist2021Text}}</p></article>
-        </div>
-        <div class="history-gallery" id="history-gallery">
-          <figure><img src="assets/history-anniversary-main.jpg" alt="{{historyAnniversaryAlt}}" loading="lazy"><figcaption>{{historyAnniversaryCaption}} <a href="https://www.tiiame.uz/news?id=8586">{{source}}</a></figcaption></figure>
-          <figure><img src="assets/history-anniversary-2.jpg" alt="{{historyAnniversaryAlt}}" loading="lazy"><figcaption>{{historyAnniversaryCaption}} <a href="https://www.tiiame.uz/news?id=8586">{{source}}</a></figcaption></figure>
-          <figure><img src="assets/history-anniversary-3.jpg" alt="{{historyAnniversaryAlt}}" loading="lazy"><figcaption>{{historyAnniversaryCaption}} <a href="https://www.tiiame.uz/news?id=8586">{{source}}</a></figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section class="future-division" id="kelajak" data-main-panel role="tabpanel" aria-labelledby="tab-kelajak" tabindex="0" hidden>
-    <section class="chapter chapter-future">
-      <div class="wrap section">
-        <div class="section-heading split-heading"><h2>{{futureTitle}}</h2><p>{{futureIntro}}</p></div>
-        <nav class="chapter-subnav" aria-label="{{futureTitle}}">
-          <a href="#yangiliklar">{{news}}</a><a href="#universitet">{{university}}</a><a href="#prezident-va-tiqxmmi">{{universityActionsTitle}}</a><a href="#it-markazi">{{itCenterTitle}}</a><a href="#inshootlar">{{projects}}</a><a href="#strategiyalar">{{strategyTitle}}</a><a href="#islohotlar">{{reforms}}</a><a href="#prezident">{{president}}</a><a href="#organish">{{library}}</a>
-        </nav>
-        <div class="chapter-grid chapter-grid-four">
-          <article class="chapter-card"><span class="chapter-label">{{fResearchLabel}}</span><h3>{{fResearchTitle}}</h3><p>{{fResearchText}}</p><a href="https://www.tiiame.uz/university/other/about">{{source}}</a></article>
-          <article class="chapter-card"><span class="chapter-label">{{fDigitalLabel}}</span><h3>{{fDigitalTitle}}</h3><p>{{fDigitalText}}</p><a href="https://www.tiiame.uz/news?id=10111">{{source}}</a></article>
-          <article class="chapter-card"><span class="chapter-label">{{fInternationalLabel}}</span><h3>{{fInternationalTitle}}</h3><p>{{fInternationalText}}</p><a href="https://www.tiiame.uz/university/other/about">{{source}}</a></article>
-          <article class="chapter-card"><span class="chapter-label">{{fWaterLabel}}</span><h3>{{fWaterTitle}}</h3><p>{{fWaterText}}</p><a href="https://www.tiiame.uz/news?id=9714">{{source}}</a></article>
-        </div>
-        <div class="future-gallery" aria-label="{{futureTitle}}">
-          {{{futureGallery}}}
-        </div>
-      </div>
-    </section>
+    <section class="category-chapter" id="kelajak" data-main-panel role="tabpanel" aria-labelledby="tab-kelajak" tabindex="0">
+      <div class="wrap category-shell">
+        <header class="category-header"><h2>{{futureTitle}}</h2><p>{{futureIntro}}</p></header>
+        <div class="category-layout">
+          <nav class="category-nav" data-category-nav aria-label="{{futureTitle}}">
+            <a href="#universitet">{{universityNav}}</a>
+            <a href="#ilm-fan">{{researchMenu}}</a>
+            <a href="#strategiyalar">{{strategyTitle}}</a>
+            <a href="#inshootlar">{{waterProjectsMenu}}</a>
+            <a href="#islohotlar">{{reforms}}</a>
+            <a href="#prezident">{{initiativesMenu}}</a>
+            <a href="#organish">{{resourcesMenu}}</a>
+          </nav>
+          <div class="category-content">
+            <section class="category-panel" id="universitet" data-category-panel aria-labelledby="university-category-heading">
+              <div class="university-feature">
+                <div class="university-copy">
+                  <a class="university-mark" href="https://tiiame.uz/tiiame_national_research_university_logo"><img src="assets/tiqxmm-logo.png" alt="{{logo}}" width="170" height="49" loading="lazy"></a>
+                  <h3 id="university-category-heading">{{university}}</h3>
+                  <p>{{uIntro}}</p>
+                  <p class="university-facts">{{universityFacts}} <a href="{{{engineeringSource}}}">O‘zA</a></p>
+                  <div class="profile-links"><a href="https://tiiame.uz/university/other/about">{{uAbout}}</a><a href="https://www.tiiame.uz/news">{{news}} · TIQXMMI</a><a href="#it-markazi">{{itCenterTitle}}</a></div>
+                </div>
+                <figure>{{{fieldPhoto}}}<figcaption><a href="https://tiiame.uz/news?id=9714">{{uPhoto}}</a></figcaption></figure>
+              </div>
+            </section>
 
-    <section class="strategy-section" id="strategiyalar">
-      <div class="wrap section">
-        <div class="section-heading split-heading"><h2>{{strategyTitle}}</h2><p>{{strategyIntro}}<br><a class="text-link strategy-catalog-link" href="strategiya/index.html" hreflang="uz">{{strategyCatalog}}</a></p></div>
-        <div class="strategy-grid">
-          <article class="strategy-card"><span>2030</span><h3>{{sUz2030Title}}</h3><p>{{sUz2030Text}}</p><a href="https://lex.uz/uz/docs/-8050769">{{source}} · PF-21</a></article>
-          <article class="strategy-card"><span>2020–2030</span><h3>{{sWaterConceptTitle}}</h3><p>{{sWaterConceptText}}</p><a href="https://lex.uz/uz/docs/-4892953">{{source}} · PF-6024</a></article>
-          <article class="strategy-card"><span>2025–2028</span><h3>{{sWaterPlanTitle}}</h3><p>{{sWaterPlanText}}</p><a href="https://lex.uz/docs/-7686130">{{source}} · PQ-250</a></article>
-          <article class="strategy-card"><span>PF-183</span><h3>{{sWaterDigitalTitle}}</h3><p>{{sWaterDigitalText}}</p><a href="https://lex.uz/uz/docs/-7775508">{{source}} · PF-183</a></article>
-          <article class="strategy-card"><span>2020–2030</span><h3>{{sAgriTitle}}</h3><p>{{sAgriText}}</p><a href="https://lex.uz/docs/-4567334">{{source}} · PF-5853</a></article>
-          <article class="strategy-card"><span>PF-130</span><h3>{{sAgriTechTitle}}</h3><p>{{sAgriTechText}}</p><a href="https://lex.uz/docs/-7694880">{{source}} · PF-130</a></article>
-          <article class="strategy-card"><span>2025–2035</span><h3>{{sUniRoadmapTitle}}</h3><p>{{sUniRoadmapText}}</p><a href="https://tiiame.uz/news?id=9470">{{source}} · TIQXMMI MTU</a></article>
-          <article class="strategy-card"><span>2030</span><h3>{{sUniProgramTitle}}</h3><p>{{sUniProgramText}}</p><a href="https://lex.uz/uz/acts/-8115447">{{source}} · PQ-122</a></article>
-        </div>
-      </div>
-    </section>
+            <section class="category-panel" id="ilm-fan" data-category-panel aria-labelledby="research-category-heading">
+              <header class="category-panel-heading"><h3 id="research-category-heading">{{researchMenu}}</h3></header>
+              <div class="chapter-grid chapter-grid-four">
+                <article class="chapter-card"><span class="chapter-label">{{fResearchLabel}}</span><h4>{{fResearchTitle}}</h4><p>{{fResearchText}}</p><a href="https://www.tiiame.uz/university/other/about">{{source}}</a></article>
+                <article class="chapter-card"><span class="chapter-label">{{fDigitalLabel}}</span><h4>{{fDigitalTitle}}</h4><p>{{fDigitalText}}</p><a href="https://www.tiiame.uz/news?id=10111">{{source}}</a></article>
+                <article class="chapter-card"><span class="chapter-label">{{fInternationalLabel}}</span><h4>{{fInternationalTitle}}</h4><p>{{fInternationalText}}</p><a href="https://www.tiiame.uz/university/other/about">{{source}}</a></article>
+                <article class="chapter-card"><span class="chapter-label">{{fWaterLabel}}</span><h4>{{fWaterTitle}}</h4><p>{{fWaterText}}</p><a href="https://www.tiiame.uz/news?id=9714">{{source}}</a></article>
+              </div>
+              <div class="future-gallery" aria-label="{{researchMenu}}">
+                {{{futureGallery}}}
+              </div>
+              <section class="university-actions" id="it-markazi">
+                <h4>{{itCenterTitle}}</h4>
+                <p>{{itCenterIntro}} <a href="https://gov.uz/oz/edu/news/view/53069">{{source}}</a></p>
+                <p>{{itCenterPresident}} <a href="https://uza.uz/uz/posts/key-tasks-in-the-water-management-sector-discussed_795532">O‘zA</a></p>
+                <div class="it-center-photos">{{{itCenterPhotos}}}</div>
+                <a href="{{{itCenterSource}}}">{{photoSource}} · TIQXMMI</a>
+              </section>
+            </section>
 
-    <section class="wrap section" id="universitet">
-      <div class="university-feature">
-        <div class="university-copy">
-          <a class="university-mark" href="https://tiiame.uz/tiiame_national_research_university_logo"><img src="assets/tiqxmm-logo.png" alt="{{logo}}" width="170" height="49" loading="lazy"></a>
-          <h2>{{university}}</h2>
-          <p>{{uIntro}}</p>
-          <p class="university-facts">{{universityFacts}} <a href="{{{engineeringSource}}}">O‘zA</a></p>
-          <div class="profile-links"><a href="https://tiiame.uz/university/other/about">{{uAbout}}</a><a href="https://www.tiiame.uz/news">{{news}} · TIQXMMI</a><a href="#it-markazi">{{itCenterTitle}}</a></div>
-        </div>
-        <figure>{{{fieldPhoto}}}<figcaption><a href="https://tiiame.uz/news?id=9714">{{uPhoto}}</a></figcaption></figure>
-      </div>
-    </section>
-    <section class="wrap section" id="prezident-va-tiqxmmi">
-      <div class="university-actions">
-        <h3>{{universityActionsTitle}}</h3>
-        <div class="reforms">{{{universityCards}}}</div>
-      </div>
-    </section>
-    <section class="wrap section" id="it-markazi">
-      <div class="university-actions">
-        <h3>{{itCenterTitle}}</h3>
-        <p>{{itCenterIntro}} <a href="https://gov.uz/oz/edu/news/view/53069">{{source}}</a></p>
-        <p>{{itCenterPresident}} <a href="https://uza.uz/uz/posts/key-tasks-in-the-water-management-sector-discussed_795532">O‘zA</a></p>
-        <div class="it-center-photos">{{{itCenterPhotos}}}</div>
-        <a href="{{{itCenterSource}}}">{{photoSource}} · TIQXMMI</a>
-      </div>
-    </section>
+            <section class="category-panel" id="strategiyalar" data-category-panel aria-labelledby="strategy-category-heading">
+              <header class="category-panel-heading"><h3 id="strategy-category-heading">{{strategyTitle}}</h3><p>{{strategyIntro}}</p><a class="text-link strategy-catalog-link" href="strategiya/index.html" hreflang="uz">{{strategyCatalog}}</a></header>
+              <div class="strategy-grid">
+                <article class="strategy-card"><span>2030</span><h3>{{sUz2030Title}}</h3><p>{{sUz2030Text}}</p><a href="https://lex.uz/uz/docs/-8050769">{{source}} · PF-21</a></article>
+                <article class="strategy-card"><span>2020–2030</span><h3>{{sWaterConceptTitle}}</h3><p>{{sWaterConceptText}}</p><a href="https://lex.uz/uz/docs/-4892953">{{source}} · PF-6024</a></article>
+                <article class="strategy-card"><span>2025–2028</span><h3>{{sWaterPlanTitle}}</h3><p>{{sWaterPlanText}}</p><a href="https://lex.uz/docs/-7686130">{{source}} · PQ-250</a></article>
+                <article class="strategy-card"><span>PF-183</span><h3>{{sWaterDigitalTitle}}</h3><p>{{sWaterDigitalText}}</p><a href="https://lex.uz/uz/docs/-7775508">{{source}} · PF-183</a></article>
+                <article class="strategy-card"><span>2020–2030</span><h3>{{sAgriTitle}}</h3><p>{{sAgriText}}</p><a href="https://lex.uz/docs/-4567334">{{source}} · PF-5853</a></article>
+                <article class="strategy-card"><span>PF-130</span><h3>{{sAgriTechTitle}}</h3><p>{{sAgriTechText}}</p><a href="https://lex.uz/docs/-7694880">{{source}} · PF-130</a></article>
+                <article class="strategy-card"><span>2025–2035</span><h3>{{sUniRoadmapTitle}}</h3><p>{{sUniRoadmapText}}</p><a href="https://tiiame.uz/news?id=9470">{{source}} · TIQXMMI MTU</a></article>
+                <article class="strategy-card"><span>2030</span><h3>{{sUniProgramTitle}}</h3><p>{{sUniProgramText}}</p><a href="https://lex.uz/uz/acts/-8115447">{{source}} · PQ-122</a></article>
+              </div>
+            </section>
 
-    <section class="president-section" id="prezident">
-      <div class="wrap president-grid">
-        <figure class="president-photo">{{{portrait}}}<figcaption><a href="https://commons.wikimedia.org/wiki/File:Shavkat_Mirziyoyev_official_portrait.jpg">{{press}}</a></figcaption></figure>
-        <div class="president-copy">
-          <p class="eyebrow">{{president}}</p><h2>{{pName}}</h2>
-          <p>{{pIntro}}</p>
-          <ul class="initiatives">
-            <li><a href="https://lex.uz/uz/docs/-7686130">{{t9}}</a><span>{{s9}}</span></li>
-            <li><a href="https://www.president.uz/oz/lists/view/9707">{{n9}}</a><span>{{d9}}</span></li>
-            <li><a href="https://www.tiiame.uz/news?id=10111">{{n6}}</a><span>{{d6}}</span></li>
-          </ul>
-          <p>{{career}}</p>
-          <div class="profile-links"><a href="https://president.uz/oz/pages/view/biography">{{bio}}</a><a href="https://uza.uz/oz/posts/davlatimiz-rahbari-barcha-yurtdoshlarimga-yana-bir-bor-minnatdorchilik-bildirdi_501877">{{inauguration}} · O‘zA</a><a href="#prezident-va-tiqxmmi">{{universityActionsTitle}}</a></div>
-        </div>
-      </div>
-    </section>
+            <section class="category-panel" id="inshootlar" data-category-panel aria-labelledby="projects-category-heading">
+              <header class="category-panel-heading"><h3 id="projects-category-heading">{{waterProjectsMenu}}</h3><p>{{projectIntro}}</p></header>
+              <div class="project-grid">{{{projectCards}}}</div>
+              <div class="photo-strip">{{{gallery}}}</div>
+              <section class="numbers category-numbers" id="raqamlar" aria-labelledby="numbers-title">
+                <div class="numbers-header"><h4 id="numbers-title">{{metrics}}</h4><a href="https://gov.uz/oz/suvchi/news/view/249915">{{mSource}}</a></div>
+                <dl class="number-grid">
+                  <div><dt>{{mVal1}}</dt><dd>{{mText1}}</dd></div>
+                  <div><dt>{{mVal2}}</dt><dd>{{mText2}}</dd></div>
+                  <div><dt>{{mVal3}}</dt><dd>{{mText3}}</dd></div>
+                  <div><dt>{{mVal4}}</dt><dd>{{mText4}}</dd></div>
+                </dl>
+              </section>
+            </section>
 
-    <section class="projects-section" id="inshootlar">
-      <div class="wrap section">
-        <div class="section-heading split-heading"><h2>{{projects}}</h2><p>{{projectIntro}}</p></div>
-        <div class="project-grid">{{{projectCards}}}</div>
-        <div class="photo-strip">{{{gallery}}}</div>
-      </div>
-    </section>
+            <section class="category-panel" id="islohotlar" data-category-panel data-list data-count="{{results}}" aria-labelledby="reforms-category-heading">
+              <header class="category-panel-heading"><h3 id="reforms-category-heading">{{reforms}}</h3><p>{{reformIntro}}</p></header>
+              {{{reformControls}}}
+              <div class="reforms">{{{reformCards}}}</div>
+              <p class="empty" hidden>{{noResults}}</p>
+            </section>
 
-    <section class="numbers" id="raqamlar" aria-labelledby="numbers-title">
-      <div class="wrap">
-        <div class="numbers-header"><h2 id="numbers-title">{{metrics}}</h2><a href="https://gov.uz/oz/suvchi/news/view/249915">{{mSource}}</a></div>
-        <dl class="number-grid">
-          <div><dt>{{mVal1}}</dt><dd>{{mText1}}</dd></div>
-          <div><dt>{{mVal2}}</dt><dd>{{mText2}}</dd></div>
-          <div><dt>{{mVal3}}</dt><dd>{{mText3}}</dd></div>
-          <div><dt>{{mVal4}}</dt><dd>{{mText4}}</dd></div>
-        </dl>
-      </div>
-    </section>
+            <section class="category-panel" id="prezident" data-category-panel aria-labelledby="initiatives-category-heading">
+              <header class="category-panel-heading"><h3 id="initiatives-category-heading">{{initiativesMenu}}</h3></header>
+              <div class="president-grid category-profile">
+                <figure class="president-photo">{{{portrait}}}<figcaption><a href="https://commons.wikimedia.org/wiki/File:Shavkat_Mirziyoyev_official_portrait.jpg">{{press}}</a></figcaption></figure>
+                <div class="president-copy">
+                  <p class="eyebrow">{{president}}</p><h4>{{pName}}</h4>
+                  <p>{{pIntro}}</p>
+                  <ul class="initiatives">
+                    <li><a href="https://lex.uz/uz/docs/-7686130">{{t9}}</a><span>{{s9}}</span></li>
+                    <li><a href="https://www.president.uz/oz/lists/view/9707">{{n9}}</a><span>{{d9}}</span></li>
+                    <li><a href="https://www.tiiame.uz/news?id=10111">{{n6}}</a><span>{{d6}}</span></li>
+                  </ul>
+                  <p>{{career}}</p>
+                  <div class="profile-links"><a href="https://president.uz/oz/pages/view/biography">{{bio}}</a><a href="https://uza.uz/oz/posts/davlatimiz-rahbari-barcha-yurtdoshlarimga-yana-bir-bor-minnatdorchilik-bildirdi_501877">{{inauguration}} · O‘zA</a><a href="#prezident-va-tiqxmmi">{{universityActionsTitle}}</a></div>
+                </div>
+              </div>
+              <section class="university-actions" id="prezident-va-tiqxmmi">
+                <h4>{{universityActionsTitle}}</h4>
+                <div class="reforms">{{{universityCards}}}</div>
+              </section>
+            </section>
 
-    <section class="reform-section" id="islohotlar" data-list data-count="{{results}}">
-      <div class="wrap section">
-        <div class="section-heading split-heading"><h2>{{reforms}}</h2><p>{{reformIntro}}</p></div>
-        {{{reformControls}}}
-        <div class="reforms">{{{reformCards}}}</div>
-        <p class="empty" hidden>{{noResults}}</p>
-      </div>
-    </section>
-
-    <section class="library" id="organish">
-      <div class="wrap section">
-        <div class="section-heading"><h2>{{library}}</h2></div>
-        <div class="card-grid">
-          <article class="card"><h3><a href="https://waterknowledgehub.org/learn">{{r1}}</a></h3></article>
-          <article class="card"><h3><a href="https://waterknowledgehub.org/country-info/UZ">{{r2}}</a></h3></article>
-          <article class="card"><h3><a href="https://journals.tiiame.uz/IL/uz/article/view/50">{{r3}}</a></h3></article>
+            <section class="category-panel" id="organish" data-category-panel aria-labelledby="resources-category-heading">
+              <header class="category-panel-heading"><h3 id="resources-category-heading">{{resourcesMenu}}</h3></header>
+              <div class="card-grid">
+                <article class="card"><h3><a href="https://waterknowledgehub.org/learn">{{r1}}</a></h3></article>
+                <article class="card"><h3><a href="https://waterknowledgehub.org/country-info/UZ">{{r2}}</a></h3></article>
+                <article class="card"><h3><a href="https://journals.tiiame.uz/IL/uz/article/view/50">{{r3}}</a></h3></article>
+              </div>
+            </section>
+          </div>
         </div>
       </div>
-    </section>
     </section>
   </main>
   <dialog id="photo-viewer" class="photo-viewer" aria-labelledby="photo-title">

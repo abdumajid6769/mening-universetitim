@@ -48,6 +48,13 @@ newsIntro|«TIQXMMI» MTU hayoti, ilmiy hamkorlik va mamlakatimizdagi yirik loyi
 latestNews|So‘nggi yangiliklar|Последние новости|最新新闻|Soňky habarlar|Latest news|Соңғы жаңалықтар
 historyMenu|Tarix|История|历史|Taryh|History|Тарих
 futureMenu|Kelajak|Будущее|未来|Geljek|Future|Болашақ
+foundingMenu|Tashkil topishi|Основание|建校历程|Döredilişi|Founding|Құрылуы
+archiveMenu|Kampus arxivi|Архив кампуса|校园档案|Kampusyň arhiwi|Campus archive|Кампус мұрағаты
+anniversaryMenu|Yubiley|Юбилей|周年纪念|Ýubileý|Anniversary|Мерейтой
+researchMenu|Ilm-fan va IT|Наука и ИТ|科研与信息技术|Ylym we IT|Research and IT|Ғылым және IT
+waterProjectsMenu|Suv inshootlari|Водные сооружения|水利设施|Suw desgalary|Water infrastructure|Су нысандары
+initiativesMenu|Prezident tashabbuslari|Инициативы президента|总统倡议|Prezidentiň başlangyçlary|Presidential initiatives|Президент бастамалары
+resourcesMenu|O‘quv manbalari|Учебные материалы|学习资源|Okuw çeşmeleri|Learning resources|Оқу ресурстары
 moreNews|Ko‘proq xabarlar|Ещё новости|更多新闻|Has köp habar|More news|Тағы жаңалықтар
 liveNewsIntro|Universitet va vazirliklarning o‘zbek tilidagi rasmiy xabarlari.|Официальные сообщения университета и министерств на узбекском языке.|大学及各部委发布的乌兹别克语官方消息。|Uniwersitetiň we ministrlikleriň özbek dilindäki resmi habarlary.|Official university and ministry updates in Uzbek.|Университет пен министрліктердің өзбек тіліндегі ресми хабарлары.
 newsChecked|So‘nggi tekshiruv|Последняя проверка|上次检查|Soňky barlag|Last checked|Соңғы тексеріс
