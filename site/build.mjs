@@ -167,3 +167,5 @@ for (const [index, [lang, , file]] of locales.entries()) {
     console.log(target + " (" + lang + ")");
   }
 }
+
+await import("./build-strategy.mjs");
