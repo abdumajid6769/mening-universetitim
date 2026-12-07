@@ -10,7 +10,33 @@ Sayt o‘zbek, rus, soddalashtirilgan xitoy, turkman, ingliz va qozoq tillarida 
 
 - `frontend/public/` — tayyor HTML sahifalar, CSS, brauzerda ishlaydigan JavaScript va suratlar.
 - `frontend/templates/` — bosh sahifa, «Loyiha haqida» va strategiya sahifalarining shablonlari.
-- `backend/` — matn va shablonlardan statik sahifalarni yig‘adigan Node.js skriptlari. Matnlar va strategiya ma’lumotlari `backend/data/` ichida saqlanadi.
+- `backend/` — Node.js serveri, yangiliklarni yuklash va sahifalarni yig‘ish skriptlari. Matnlar va strategiya ma’lumotlari `backend/data/` ichida saqlanadi.
+
+## Serverda ishga tushirish
+
+Docker va Compose o‘rnatilgan serverda loyiha papkasidan ishga tushiring.
+
+```sh
+docker compose up -d --build
+```
+
+Sayt standart holatda serverning `8080` portida ochiladi. Portni o‘zgartirish yoki domen ulash uchun loyiha papkasidagi `.env` fayliga quyidagilarni yozing.
+
+```dotenv
+SITE_PORT=8080
+SITE_URL=https://portal.example.uz/
+```
+
+HTTPS ishlatish uchun domenning reverse-proksi sozlamasida so‘rovlarni serverning `8080` portiga yo‘naltiring. Sayt ichki yo‘lda e’lon qilinsa, masalan, `SITE_URL=https://example.uz/portal/`, proksi `/portal/` yo‘lini saqlab uzatsin.
+
+Docker ishlatmasdan Node.js 24.4 yoki yangiroq versiyada ham ishga tushirish mumkin. Kerak bo‘lsa, ishga tushirishdan oldin `PORT`, `HOST` va `SITE_URL` muhit o‘zgaruvchilarini belgilang.
+
+```sh
+npm --prefix backend ci
+npm --prefix backend start
+```
+
+Server avval saqlangan yangiliklar bilan ochiladi. Keyin rasmiy manbalardan yangiliklarni oladi va har olti soatda qayta tekshiradi. Server sahifalarni vaqtinchalik papkada yig‘adi, shuning uchun ishga tushirish va yangilash Git’dagi fayllarni o‘zgartirmaydi.
 
 ## Mazmunni yangilash
 

@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { catalogPage, documentFile, documentPage, goalFile, goalPage } from "../frontend/templates/strategy.mjs";
+import { buildOutput } from "./site-config.mjs";
 
 const data = new URL("./data/", import.meta.url);
 const read = (name) => JSON.parse(readFileSync(new URL(name, data), "utf8"));
@@ -9,7 +10,7 @@ const catalogues = new Map([
   ["pf-60", read("strategy-goals-pf60.json")],
 ]);
 const goalEvidence = read("strategy-evidence.json");
-const output = new URL("../frontend/public/strategiya/", import.meta.url);
+const output = new URL("strategiya/", buildOutput);
 
 function write(file, html) {
   const target = new URL(file, output);

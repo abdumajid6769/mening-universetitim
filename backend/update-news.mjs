@@ -1,8 +1,9 @@
 import { readFile, rename, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { newsSources, normalizeArticles, normalizeSnapshot, parseUniversityNews } from "./news-feed.mjs";
+import { newsSnapshot } from "./site-config.mjs";
 
-const snapshotFile = new URL("./data/news-feed.json", import.meta.url);
-const temporaryFile = new URL("./data/news-feed.json.tmp", import.meta.url);
+const temporaryFile = fileURLToPath(newsSnapshot) + ".tmp";
 const publishedFeed = "https://abdumajid6769.github.io/mening-universetitim/news-feed.json";
 const governmentFeed = "https://api-portal.gov.uz/authorities/news/get-news-by-condition?limit=9";
 
@@ -25,7 +26,7 @@ async function loadNews(source) {
   }));
 }
 
-const local = normalizeSnapshot(JSON.parse(await readFile(snapshotFile, "utf8")));
+const local = normalizeSnapshot(JSON.parse(await readFile(newsSnapshot, "utf8")));
 const previous = process.argv.includes("--use-published-cache")
   ? await fetchText(publishedFeed).then(JSON.parse).then(normalizeSnapshot).catch(() => ({}))
   : {};
@@ -48,4 +49,4 @@ const results = await Promise.all(newsSources.map(async (source) => {
 const snapshot = Object.fromEntries(results.filter(([, value]) => value));
 if (!Object.keys(snapshot).length) throw new Error("No current or saved news is available");
 await writeFile(temporaryFile, JSON.stringify(snapshot, null, 2) + "\n");
-await rename(temporaryFile, snapshotFile);
+await rename(temporaryFile, newsSnapshot);
