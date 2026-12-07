@@ -47,8 +47,12 @@
           <p>{{heroDesc}}</p>
           <div class="actions"><a class="button primary" href="#yangiliklar">{{latestNews}}</a><a class="button outline" href="#tarix">{{historyTitle}}</a></div>
         </div>
-        <figure class="portal-hero-media">
-          <img src="assets/hero.jpg" alt="{{heroPhoto}}" width="1920" height="859" fetchpriority="high">
+        <figure class="portal-hero-media" aria-label="{{heroPhoto}}">
+          <div class="hero-photo-grid">
+            <img class="hero-it-center" src="assets/it-center-3.jpg" alt="{{heroItPhoto}}" width="1280" height="720" fetchpriority="high">
+            <img class="hero-rectorate" src="assets/history-campus.jpg" alt="{{heroRectoratePhoto}}" width="1600" height="900" loading="lazy">
+            <div class="hero-logo"><img src="assets/tiqxmm-logo.png" alt="{{logo}}" width="170" height="49" loading="lazy"></div>
+          </div>
           <figcaption><a href="#surat-manbalari">{{heroCaption}}</a></figcaption>
         </figure>
       </div>
@@ -263,7 +267,7 @@
   </dialog>
   <footer id="surat-manbalari"><div class="wrap footer-inner">
     <div><a class="brand" href="#main"><span class="mark" aria-hidden="true">≋</span>TIQXMMI kutubxonasi</a><p>{{eduProject}}</p><p><a href="{{{aboutFile}}}">{{aboutNav}}</a></p></div>
-    <div class="credit"><strong>{{credits}}</strong><p><a href="https://president.uz/oz">{{press}}</a> · <a href="https://tiiame.uz/tiiame_national_research_university_logo">TIQXMMI</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Панорама_летнего_Чарвака.jpg">{{panorama}}</a> · <a href="https://commons.wikimedia.org/wiki/File:Shavkat_Mirziyoyev_official_portrait.jpg">{{pName}}</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. {{creditsEdit}}</p></div>
+    <div class="credit"><strong>{{credits}}</strong><p><a href="https://tiiame.uz/news?id=8777">{{itCredit}}</a> · <a href="https://tashkent.uz/en/city/interesting-places/111">{{buildingCredit}}</a> · <a href="https://tiiame.uz/tiiame_national_research_university_logo">{{logoCredit}}</a></p></div>
   </div></footer>
 </body>
 </html>

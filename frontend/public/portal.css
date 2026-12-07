@@ -77,17 +77,55 @@
 .portal-hero-media {
   position: relative;
   min-width: 0;
+  aspect-ratio: 1.6;
   border-radius: .85rem;
   outline: 1px solid #ffffff35;
+  overflow: hidden;
 }
 
-.portal-hero-media img {
+.hero-photo-grid {
+  display: grid;
+  grid-template-columns: 1.35fr .85fr;
+  grid-template-rows: 1fr .64fr;
+  gap: .45rem;
   width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 1;
-  border-radius: inherit;
+  height: 100%;
+  background: #fff;
+}
+
+.hero-photo-grid > img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  border-radius: .4rem;
+}
+
+.hero-photo-grid .hero-it-center {
+  grid-column: 1;
+  grid-row: 1 / 3;
   object-position: 52% center;
+}
+
+.hero-photo-grid .hero-rectorate {
+  grid-column: 2;
+  grid-row: 1;
+  object-position: center;
+}
+
+.hero-logo {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  place-items: center;
+  padding: .8rem;
+  border-radius: .4rem;
+  background: #fff;
+}
+
+.hero-photo-grid .hero-logo img {
+  width: min(100%, 12rem);
+  height: auto;
+  object-fit: contain;
 }
 
 .portal-hero-media figcaption {
@@ -258,7 +296,7 @@
   .portal-hero-inner { gap: 1.35rem; }
   .portal-hero .actions { margin-top: 1rem; }
   .portal-hero .button { min-height: 44px; padding-inline: 1rem; }
-  .portal-hero-media img { aspect-ratio: 16 / 8; }
+  .portal-hero-media { aspect-ratio: 1.35; }
   .portal-home .top .brand { font-size: clamp(.95rem, 4vw, 1.2rem); }
   .portal-home .main-nav { gap: .15rem .45rem; }
   .portal-home .main-nav [role="tab"] { padding-inline: .55rem; }

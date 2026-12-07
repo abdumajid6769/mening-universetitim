@@ -46,7 +46,11 @@
           <a class="button primary" href="#explore">{{aboutExplore}}</a>
         </div>
         <figure class="about-atlas">
-          <img src="assets/hero.jpg" alt="{{heroPhoto}}" width="1920" height="859" fetchpriority="high">
+          <div class="hero-photo-grid" aria-label="{{heroPhoto}}">
+            <img class="hero-it-center" src="assets/it-center-3.jpg" alt="{{heroItPhoto}}" width="1280" height="720" fetchpriority="high">
+            <img class="hero-rectorate" src="assets/history-campus.jpg" alt="{{heroRectoratePhoto}}" width="1600" height="900" loading="lazy">
+            <div class="hero-logo"><img src="assets/tiqxmm-logo.png" alt="{{logo}}" width="170" height="49" loading="lazy"></div>
+          </div>
           <figcaption>{{heroCaption}}</figcaption>
         </figure>
       </div>
@@ -110,7 +114,7 @@
   </main>
   <footer><div class="wrap footer-inner">
     <div><a class="brand" href="{{{homeFile}}}"><span class="mark" aria-hidden="true">≋</span>Suv Ufqi</a><p>{{eduProject}}</p></div>
-    <div class="credit"><strong>{{credits}}</strong><p><a href="https://commons.wikimedia.org/wiki/File:Панорама_летнего_Чарвака.jpg">{{panorama}}</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. {{creditsEdit}}</p></div>
+    <div class="credit"><strong>{{credits}}</strong><p><a href="https://tiiame.uz/news?id=8777">{{itCredit}}</a> · <a href="https://tashkent.uz/en/city/interesting-places/111">{{buildingCredit}}</a> · <a href="https://tiiame.uz/tiiame_national_research_university_logo">{{logoCredit}}</a></p></div>
   </div></footer>
 </body>
 </html>

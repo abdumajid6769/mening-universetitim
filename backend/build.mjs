@@ -126,7 +126,7 @@ for (const [index, [lang, , file]] of locales.entries()) {
   const fragments = {
     ...pageLinks(file, (home) => home, homeUrl),
     aboutFile: aboutFile(file),
-    shareImage: escape(new URL("assets/hero.jpg", site).href),
+    shareImage: escape(new URL("assets/it-center-3.jpg", site).href),
     ...renderNews(liveNews, { t, escape, time, lang }),
     liveNewsControls: controls([["all", "all"], ...newsSources.map(({ id, label }) => [id, label])], "searchNews"),
     newsControls: controls([["all", "all"], ...newsCategories.map((key) => [key, key])], "searchNews"),
