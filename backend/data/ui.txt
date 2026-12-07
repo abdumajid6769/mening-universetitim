@@ -1,5 +1,5 @@
-title|TIQXMMI kutubxonasi — Özbekiston va TIQXMMI MTU yangiliklari|TIQXMMI kutubxonasi — новости Узбекистана и ТИИИМСХ|TIQXMMI kutubxonasi — 乌兹别克斯坦与塔什干灌溉农业机械化工程师学院新闻|TIQXMMI kutubxonasi — Özbegistanyň we TIIAME-niň habarlary|TIQXMMI kutubxonasi — Uzbekistan and TIIAME news|TIQXMMI kutubxonasi — Өзбекстан мен TIIAME жаңалықтары
-desc|«TIQXMMI» MTU yangiliklari, Prezident taşabbuslari va Özbekistondagi bunyodkorlik loyihalari.|Новости ТИИИМСХ и Узбекистана, инициативы президента и инфраструктурные проекты.|塔什干灌溉农业机械化工程师学院动态、乌兹别克斯坦新闻、总统倡议与已建项目。|TIIAME, Özbegistanyň habarlary, Prezidentiň başlangyçlary we gurlan desgalar.|TIIAME and Uzbekistan news, presidential initiatives and completed infrastructure projects.|TIIAME мен Өзбекстан жаңалықтары, Президент бастамалары және салынған нысандар.
+title|TIQXMMI kutubxonasi — Yangiliklar, tarix va tadqiqotlar|Библиотека ТИИИМСХ — новости, история и исследования|TIIAME 图书馆 — 新闻、校史与研究|TIIAME kitaphanasy — habarlar, taryh we barlaglar|TIIAME Library — News, history and research|TIIAME кітапханасы — жаңалықтар, тарих және зерттеулер
+desc|TIQXMMI, oliy ta’lim va suv xo‘jaligiga oid rasmiy yangiliklar, universitet tarixi va rivojlanish strategiyalari.|Новости ТИИИМСХ, высшего образования и водного хозяйства, история университета и стратегии развития.|TIIAME、高等教育和水资源管理的官方资讯，以及大学校史和发展战略。|TIIAME, ýokary bilim we suw hojalygy boýunça resmi habarlar, uniwersitetiň taryhy we ösüş strategiýalary.|Official updates on TIIAME, higher education and water management, plus university history and development strategies.|TIIAME, жоғары білім және су шаруашылығы туралы ресми жаңалықтар, университет тарихы мен даму стратегиялары.
 skip|Asosiy mazmunga ötiş|Перейти к основному содержимому|跳转到主要内容|Esasy mazmuna geç|Skip to main content|Негізгі мазмұнға өту
 nav|Asosiy menyu|Основное меню|主导航|Esasy menýu|Main navigation|Негізгі мәзір
 universityNav|Universitet|Университет|大学|Uniwersitet|University|Университет
@@ -39,12 +39,22 @@ reforms|Islohotlar|Реформы|改革|Özgertmeler|Reforms|Реформала
 president|Prezident|Президент|总统|Prezident|President|Президент
 library|TIQXMMI kutubxonasi|Библиотека ТИИИМСХ|TIIAME图书馆|TIIAME kitaphanasy|TIIAME Library|TIIAME кітапханасы
 eyebrow|Özbekiston va «TIQXMMI» MTU|Узбекистан и ТИИИМСХ|乌兹别克斯坦与 TIIAME|Özbegistan we TIIAME|Uzbekistan and TIIAME|Өзбекстан және TIIAME
-heroA|Özbekiston|Узбекистан:|走近乌兹别克斯坦|Özbegistan:|Uzbekistan:|Өзбекстан:
-heroB|yangilaniş yölida|время перемен|见证建设与变革|özgerişler ýoly|change in focus|жаңару жолында
-heroDesc|Ta’lim va ilm-fandan transport va madaniyatgaça. Özbekiston yangiliklari, Prezident taşabbuslari va «TIQXMMI» MTU tadqiqotlari.|От образования и науки до транспорта и культуры. Новости Узбекистана, инициативы президента и исследования ТИИИМСХ.|从教育与科研到交通和文化，了解乌兹别克斯坦新闻、总统倡议与 TIIAME 研究。|Bilimden we ylymdan ulag hem-de medeniýete çenli. Özbegistanyň habarlary, Prezidentiň başlangyçlary we TIIAME-niň barlaglary.|From education and science to transport and culture. Explore Uzbekistan news, presidential initiatives and TIIAME research.|Білім мен ғылымнан бастап көлік пен мәдениетке дейін. Өзбекстан жаңалықтары, Президент бастамалары және TIIAME зерттеулері.
+heroA|TIQXMMI|ТИИИМСХ|TIIAME|TIIAME|TIIAME|TIIAME
+heroB|Yangiliklar va tadqiqotlar|Новости и исследования|新闻与研究|Habarlar we barlaglar|News and research|Жаңалықтар мен зерттеулер
+heroDesc|Universitet hayoti, ilmiy izlanishlar va suv xo‘jaligidagi yangiliklar. TIQXMMI tarixi va rivojlanish strategiyalari bilan tanishing.|Жизнь университета, исследования и новости водного хозяйства. История ТИИИМСХ и стратегии развития.|了解大学动态、科研进展与水资源管理新闻，查阅 TIIAME 校史与发展战略。|Uniwersitetiň durmuşy, ylmy barlaglar we suw hojalygynyň habarlary. TIIAME-niň taryhy we ösüş strategiýalary bilen tanyşyň.|Campus life, research and water management news. Explore TIIAME’s history and development strategies.|Университет өмірі, зерттеулер мен су шаруашылығы жаңалықтары. TIIAME тарихы мен даму стратегияларын оқыңыз.
 heroPhoto|Toğlar orasidagi Çorvoq suv ombori|Чарвакское водохранилище среди гор|群山环绕的恰尔瓦克水库|Daglaryň arasyndaky Çarwak suw howdany|Charvak Reservoir surrounded by mountains|Тау арасындағы Шарвак су қоймасы
 heroCaption|Çorvoq suv ombori · Toşkent viloyati|Чарвакское водохранилище · Ташкентская область|恰尔瓦克水库 · 塔什干州|Çarwak suw howdany · Daşkent welaýaty|Charvak Reservoir · Tashkent Region|Шарвак су қоймасы · Ташкент облысы
 newsIntro|«TIQXMMI» MTU hayoti, ilmiy hamkorlik va mamlakatimizdagi yirik loyihalar.|Жизнь университета, научное сотрудничество и крупные проекты страны.|大学动态、科研合作与国家重点项目。|Uniwersitet durmuşy, ylmy hyzmatdaşlyk we ýurduň iri taslamalary.|Campus life, research partnerships and major national projects.|Университет өмірі, ғылыми ынтымақтастық және елдегі ірі жобалар.
+latestNews|So‘nggi yangiliklar|Последние новости|最新新闻|Soňky habarlar|Latest news|Соңғы жаңалықтар
+historyMenu|Tarix|История|历史|Taryh|History|Тарих
+futureMenu|Kelajak|Будущее|未来|Geljek|Future|Болашақ
+moreNews|Ko‘proq xabarlar|Ещё новости|更多新闻|Has köp habar|More news|Тағы жаңалықтар
+liveNewsIntro|Universitet va vazirliklarning o‘zbek tilidagi rasmiy xabarlari.|Официальные сообщения университета и министерств на узбекском языке.|大学及各部委发布的乌兹别克语官方消息。|Uniwersitetiň we ministrlikleriň özbek dilindäki resmi habarlary.|Official university and ministry updates in Uzbek.|Университет пен министрліктердің өзбек тіліндегі ресми хабарлары.
+newsChecked|So‘nggi tekshiruv|Последняя проверка|上次检查|Soňky barlag|Last checked|Соңғы тексеріс
+officialSources|Rasmiy manbalar|Официальные источники|官方来源|Resmi çeşmeler|Official sources|Ресми дереккөздер
+newsArchive|Avvalgi yangiliklar|Архив новостей|往期新闻|Öňki habarlar|News archive|Бұрынғы жаңалықтар
+educationMinistry|Oliy ta’lim, fan va innovatsiyalar vazirligi|Министерство высшего образования, науки и инноваций|高等教育、科学与创新部|Ýokary bilim, ylym we innowasiýalar ministrligi|Ministry of Higher Education, Science and Innovation|Жоғары білім, ғылым және инновациялар министрлігі
+waterMinistry|Suv xo‘jaligi vazirligi|Министерство водного хозяйства|水资源管理部|Suw hojalygy ministrligi|Ministry of Water Resources|Су шаруашылығы министрлігі
 all|Hammasi|Все|全部|Hemmesi|All|Барлығы
 education|Ta’lim va ilm-fan|Образование и наука|教育与科研|Bilim we ylym|Education and science|Білім және ғылым
 city|Şaharsozlik|Градостроительство|城市建设|Şäher gurluşygy|Urban development|Қала құрылысы

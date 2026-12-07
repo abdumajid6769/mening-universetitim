@@ -1,4 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { newsSources, normalizeSnapshot } from "./news-feed.mjs";
+import { renderNews } from "../frontend/templates/news.mjs";
 
 const locales = [
   ["uz", "O‘zbekcha", "index.html"],
@@ -14,6 +16,8 @@ const output = new URL("../frontend/public/", import.meta.url);
 const data = new URL("./data/", import.meta.url);
 const template = readFileSync(new URL("template.html", templates), "utf8");
 const aboutTemplate = readFileSync(new URL("about-template.html", templates), "utf8");
+const liveNews = normalizeSnapshot(JSON.parse(readFileSync(new URL("news-feed.json", data), "utf8")));
+writeFileSync(new URL("news-feed.json", output), JSON.stringify(liveNews, null, 2) + "\n");
 const copy = new Map();
 
 for (const file of ["ui.txt", "stories.txt", "projects.txt", "reforms.txt", "university.txt", "about.txt"]) {
@@ -121,6 +125,8 @@ for (const [index, [lang, , file]] of locales.entries()) {
   const fragments = {
     ...pageLinks(file, (home) => home, homeUrl),
     aboutFile: aboutFile(file),
+    ...renderNews(liveNews, { t, escape, time, lang }),
+    liveNewsControls: controls([["all", "all"], ...newsSources.map(({ id, label }) => [id, label])], "searchNews"),
     newsControls: controls([["all", "all"], ...newsCategories.map((key) => [key, key])], "searchNews"),
     reformControls: controls([["all", "all"], ...Object.entries(stateLabel)], "searchReforms"),
     newsCards: news.map(([id, day, category, url, image]) =>

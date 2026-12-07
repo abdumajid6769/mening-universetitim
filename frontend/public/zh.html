@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#092f35">
-  <meta name="description" content="塔什干灌溉农业机械化工程师学院动态、乌兹别克斯坦新闻、总统倡议与已建项目。">
-  <title>TIQXMMI kutubxonasi — 乌兹别克斯坦与塔什干灌溉农业机械化工程师学院新闻</title>
+  <meta name="description" content="TIIAME、高等教育和水资源管理的官方资讯，以及大学校史和发展战略。">
+  <title>TIIAME 图书馆 — 新闻、校史与研究</title>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="TIQXMMI kutubxonasi — 乌兹别克斯坦与塔什干灌溉农业机械化工程师学院新闻">
-  <meta property="og:description" content="塔什干灌溉农业机械化工程师学院动态、乌兹别克斯坦新闻、总统倡议与已建项目。">
+  <meta property="og:title" content="TIIAME 图书馆 — 新闻、校史与研究">
+  <meta property="og:description" content="TIIAME、高等教育和水资源管理的官方资讯，以及大学校史和发展战略。">
   <meta property="og:image" content="https://abdumajid6769.github.io/mening-universetitim/assets/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light">
@@ -23,16 +23,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portal.css">
   <script src="app.js" defer></script>
 </head>
-<body>
+<body class="portal-home">
   <a href="#main" class="skip">跳转到主要内容</a>
   <header class="masthead">
     <div class="wrap top">
       <a class="brand" href="#main"><span class="mark" aria-hidden="true">≋</span>TIQXMMI kutubxonasi</a>
-      <nav class="main-nav" role="tablist" aria-label="主导航">
-        <button type="button" id="tab-tarix" role="tab" aria-controls="tarix" aria-selected="true" data-section-switch="tarix">TIIAME历史</button>
-        <button type="button" id="tab-kelajak" role="tab" aria-controls="kelajak" aria-selected="false" data-section-switch="kelajak">TIIAME的未来</button>
+      <nav class="main-nav" aria-label="主导航">
+        <a class="news-nav-link" href="#yangiliklar">新闻</a>
+        <div class="main-tabs" role="tablist" aria-label="主要栏目">
+          <button type="button" id="tab-tarix" role="tab" aria-controls="tarix" aria-selected="true" data-section-switch="tarix">历史</button>
+          <button type="button" id="tab-kelajak" role="tab" aria-controls="kelajak" aria-selected="false" data-section-switch="kelajak">未来</button>
+        </div>
+        <a href="about-zh.html">关于项目</a>
       </nav>
       <a class="university-mark" href="#kelajak"><img src="assets/tiqxmm-logo.png" alt="塔什干灌溉农业机械化工程师学院国立研究型大学官方标识" width="170" height="49"></a>
     </div>
@@ -41,22 +46,329 @@
     </nav>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-image" src="assets/hero.jpg" alt="群山环绕的恰尔瓦克水库" width="1920" height="859" fetchpriority="high">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow">乌兹别克斯坦与 TIIAME</p>
-          <h1 id="hero-title">走近乌兹别克斯坦<br><em>见证建设与变革</em></h1>
-          <p>从教育与科研到交通和文化，了解乌兹别克斯坦新闻、总统倡议与 TIIAME 研究。</p>
-          <div class="actions"><a class="button primary" href="#yangiliklar">新闻</a><a class="button outline" href="#inshootlar">建设项目</a></div>
+    <section class="portal-hero" aria-labelledby="hero-title">
+      <div class="wrap portal-hero-inner">
+        <div class="portal-hero-copy">
+          <h1 id="hero-title">TIIAME <em>新闻与研究</em></h1>
+          <p>了解大学动态、科研进展与水资源管理新闻，查阅 TIIAME 校史与发展战略。</p>
+          <div class="actions"><a class="button primary" href="#yangiliklar">最新新闻</a><a class="button outline" href="#tarix">TIIAME历史</a></div>
         </div>
-        <a class="photo-caption" href="#surat-manbalari">恰尔瓦克水库 · 塔什干州</a>
+        <figure class="portal-hero-media">
+          <img src="assets/hero.jpg" alt="群山环绕的恰尔瓦克水库" width="1920" height="859" fetchpriority="high">
+          <figcaption><a href="#surat-manbalari">恰尔瓦克水库 · 塔什干州</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="newsroom" id="yangiliklar" aria-labelledby="newsroom-title">
+      <div class="wrap newsroom-inner">
+        <div class="newsroom-heading">
+          <div><h2 id="newsroom-title">最新新闻</h2><p>大学及各部委发布的乌兹别克语官方消息。</p></div>
+          <p class="newsroom-date">上次检查 <time datetime="2026-12-07T11:38:31.180Z">2026年12月7日 16:38</time></p>
+        </div>
+        <div data-list data-count="{n} 条结果">
+          <div class="controls" hidden><fieldset class="filters"><legend class="sr-only">筛选</legend><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="campus" aria-pressed="false">大学</button><button type="button" data-filter="education" aria-pressed="false">教育与科研</button><button type="button" data-filter="water" aria-pressed="false">水利</button></fieldset><label class="search"><span class="sr-only">搜索新闻</span><input type="search" placeholder="搜索新闻"></label></div><p class="sr-only" data-result-count role="status"></p>
+          <div class="headline-grid"><article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10148">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/344e338b37624e6ca119b7eebfd0dda6.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>大学</span><time datetime="2026-12-07">2026年12月7日</time></div>
+                <h3 lang="uz-Latn">Konstitutsiya va raqamli davr: Inson qadri, huquq va erkinliklari — yangi kelajak poydevori</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/257119">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/07/421e7cec-0cda-38ce-58c9-39a37766abee_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>教育与科研</span><time datetime="2026-12-07">2026年12月7日</time></div>
+                <h3 lang="uz-Latn">Ziyolilar kengaşi uçraşuvidagi taşabbuslar ijrosi muhokama qilindi</h3>
+                <div class="headline-source"><span>高等教育、科学与创新部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/256437">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/04/2e6595c6-12b2-15af-a9f6-20f2aeeab798_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>水利</span><time datetime="2026-12-04">2026年12月4日</time></div>
+                <h3 lang="uz-Latn">Suv xöjaligi vazirligi tizimida ma’naviy-ma’rifiy işlar samaradorligi baholandi</h3>
+                <div class="headline-source"><span>水资源管理部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10147">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/a1cb20a004394f6e9469f1c2d3bad7a5.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>大学</span><time datetime="2026-12-07">2026年12月7日</time></div>
+                <h3 lang="uz-Latn">Universitetimiz kafedra mudiri yuksak davlat mukofoti bilan taqdirlandi</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/256475">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/04/3386d313-ddb1-c41a-fff7-acd87405cbac_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>教育与科研</span><time datetime="2026-12-04">2026年12月4日</time></div>
+                <h3 lang="uz-Latn">Bilim, tajriba va hamkorlik: qurultoy doirasida panel sessiyalari ötkazildi</h3>
+                <div class="headline-source"><span>高等教育、科学与创新部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/256309">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/04/5befd7c2-2c76-184e-744a-5d7ba053f364_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>水利</span><time datetime="2026-12-04">2026年12月4日</time></div>
+                <h3 lang="uz-Latn">SUV XÖJALIGIDA RAQAMLAŞTIRIŞ – DAVR TALABI</h3>
+                <div class="headline-source"><span>水资源管理部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10146">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/02ef2c44ed514c258fecaa2f1da46d88.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>大学</span><time datetime="2026-12-07">2026年12月7日</time></div>
+                <h3 lang="uz-Latn">Xitoyning Northwest A&amp;F University Universitetida xalqaro ilmiy hamkorlik doirasida akademik taşrif amalga oşirildi.</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/256474">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/04/fd30dd5b-ca03-261f-1066-5651ec454c63_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>教育与科研</span><time datetime="2026-12-04">2026年12月4日</time></div>
+                <h3 lang="uz-Latn">Butunjahon vatandoşlar qurultoyi: muloqotdan amaliy hamkorlik sari</h3>
+                <div class="headline-source"><span>高等教育、科学与创新部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/256118">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/04/bd7a5924-58f5-a727-d49a-132e2bdad137_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>水利</span><time datetime="2026-12-04">2026年12月4日</time></div>
+                <h3 lang="uz-Latn">G20 sammiti: Özbekistonning global iqtisodiy muloqotdagi yangi imkoniyatlari</h3>
+                <div class="headline-source"><span>水资源管理部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10145">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/290eb9ff059041a5a217cab1a3dea671.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>大学</span><time datetime="2026-12-05">2026年12月5日</time></div>
+                <h3 lang="uz-Latn">“TIQXMMI” Milliy tadqiqot universiteti doktoranti — QS ImpACT Awards 2026 xalqaro mukofoti ğolibi!</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/256238">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/04/706f4a7c-f226-2553-257b-c425266f1782_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>教育与科研</span><time datetime="2026-12-03">2026年12月3日</time></div>
+                <h3 lang="uz-Latn">Xalqaro tajriba va amaliyot: bölajak maxsus pedagoglar Indoneziyada</h3>
+                <div class="headline-source"><span>高等教育、科学与创新部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/256108">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/04/973ecd2e-82d3-839d-3632-17324a9f19b7_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>水利</span><time datetime="2026-12-04">2026年12月4日</time></div>
+                <h3 lang="uz-Latn">“Daily News Hungary”: G20 sammiti Özbekiston uçun turizm sohasidagi hamkorlikning yangi imkoniyatlarini oçmoqda</h3>
+                <div class="headline-source"><span>水资源管理部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10144">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/26bc75bcb3fa4b1ebde45879b933db28.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>大学</span><time datetime="2026-12-05">2026年12月5日</time></div>
+                <h3 lang="uz-Latn">Navoiy viloyatida suv xöjaligining innovasion rivoji: ilmiy yeçimlar amaliyot bilan uyğunlaşmoqda</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/255946">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/03/35b145c4-0563-2bfa-56df-adc9cccdd291_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>教育与科研</span><time datetime="2026-12-03">2026年12月3日</time></div>
+                <h3 lang="uz-Latn">Fuqarolar murojaatlari — vazirlik eʼtibor markazida</h3>
+                <div class="headline-source"><span>高等教育、科学与创新部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/256009">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/03/5dcea537-94aa-c375-8010-79cab627a2e5_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>水利</span><time datetime="2026-12-03">2026年12月3日</time></div>
+                <h3 lang="uz-Latn">Davlat-xususiy şeriklik: imkoniyat bor, natija-çi?</h3>
+                <div class="headline-source"><span>水资源管理部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10143">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/15c256fe927c4d3f888206054e4a36da.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>大学</span><time datetime="2026-12-04">2026年12月4日</time></div>
+                <h3 lang="uz-Latn">Raqamli texnologiyalar va sunʼiy intellekt – iqtisodiyotning yangi oʻsish nuqtalari</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/255932">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/03/e6e3329e-1330-b32e-99a1-bf99e3d6e16e_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>教育与科研</span><time datetime="2026-12-03">2026年12月3日</time></div>
+                <h3 lang="uz-Latn">Sanoat muammolariga endi yoşlar yeçim beradi</h3>
+                <div class="headline-source"><span>高等教育、科学与创新部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/255975">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/03/94a3b200-9906-5c84-07c3-0ffa4c7648cb_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>水利</span><time datetime="2026-12-03">2026年12月3日</time></div>
+                <h3 lang="uz-Latn">Asaka tumanida suv ta’minoti bilan boğliq masalalar yeçimiga e’tibor qaratildi</h3>
+                <div class="headline-source"><span>水资源管理部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10142">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/f68bd7174bf2448fbb7625ff2714e233.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>大学</span><time datetime="2026-12-04">2026年12月4日</time></div>
+                <h3 lang="uz-Latn">Joriy yilning 3-dekabr kuni «SUEZ» kompaniyasi va «TIQXMMI» Milliy tadqiqot universiteti örtasida suv sohasida ta’lim, kasbiy tayyorgarlik va amaliy ilmiy tadqiqotlarni rivojlantirişga qaratilgan kelişuv bitimi imzolandi.</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/255922">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/03/b2c719e5-6a23-b04c-1e45-4b277355d853_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>教育与科研</span><time datetime="2026-12-03">2026年12月3日</time></div>
+                <h3 lang="uz-Latn">Navoiyda “Kelajak tadbirkori – 2026” körgazmasi ötkazildi</h3>
+                <div class="headline-source"><span>高等教育、科学与创新部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/255966">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/03/c8841e7e-390b-8f11-b465-67960c372c4c_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>水利</span><time datetime="2026-12-03">2026年12月3日</time></div>
+                <h3 lang="uz-Latn">Suv xöjaligi vaziri Pop tumani fermerlari va suvdan foydalanuvçilar bilan videomuloqot ötkazdi</h3>
+                <div class="headline-source"><span>水资源管理部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10141">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/99f02544da8744718a911b3beaddf78e.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>大学</span><time datetime="2026-12-02">2026年12月2日</time></div>
+                <h3 lang="uz-Latn">Andijon viloyatida suv tejovçi texnologiyalarning samaradorligi joyida örganildi</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/255917">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/03/8a69e907-b68b-a540-a9bf-3f651f664d65_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>教育与科研</span><time datetime="2026-12-03">2026年12月3日</time></div>
+                <h3 lang="uz-Latn">Sogʻlom bola — sifatli taʼlim va yorqin kelajak asosi</h3>
+                <div class="headline-source"><span>高等教育、科学与创新部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/255567">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/02/c5fe1357-df11-17f1-3d97-93930f6eae18_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>水利</span><time datetime="2026-12-02">2026年12月2日</time></div>
+                <h3 lang="uz-Latn">Suv xöjaligi vaziri Sayxunobodda fermerlar bilan sayyor qabul ötkazdi</h3>
+                <div class="headline-source"><span>水资源管理部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10140">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/19f25c3aa0cb48af9876626dd761ce34.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>大学</span><time datetime="2026-12-01">2026年12月1日</time></div>
+                <h3 lang="uz-Latn">“Iqlim özgarişi şaroitida suv resurslaridan samarali foydalaniş: muammo va yeçimlar” mavzusidagi Respublika ilmiy-amaliy anjumani yuqori saviyada bölib ötdi</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/255859">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/03/d044f947-5978-5142-5d48-8406a49d2db7_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>教育与科研</span><time datetime="2026-12-03">2026年12月3日</time></div>
+                <h3 lang="uz-Latn">Xorazmda “Universiada – 2026/2027” sport musobaqalarining şaxmat va şaşka böyiça respublika final bosqiçi ğoliblari taqdirlandi</h3>
+                <div class="headline-source"><span>高等教育、科学与创新部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/255564">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/02/daa3ebf3-20f3-8555-b57c-cadd8b2459fa_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>水利</span><time datetime="2026-12-02">2026年12月2日</time></div>
+                <h3 lang="uz-Latn">Suv xöjaligi vaziri Şarof Raşidov tumanida sayyor qabul ötkazdi</h3>
+                <div class="headline-source"><span>水资源管理部</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article></div>
+          <p class="empty" hidden>未找到匹配内容。</p>
+          <button type="button" class="newsroom-more" data-list-more="9" hidden>更多新闻</button>
+        </div>
+        <nav class="newsroom-sources" aria-label="官方来源"><span>官方来源</span><a href="https://tiiame.uz/news">TIQXMMI MTU</a><a href="https://gov.uz/oz/edu/news/news">高等教育、科学与创新部</a><a href="https://gov.uz/oz/suvchi/news/news">水资源管理部</a></nav>
+        <details class="newsroom-archive">
+          <summary>往期新闻</summary>
+          <div class="newsroom-archive-inner" data-list data-count="{n} 条结果">
+            <div class="controls" hidden><fieldset class="filters"><legend class="sr-only">筛选</legend><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="education" aria-pressed="false">教育与科研</button><button type="button" data-filter="city" aria-pressed="false">城市建设</button><button type="button" data-filter="energy" aria-pressed="false">能源与工业</button><button type="button" data-filter="transport" aria-pressed="false">交通</button><button type="button" data-filter="culture" aria-pressed="false">文化</button><button type="button" data-filter="water" aria-pressed="false">水利</button></fieldset><label class="search"><span class="sr-only">搜索新闻</span><input type="search" placeholder="搜索新闻"></label></div><p class="sr-only" data-result-count role="status"></p>
+            <div class="news-grid"><article class="news-card" data-item="education"><a class="photo-link" href="assets/meeting-rector-1.jpg" data-photo><img src="assets/meeting-rector-1.jpg" alt="总统写给孙子的信中人生箴言走进校园" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">教育与科研</span><time datetime="2026-11-27">2026年11月27日</time></div><h3>总统写给孙子的信中人生箴言走进校园</h3><p>在塔什干灌溉与农业机械化工程师国立研究大学，各学院持续举行由校长参加的教育交流会，向学生介绍总统写给孙子沙夫卡特别克的信中所蕴含的人生经验与教诲。</p><p>校长结合生活实例阐释信中思想的意义，重点谈到求知与持续自我提升、合理使用现代技术和人工智能、学习外语以及坚守民族价值观。</p><p>珍惜每一分钟、树立明确目标、努力报效祖国等寄语，旨在增强青年一代的责任感、未来信心和服务国家发展的志向。</p><div class="news-photo-grid"><figure><a class="photo-link" href="assets/meeting-rector-2.jpg" data-photo><img src="assets/meeting-rector-2.jpg" alt="校长在交流会上发言" loading="lazy"></a><figcaption>校长在交流会上发言</figcaption></figure><figure><a class="photo-link" href="assets/meeting-rector-3.jpg" data-photo><img src="assets/meeting-rector-3.jpg" alt="参加交流会的学生" loading="lazy"></a><figcaption>参加交流会的学生</figcaption></figure><figure><a class="photo-link" href="assets/meeting-rector-4.jpg" data-photo><img src="assets/meeting-rector-4.jpg" alt="交流会与会者" loading="lazy"></a><figcaption>交流会与会者</figcaption></figure></div><a href="https://www.tiiame.uz/news?id=10135">官方来源</a></div></article>
+          <article class="news-card" data-item="education"><a class="photo-link" href="assets/physics.jpg" data-photo><img src="assets/physics.jpg" alt="TIIAME 附属学校在物理奥赛中获奖" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">教育与科研</span><time datetime="2026-11-23">2026年11月23日</time></div><h3>TIIAME 附属学校在物理奥赛中获奖</h3><p>附属专门学校的学生和导师因国际物理奥赛成绩获得表彰。</p><a href="https://www.tiiame.uz/news?id=10128">官方来源</a></div></article>
+          <article class="news-card" data-item="water"><a class="photo-link" href="assets/water-saving-news.jpg" data-photo><img src="assets/water-saving-news.jpg" alt="2026 年节水成果" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">水利</span><time datetime="2026-11-19">2026年11月19日</time></div><h3>2026 年节水成果</h3><p>水利部公布，1 至 10 月共节水 106.9 亿立方米。</p><a href="https://gov.uz/oz/suvchi/news/view/249915">官方来源</a></div></article>
+          <article class="news-card" data-item="city"><a class="photo-link" href="assets/new-tashkent-news.jpg" data-photo><img src="assets/new-tashkent-news.jpg" alt="新塔什干的建设与绿化" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">城市建设</span><time datetime="2026-11-18">2026年11月18日</time></div><h3>新塔什干的建设与绿化</h3><p>总统会议审议了施工进度、统一建筑规划及秋季植树工作。</p><a href="https://www.president.uz/oz/lists/view/9871">官方来源</a></div></article>
+          <article class="news-card" data-item="education"><a class="photo-link" href="assets/rectors-forum.jpg" data-photo><img src="assets/rectors-forum.jpg" alt="TIIAME 举办乌兹别克斯坦—约旦大学校长论坛" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">教育与科研</span><time datetime="2026-11-17">2026年11月17日</time></div><h3>TIIAME 举办乌兹别克斯坦—约旦大学校长论坛</h3><p>两国高校就联合培养、科研和学术交流达成协议。</p><a href="https://www.tiiame.uz/news?id=10122">官方来源</a></div></article>
+          <article class="news-card" data-item="education"><a class="photo-link" href="assets/british-council-news.jpg" data-photo><img src="assets/british-council-news.jpg" alt="英国文化教育协会表彰 TIIAME 校长" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">教育与科研</span><time datetime="2026-11-17">2026年11月17日</time></div><h3>英国文化教育协会表彰 TIIAME 校长</h3><p>巴霍迪尔·米尔扎耶夫因国际考试组织工作获得专项奖。</p><a href="https://www.tiiame.uz/news?id=10119">官方来源</a></div></article>
+          <article class="news-card" data-item="education"><a class="photo-link" href="assets/ai-water-news.jpg" data-photo><img src="assets/ai-water-news.jpg" alt="TIIAME 推进人工智能教学" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">教育与科研</span><time datetime="2026-11-09">2026年11月9日</time></div><h3>TIIAME 推进人工智能教学</h3><p>大学公布了将人工智能引入教学的改革安排。</p><a href="https://www.tiiame.uz/news?id=10111">官方来源</a></div></article>
+          <article class="news-card" data-item="energy"><a class="photo-link" href="assets/industry-news.jpg" data-photo><img src="assets/industry-news.jpg" alt="电气设备制造业新增产能" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">能源与工业</span><time datetime="2026-11-09">2026年11月9日</time></div><h3>电气设备制造业新增产能</h3><p>在与总统的座谈会上，该行业报告已投用 413 个新增生产设施。</p><a href="https://www.president.uz/oz/lists/view/9831">官方来源</a></div></article>
+          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/imam-bukhari.jpg" data-photo><img src="assets/imam-bukhari.jpg" alt="伊玛目布哈里纪念建筑群重建" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">文化</span><time datetime="2026-10-18">2026年10月18日</time></div><h3>伊玛目布哈里纪念建筑群重建</h3><p>总统考察了撒马尔罕州重建建筑群为朝圣者提供的设施。</p><a href="https://www.president.uz/oz/lists/view/9737">官方来源</a></div></article>
+          <article class="news-card" data-item="city"><a class="photo-link" href="assets/new-tashkent.jpg" data-photo><img src="assets/new-tashkent.jpg" alt="新塔什干七个项目投入使用" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">城市建设</span><time datetime="2026-10-12">2026年10月12日</time></div><h3>新塔什干七个项目投入使用</h3><p>启用项目包括一所可容纳 2,000 名学生的学校、滨水公园和能源设施。</p><a href="https://www.president.uz/oz/lists/view/9707">官方来源</a></div></article>
+          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/national-museum-news.jpg" data-photo><img src="assets/national-museum-news.jpg" alt="乌兹别克斯坦国家博物馆建设" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">文化</span><time datetime="2026-09-11">2026年9月11日</time></div><h3>乌兹别克斯坦国家博物馆建设</h3><p>总统考察了由安藤忠雄设计的博物馆工地，项目仍在建设中。</p><a href="https://www.president.uz/oz/lists/view/9600">官方来源</a></div></article>
+          <article class="news-card" data-item="energy"><a class="photo-link" href="assets/regional-energy-news.jpg" data-photo><img src="assets/regional-energy-news.jpg" alt="改善各地区能源供应" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">能源与工业</span><time datetime="2026-08-13">2026年8月13日</time></div><h3>改善各地区能源供应</h3><p>有关部门向总统汇报了 14 个区的试点、减少能源损耗的措施和五年计划。</p><a href="https://www.president.uz/oz/lists/view/9496">官方来源</a></div></article>
+          <article class="news-card" data-item="transport"><a class="photo-link" href="assets/railway-news.jpg" data-photo><img src="assets/railway-news.jpg" alt="铁路网新增线路" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">交通</span><time datetime="2026-07-31">2026年7月31日</time></div><h3>铁路网新增线路</h3><p>撒马尔罕至乌尔古特、乌尔根奇机场至希瓦铁路建成；纳沃伊至布哈拉第二条电气化线路已启用。</p><a href="https://www.president.uz/oz/lists/view/9479">官方来源</a></div></article>
+          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/civilization-forum-news.jpg" data-photo><img src="assets/civilization-forum-news.jpg" alt="伊斯兰文明国际论坛" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">文化</span><time datetime="2026-07-07">2026年7月7日</time></div><h3>伊斯兰文明国际论坛</h3><p>在乌兹别克斯坦伊斯兰文明中心举行的首届论坛吸引了 40 多个国家的代表。</p><a href="https://www.president.uz/oz/lists/view/9390">官方来源</a></div></article></div>
+            <p class="empty" hidden>未找到匹配内容。</p>
+          </div>
+        </details>
       </div>
     </section>
 
     <section class="section-index" aria-labelledby="sections-title">
       <div class="wrap section-index-inner">
-        <div class="section-index-heading"><h2 id="sections-title">主要栏目</h2><p>选择主题：大学、总统倡议、水资源、改革或知识资源。</p></div>
+        <div class="section-index-heading"><h2 id="sections-title">主要栏目</h2></div>
         <div class="primary-path-grid">
           <button class="primary-path" type="button" data-section-switch="tarix"><h3>TIIAME历史</h3><p>从1923年的工程教育起步，到成为国家研究型大学。</p></button>
           <button class="primary-path" type="button" data-section-switch="kelajak"><h3>TIIAME的未来</h3><p>聚焦科研、数字教育、国际合作与水安全的新阶段。</p></button>
@@ -137,26 +449,6 @@
           <article class="strategy-card"><span>2030</span><h3>TIIAME国家研究型大学2030年前发展规划</h3><p>PQ-122号决议提出对接国际教育标准、建设“数字大学”平台、培养工程人才并加强科研与产业联系。</p><a href="https://lex.uz/uz/acts/-8115447">官方来源 · PQ-122</a></article>
         </div>
       </div>
-    </section>
-
-    <section class="wrap section" id="yangiliklar" data-list data-count="{n} 条结果">
-      <div class="section-heading split-heading"><h2>新闻</h2><p>大学动态、科研合作与国家重点项目。</p></div>
-      <div class="controls" hidden><fieldset class="filters"><legend class="sr-only">筛选</legend><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="education" aria-pressed="false">教育与科研</button><button type="button" data-filter="city" aria-pressed="false">城市建设</button><button type="button" data-filter="energy" aria-pressed="false">能源与工业</button><button type="button" data-filter="transport" aria-pressed="false">交通</button><button type="button" data-filter="culture" aria-pressed="false">文化</button><button type="button" data-filter="water" aria-pressed="false">水利</button></fieldset><label class="search"><span class="sr-only">搜索新闻</span><input type="search" placeholder="搜索新闻"></label></div><p class="sr-only" data-result-count role="status"></p>
-      <div class="news-grid"><article class="news-card" data-item="education"><a class="photo-link" href="assets/meeting-rector-1.jpg" data-photo><img src="assets/meeting-rector-1.jpg" alt="总统写给孙子的信中人生箴言走进校园" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">教育与科研</span><time datetime="2026-11-27">2026年11月27日</time></div><h3>总统写给孙子的信中人生箴言走进校园</h3><p>在塔什干灌溉与农业机械化工程师国立研究大学，各学院持续举行由校长参加的教育交流会，向学生介绍总统写给孙子沙夫卡特别克的信中所蕴含的人生经验与教诲。</p><p>校长结合生活实例阐释信中思想的意义，重点谈到求知与持续自我提升、合理使用现代技术和人工智能、学习外语以及坚守民族价值观。</p><p>珍惜每一分钟、树立明确目标、努力报效祖国等寄语，旨在增强青年一代的责任感、未来信心和服务国家发展的志向。</p><div class="news-photo-grid"><figure><a class="photo-link" href="assets/meeting-rector-2.jpg" data-photo><img src="assets/meeting-rector-2.jpg" alt="校长在交流会上发言" loading="lazy"></a><figcaption>校长在交流会上发言</figcaption></figure><figure><a class="photo-link" href="assets/meeting-rector-3.jpg" data-photo><img src="assets/meeting-rector-3.jpg" alt="参加交流会的学生" loading="lazy"></a><figcaption>参加交流会的学生</figcaption></figure><figure><a class="photo-link" href="assets/meeting-rector-4.jpg" data-photo><img src="assets/meeting-rector-4.jpg" alt="交流会与会者" loading="lazy"></a><figcaption>交流会与会者</figcaption></figure></div><a href="https://www.tiiame.uz/news?id=10135">官方来源</a></div></article>
-          <article class="news-card" data-item="education"><a class="photo-link" href="assets/physics.jpg" data-photo><img src="assets/physics.jpg" alt="TIIAME 附属学校在物理奥赛中获奖" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">教育与科研</span><time datetime="2026-11-23">2026年11月23日</time></div><h3>TIIAME 附属学校在物理奥赛中获奖</h3><p>附属专门学校的学生和导师因国际物理奥赛成绩获得表彰。</p><a href="https://www.tiiame.uz/news?id=10128">官方来源</a></div></article>
-          <article class="news-card" data-item="water"><a class="photo-link" href="assets/water-saving-news.jpg" data-photo><img src="assets/water-saving-news.jpg" alt="2026 年节水成果" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">水利</span><time datetime="2026-11-19">2026年11月19日</time></div><h3>2026 年节水成果</h3><p>水利部公布，1 至 10 月共节水 106.9 亿立方米。</p><a href="https://gov.uz/oz/suvchi/news/view/249915">官方来源</a></div></article>
-          <article class="news-card" data-item="city"><a class="photo-link" href="assets/new-tashkent-news.jpg" data-photo><img src="assets/new-tashkent-news.jpg" alt="新塔什干的建设与绿化" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">城市建设</span><time datetime="2026-11-18">2026年11月18日</time></div><h3>新塔什干的建设与绿化</h3><p>总统会议审议了施工进度、统一建筑规划及秋季植树工作。</p><a href="https://www.president.uz/oz/lists/view/9871">官方来源</a></div></article>
-          <article class="news-card" data-item="education"><a class="photo-link" href="assets/rectors-forum.jpg" data-photo><img src="assets/rectors-forum.jpg" alt="TIIAME 举办乌兹别克斯坦—约旦大学校长论坛" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">教育与科研</span><time datetime="2026-11-17">2026年11月17日</time></div><h3>TIIAME 举办乌兹别克斯坦—约旦大学校长论坛</h3><p>两国高校就联合培养、科研和学术交流达成协议。</p><a href="https://www.tiiame.uz/news?id=10122">官方来源</a></div></article>
-          <article class="news-card" data-item="education"><a class="photo-link" href="assets/british-council-news.jpg" data-photo><img src="assets/british-council-news.jpg" alt="英国文化教育协会表彰 TIIAME 校长" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">教育与科研</span><time datetime="2026-11-17">2026年11月17日</time></div><h3>英国文化教育协会表彰 TIIAME 校长</h3><p>巴霍迪尔·米尔扎耶夫因国际考试组织工作获得专项奖。</p><a href="https://www.tiiame.uz/news?id=10119">官方来源</a></div></article>
-          <article class="news-card" data-item="education"><a class="photo-link" href="assets/ai-water-news.jpg" data-photo><img src="assets/ai-water-news.jpg" alt="TIIAME 推进人工智能教学" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">教育与科研</span><time datetime="2026-11-09">2026年11月9日</time></div><h3>TIIAME 推进人工智能教学</h3><p>大学公布了将人工智能引入教学的改革安排。</p><a href="https://www.tiiame.uz/news?id=10111">官方来源</a></div></article>
-          <article class="news-card" data-item="energy"><a class="photo-link" href="assets/industry-news.jpg" data-photo><img src="assets/industry-news.jpg" alt="电气设备制造业新增产能" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">能源与工业</span><time datetime="2026-11-09">2026年11月9日</time></div><h3>电气设备制造业新增产能</h3><p>在与总统的座谈会上，该行业报告已投用 413 个新增生产设施。</p><a href="https://www.president.uz/oz/lists/view/9831">官方来源</a></div></article>
-          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/imam-bukhari.jpg" data-photo><img src="assets/imam-bukhari.jpg" alt="伊玛目布哈里纪念建筑群重建" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">文化</span><time datetime="2026-10-18">2026年10月18日</time></div><h3>伊玛目布哈里纪念建筑群重建</h3><p>总统考察了撒马尔罕州重建建筑群为朝圣者提供的设施。</p><a href="https://www.president.uz/oz/lists/view/9737">官方来源</a></div></article>
-          <article class="news-card" data-item="city"><a class="photo-link" href="assets/new-tashkent.jpg" data-photo><img src="assets/new-tashkent.jpg" alt="新塔什干七个项目投入使用" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">城市建设</span><time datetime="2026-10-12">2026年10月12日</time></div><h3>新塔什干七个项目投入使用</h3><p>启用项目包括一所可容纳 2,000 名学生的学校、滨水公园和能源设施。</p><a href="https://www.president.uz/oz/lists/view/9707">官方来源</a></div></article>
-          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/national-museum-news.jpg" data-photo><img src="assets/national-museum-news.jpg" alt="乌兹别克斯坦国家博物馆建设" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">文化</span><time datetime="2026-09-11">2026年9月11日</time></div><h3>乌兹别克斯坦国家博物馆建设</h3><p>总统考察了由安藤忠雄设计的博物馆工地，项目仍在建设中。</p><a href="https://www.president.uz/oz/lists/view/9600">官方来源</a></div></article>
-          <article class="news-card" data-item="energy"><a class="photo-link" href="assets/regional-energy-news.jpg" data-photo><img src="assets/regional-energy-news.jpg" alt="改善各地区能源供应" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">能源与工业</span><time datetime="2026-08-13">2026年8月13日</time></div><h3>改善各地区能源供应</h3><p>有关部门向总统汇报了 14 个区的试点、减少能源损耗的措施和五年计划。</p><a href="https://www.president.uz/oz/lists/view/9496">官方来源</a></div></article>
-          <article class="news-card" data-item="transport"><a class="photo-link" href="assets/railway-news.jpg" data-photo><img src="assets/railway-news.jpg" alt="铁路网新增线路" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">交通</span><time datetime="2026-07-31">2026年7月31日</time></div><h3>铁路网新增线路</h3><p>撒马尔罕至乌尔古特、乌尔根奇机场至希瓦铁路建成；纳沃伊至布哈拉第二条电气化线路已启用。</p><a href="https://www.president.uz/oz/lists/view/9479">官方来源</a></div></article>
-          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/civilization-forum-news.jpg" data-photo><img src="assets/civilization-forum-news.jpg" alt="伊斯兰文明国际论坛" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">文化</span><time datetime="2026-07-07">2026年7月7日</time></div><h3>伊斯兰文明国际论坛</h3><p>在乌兹别克斯坦伊斯兰文明中心举行的首届论坛吸引了 40 多个国家的代表。</p><a href="https://www.president.uz/oz/lists/view/9390">官方来源</a></div></article></div>
-      <p class="empty" hidden>未找到匹配内容。</p>
     </section>
 
     <section class="wrap section" id="universitet">

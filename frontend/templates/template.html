@@ -17,16 +17,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portal.css">
   <script src="app.js" defer></script>
 </head>
-<body>
+<body class="portal-home">
   <a href="#main" class="skip">{{skip}}</a>
   <header class="masthead">
     <div class="wrap top">
       <a class="brand" href="#main"><span class="mark" aria-hidden="true">≋</span>TIQXMMI kutubxonasi</a>
-      <nav class="main-nav" role="tablist" aria-label="{{nav}}">
-        <button type="button" id="tab-tarix" role="tab" aria-controls="tarix" aria-selected="true" data-section-switch="tarix">{{historyTitle}}</button>
-        <button type="button" id="tab-kelajak" role="tab" aria-controls="kelajak" aria-selected="false" data-section-switch="kelajak">{{futureTitle}}</button>
+      <nav class="main-nav" aria-label="{{nav}}">
+        <a class="news-nav-link" href="#yangiliklar">{{news}}</a>
+        <div class="main-tabs" role="tablist" aria-label="{{sectionsTitle}}">
+          <button type="button" id="tab-tarix" role="tab" aria-controls="tarix" aria-selected="true" data-section-switch="tarix">{{historyMenu}}</button>
+          <button type="button" id="tab-kelajak" role="tab" aria-controls="kelajak" aria-selected="false" data-section-switch="kelajak">{{futureMenu}}</button>
+        </div>
+        <a href="{{{aboutFile}}}">{{aboutNav}}</a>
       </nav>
       <a class="university-mark" href="#kelajak"><img src="assets/tiqxmm-logo.png" alt="{{logo}}" width="170" height="49"></a>
     </div>
@@ -35,22 +40,47 @@
     </nav>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-image" src="assets/hero.jpg" alt="{{heroPhoto}}" width="1920" height="859" fetchpriority="high">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow">{{eyebrow}}</p>
-          <h1 id="hero-title">{{heroA}}<br><em>{{heroB}}</em></h1>
+    <section class="portal-hero" aria-labelledby="hero-title">
+      <div class="wrap portal-hero-inner">
+        <div class="portal-hero-copy">
+          <h1 id="hero-title">{{heroA}} <em>{{heroB}}</em></h1>
           <p>{{heroDesc}}</p>
-          <div class="actions"><a class="button primary" href="#yangiliklar">{{news}}</a><a class="button outline" href="#inshootlar">{{projects}}</a></div>
+          <div class="actions"><a class="button primary" href="#yangiliklar">{{latestNews}}</a><a class="button outline" href="#tarix">{{historyTitle}}</a></div>
         </div>
-        <a class="photo-caption" href="#surat-manbalari">{{heroCaption}}</a>
+        <figure class="portal-hero-media">
+          <img src="assets/hero.jpg" alt="{{heroPhoto}}" width="1920" height="859" fetchpriority="high">
+          <figcaption><a href="#surat-manbalari">{{heroCaption}}</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="newsroom" id="yangiliklar" aria-labelledby="newsroom-title">
+      <div class="wrap newsroom-inner">
+        <div class="newsroom-heading">
+          <div><h2 id="newsroom-title">{{latestNews}}</h2><p>{{liveNewsIntro}}</p></div>
+          {{{liveNewsMeta}}}
+        </div>
+        <div data-list data-count="{{results}}">
+          {{{liveNewsControls}}}
+          <div class="headline-grid">{{{liveNewsCards}}}</div>
+          <p class="empty" hidden>{{noResults}}</p>
+          <button type="button" class="newsroom-more" data-list-more="9" hidden>{{moreNews}}</button>
+        </div>
+        <nav class="newsroom-sources" aria-label="{{officialSources}}"><span>{{officialSources}}</span>{{{liveNewsSources}}}</nav>
+        <details class="newsroom-archive">
+          <summary>{{newsArchive}}</summary>
+          <div class="newsroom-archive-inner" data-list data-count="{{results}}">
+            {{{newsControls}}}
+            <div class="news-grid">{{{newsCards}}}</div>
+            <p class="empty" hidden>{{noResults}}</p>
+          </div>
+        </details>
       </div>
     </section>
 
     <section class="section-index" aria-labelledby="sections-title">
       <div class="wrap section-index-inner">
-        <div class="section-index-heading"><h2 id="sections-title">{{sectionsTitle}}</h2><p>{{sectionsIntro}}</p></div>
+        <div class="section-index-heading"><h2 id="sections-title">{{sectionsTitle}}</h2></div>
         <div class="primary-path-grid">
           <button class="primary-path" type="button" data-section-switch="tarix"><h3>{{historyTitle}}</h3><p>{{historyIntro}}</p></button>
           <button class="primary-path" type="button" data-section-switch="kelajak"><h3>{{futureTitle}}</h3><p>{{futureIntro}}</p></button>
@@ -126,13 +156,6 @@
           <article class="strategy-card"><span>2030</span><h3>{{sUniProgramTitle}}</h3><p>{{sUniProgramText}}</p><a href="https://lex.uz/uz/acts/-8115447">{{source}} · PQ-122</a></article>
         </div>
       </div>
-    </section>
-
-    <section class="wrap section" id="yangiliklar" data-list data-count="{{results}}">
-      <div class="section-heading split-heading"><h2>{{news}}</h2><p>{{newsIntro}}</p></div>
-      {{{newsControls}}}
-      <div class="news-grid">{{{newsCards}}}</div>
-      <p class="empty" hidden>{{noResults}}</p>
     </section>
 
     <section class="wrap section" id="universitet">

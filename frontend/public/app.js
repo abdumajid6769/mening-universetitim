@@ -66,31 +66,37 @@ for (const list of document.querySelectorAll("[data-list]")) {
   const search = controls.querySelector("input");
   const empty = list.querySelector(".empty");
   const count = list.querySelector("[data-result-count]");
+  const more = list.querySelector("[data-list-more]");
+  const pageSize = more ? Number(more.dataset.listMore) : Infinity;
   const items = [...list.querySelectorAll("[data-item]")].map((element) => ({
     element,
     category: element.dataset.item,
-    text: normalizeSearch(element.innerText),
+    text: normalizeSearch(element.textContent),
   }));
   let activeCategory = "all";
+  let limit = pageSize;
 
   function updateResults() {
     const terms = normalizeSearch(search.value).split(/\s+/).filter(Boolean);
-    let visible = 0;
+    let matches = 0;
 
     for (const item of items) {
       const matchesCategory = activeCategory === "all" || activeCategory === item.category;
       const matchesSearch = terms.every((term) => item.text.includes(term));
-      item.element.hidden = !(matchesCategory && matchesSearch);
-      visible += Number(!item.element.hidden);
+      const matchesFilter = matchesCategory && matchesSearch;
+      if (matchesFilter) matches++;
+      item.element.hidden = !matchesFilter || matches > limit;
     }
 
-    empty.hidden = visible > 0;
-    count.textContent = list.dataset.count.replace("{n}", String(visible));
+    empty.hidden = matches > 0;
+    if (more) more.hidden = matches <= limit;
+    count.textContent = list.dataset.count.replace("{n}", String(matches));
   }
 
   for (const button of filters) {
     button.addEventListener("click", () => {
       activeCategory = button.dataset.filter;
+      limit = pageSize;
       for (const filter of filters) {
         filter.setAttribute("aria-pressed", String(filter === button));
       }
@@ -98,9 +104,24 @@ for (const list of document.querySelectorAll("[data-list]")) {
     });
   }
 
-  search.addEventListener("input", updateResults);
+  search.addEventListener("input", () => {
+    limit = pageSize;
+    updateResults();
+  });
+  more?.addEventListener("click", () => {
+    const hiddenItems = items.filter(({ element }) => element.hidden);
+    limit += pageSize;
+    updateResults();
+    hiddenItems.find(({ element }) => !element.hidden)?.element.querySelector("a")?.focus();
+  });
   controls.hidden = false;
   updateResults();
+}
+
+for (const image of document.querySelectorAll(".headline-image img")) {
+  const removeBrokenImage = () => image.closest(".headline-image").remove();
+  image.addEventListener("error", removeBrokenImage, { once: true });
+  if (image.complete && !image.naturalWidth) removeBrokenImage();
 }
 
 const viewer = document.querySelector("#photo-viewer");

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#092f35">
-  <meta name="description" content="TIIAME, Özbegistanyň habarlary, Prezidentiň başlangyçlary we gurlan desgalar.">
-  <title>TIQXMMI kutubxonasi — Özbegistanyň we TIIAME-niň habarlary</title>
+  <meta name="description" content="TIIAME, ýokary bilim we suw hojalygy boýunça resmi habarlar, uniwersitetiň taryhy we ösüş strategiýalary.">
+  <title>TIIAME kitaphanasy — habarlar, taryh we barlaglar</title>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="TIQXMMI kutubxonasi — Özbegistanyň we TIIAME-niň habarlary">
-  <meta property="og:description" content="TIIAME, Özbegistanyň habarlary, Prezidentiň başlangyçlary we gurlan desgalar.">
+  <meta property="og:title" content="TIIAME kitaphanasy — habarlar, taryh we barlaglar">
+  <meta property="og:description" content="TIIAME, ýokary bilim we suw hojalygy boýunça resmi habarlar, uniwersitetiň taryhy we ösüş strategiýalary.">
   <meta property="og:image" content="https://abdumajid6769.github.io/mening-universetitim/assets/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light">
@@ -23,16 +23,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portal.css">
   <script src="app.js" defer></script>
 </head>
-<body>
+<body class="portal-home">
   <a href="#main" class="skip">Esasy mazmuna geç</a>
   <header class="masthead">
     <div class="wrap top">
       <a class="brand" href="#main"><span class="mark" aria-hidden="true">≋</span>TIQXMMI kutubxonasi</a>
-      <nav class="main-nav" role="tablist" aria-label="Esasy menýu">
-        <button type="button" id="tab-tarix" role="tab" aria-controls="tarix" aria-selected="true" data-section-switch="tarix">TIIAME taryhy</button>
-        <button type="button" id="tab-kelajak" role="tab" aria-controls="kelajak" aria-selected="false" data-section-switch="kelajak">TIIAME-niň geljegi</button>
+      <nav class="main-nav" aria-label="Esasy menýu">
+        <a class="news-nav-link" href="#yangiliklar">Habarlar</a>
+        <div class="main-tabs" role="tablist" aria-label="Esasy bölümler">
+          <button type="button" id="tab-tarix" role="tab" aria-controls="tarix" aria-selected="true" data-section-switch="tarix">Taryh</button>
+          <button type="button" id="tab-kelajak" role="tab" aria-controls="kelajak" aria-selected="false" data-section-switch="kelajak">Geljek</button>
+        </div>
+        <a href="about-tk.html">Taslama barada</a>
       </nav>
       <a class="university-mark" href="#kelajak"><img src="assets/tiqxmm-logo.png" alt="TIIAME Milli ylmy-barlag uniwersitetiniň resmi nyşany" width="170" height="49"></a>
     </div>
@@ -41,22 +46,329 @@
     </nav>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-image" src="assets/hero.jpg" alt="Daglaryň arasyndaky Çarwak suw howdany" width="1920" height="859" fetchpriority="high">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow">Özbegistan we TIIAME</p>
-          <h1 id="hero-title">Özbegistan:<br><em>özgerişler ýoly</em></h1>
-          <p>Bilimden we ylymdan ulag hem-de medeniýete çenli. Özbegistanyň habarlary, Prezidentiň başlangyçlary we TIIAME-niň barlaglary.</p>
-          <div class="actions"><a class="button primary" href="#yangiliklar">Habarlar</a><a class="button outline" href="#inshootlar">Desgalar</a></div>
+    <section class="portal-hero" aria-labelledby="hero-title">
+      <div class="wrap portal-hero-inner">
+        <div class="portal-hero-copy">
+          <h1 id="hero-title">TIIAME <em>Habarlar we barlaglar</em></h1>
+          <p>Uniwersitetiň durmuşy, ylmy barlaglar we suw hojalygynyň habarlary. TIIAME-niň taryhy we ösüş strategiýalary bilen tanyşyň.</p>
+          <div class="actions"><a class="button primary" href="#yangiliklar">Soňky habarlar</a><a class="button outline" href="#tarix">TIIAME taryhy</a></div>
         </div>
-        <a class="photo-caption" href="#surat-manbalari">Çarwak suw howdany · Daşkent welaýaty</a>
+        <figure class="portal-hero-media">
+          <img src="assets/hero.jpg" alt="Daglaryň arasyndaky Çarwak suw howdany" width="1920" height="859" fetchpriority="high">
+          <figcaption><a href="#surat-manbalari">Çarwak suw howdany · Daşkent welaýaty</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="newsroom" id="yangiliklar" aria-labelledby="newsroom-title">
+      <div class="wrap newsroom-inner">
+        <div class="newsroom-heading">
+          <div><h2 id="newsroom-title">Soňky habarlar</h2><p>Uniwersitetiň we ministrlikleriň özbek dilindäki resmi habarlary.</p></div>
+          <p class="newsroom-date">Soňky barlag <time datetime="2026-12-07T11:38:31.180Z">7 dek 2026, 16:38</time></p>
+        </div>
+        <div data-list data-count="Netije: {n}">
+          <div class="controls" hidden><fieldset class="filters"><legend class="sr-only">Süzgüç</legend><button type="button" data-filter="all" aria-pressed="true">Hemmesi</button><button type="button" data-filter="campus" aria-pressed="false">Uniwersitet</button><button type="button" data-filter="education" aria-pressed="false">Bilim we ylym</button><button type="button" data-filter="water" aria-pressed="false">Suw hojalygy</button></fieldset><label class="search"><span class="sr-only">Habarlardan gözle</span><input type="search" placeholder="Habarlardan gözle"></label></div><p class="sr-only" data-result-count role="status"></p>
+          <div class="headline-grid"><article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10148">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/344e338b37624e6ca119b7eebfd0dda6.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Uniwersitet</span><time datetime="2026-12-07">7 dek 2026</time></div>
+                <h3 lang="uz-Latn">Konstitutsiya va raqamli davr: Inson qadri, huquq va erkinliklari — yangi kelajak poydevori</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/257119">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/07/421e7cec-0cda-38ce-58c9-39a37766abee_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Bilim we ylym</span><time datetime="2026-12-07">7 dek 2026</time></div>
+                <h3 lang="uz-Latn">Ziyolilar kengaşi uçraşuvidagi taşabbuslar ijrosi muhokama qilindi</h3>
+                <div class="headline-source"><span>Ýokary bilim, ylym we innowasiýalar ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/256437">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/04/2e6595c6-12b2-15af-a9f6-20f2aeeab798_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Suw hojalygy</span><time datetime="2026-12-04">4 dek 2026</time></div>
+                <h3 lang="uz-Latn">Suv xöjaligi vazirligi tizimida ma’naviy-ma’rifiy işlar samaradorligi baholandi</h3>
+                <div class="headline-source"><span>Suw hojalygy ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10147">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/a1cb20a004394f6e9469f1c2d3bad7a5.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Uniwersitet</span><time datetime="2026-12-07">7 dek 2026</time></div>
+                <h3 lang="uz-Latn">Universitetimiz kafedra mudiri yuksak davlat mukofoti bilan taqdirlandi</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/256475">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/04/3386d313-ddb1-c41a-fff7-acd87405cbac_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Bilim we ylym</span><time datetime="2026-12-04">4 dek 2026</time></div>
+                <h3 lang="uz-Latn">Bilim, tajriba va hamkorlik: qurultoy doirasida panel sessiyalari ötkazildi</h3>
+                <div class="headline-source"><span>Ýokary bilim, ylym we innowasiýalar ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/256309">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/04/5befd7c2-2c76-184e-744a-5d7ba053f364_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Suw hojalygy</span><time datetime="2026-12-04">4 dek 2026</time></div>
+                <h3 lang="uz-Latn">SUV XÖJALIGIDA RAQAMLAŞTIRIŞ – DAVR TALABI</h3>
+                <div class="headline-source"><span>Suw hojalygy ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10146">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/02ef2c44ed514c258fecaa2f1da46d88.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Uniwersitet</span><time datetime="2026-12-07">7 dek 2026</time></div>
+                <h3 lang="uz-Latn">Xitoyning Northwest A&amp;F University Universitetida xalqaro ilmiy hamkorlik doirasida akademik taşrif amalga oşirildi.</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/256474">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/04/fd30dd5b-ca03-261f-1066-5651ec454c63_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Bilim we ylym</span><time datetime="2026-12-04">4 dek 2026</time></div>
+                <h3 lang="uz-Latn">Butunjahon vatandoşlar qurultoyi: muloqotdan amaliy hamkorlik sari</h3>
+                <div class="headline-source"><span>Ýokary bilim, ylym we innowasiýalar ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/256118">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/04/bd7a5924-58f5-a727-d49a-132e2bdad137_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Suw hojalygy</span><time datetime="2026-12-04">4 dek 2026</time></div>
+                <h3 lang="uz-Latn">G20 sammiti: Özbekistonning global iqtisodiy muloqotdagi yangi imkoniyatlari</h3>
+                <div class="headline-source"><span>Suw hojalygy ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10145">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/290eb9ff059041a5a217cab1a3dea671.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Uniwersitet</span><time datetime="2026-12-05">5 dek 2026</time></div>
+                <h3 lang="uz-Latn">“TIQXMMI” Milliy tadqiqot universiteti doktoranti — QS ImpACT Awards 2026 xalqaro mukofoti ğolibi!</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/256238">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/04/706f4a7c-f226-2553-257b-c425266f1782_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Bilim we ylym</span><time datetime="2026-12-03">3 dek 2026</time></div>
+                <h3 lang="uz-Latn">Xalqaro tajriba va amaliyot: bölajak maxsus pedagoglar Indoneziyada</h3>
+                <div class="headline-source"><span>Ýokary bilim, ylym we innowasiýalar ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/256108">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/04/973ecd2e-82d3-839d-3632-17324a9f19b7_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Suw hojalygy</span><time datetime="2026-12-04">4 dek 2026</time></div>
+                <h3 lang="uz-Latn">“Daily News Hungary”: G20 sammiti Özbekiston uçun turizm sohasidagi hamkorlikning yangi imkoniyatlarini oçmoqda</h3>
+                <div class="headline-source"><span>Suw hojalygy ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10144">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/26bc75bcb3fa4b1ebde45879b933db28.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Uniwersitet</span><time datetime="2026-12-05">5 dek 2026</time></div>
+                <h3 lang="uz-Latn">Navoiy viloyatida suv xöjaligining innovasion rivoji: ilmiy yeçimlar amaliyot bilan uyğunlaşmoqda</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/255946">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/03/35b145c4-0563-2bfa-56df-adc9cccdd291_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Bilim we ylym</span><time datetime="2026-12-03">3 dek 2026</time></div>
+                <h3 lang="uz-Latn">Fuqarolar murojaatlari — vazirlik eʼtibor markazida</h3>
+                <div class="headline-source"><span>Ýokary bilim, ylym we innowasiýalar ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/256009">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/03/5dcea537-94aa-c375-8010-79cab627a2e5_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Suw hojalygy</span><time datetime="2026-12-03">3 dek 2026</time></div>
+                <h3 lang="uz-Latn">Davlat-xususiy şeriklik: imkoniyat bor, natija-çi?</h3>
+                <div class="headline-source"><span>Suw hojalygy ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10143">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/15c256fe927c4d3f888206054e4a36da.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Uniwersitet</span><time datetime="2026-12-04">4 dek 2026</time></div>
+                <h3 lang="uz-Latn">Raqamli texnologiyalar va sunʼiy intellekt – iqtisodiyotning yangi oʻsish nuqtalari</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/255932">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/03/e6e3329e-1330-b32e-99a1-bf99e3d6e16e_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Bilim we ylym</span><time datetime="2026-12-03">3 dek 2026</time></div>
+                <h3 lang="uz-Latn">Sanoat muammolariga endi yoşlar yeçim beradi</h3>
+                <div class="headline-source"><span>Ýokary bilim, ylym we innowasiýalar ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/255975">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/03/94a3b200-9906-5c84-07c3-0ffa4c7648cb_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Suw hojalygy</span><time datetime="2026-12-03">3 dek 2026</time></div>
+                <h3 lang="uz-Latn">Asaka tumanida suv ta’minoti bilan boğliq masalalar yeçimiga e’tibor qaratildi</h3>
+                <div class="headline-source"><span>Suw hojalygy ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10142">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/f68bd7174bf2448fbb7625ff2714e233.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Uniwersitet</span><time datetime="2026-12-04">4 dek 2026</time></div>
+                <h3 lang="uz-Latn">Joriy yilning 3-dekabr kuni «SUEZ» kompaniyasi va «TIQXMMI» Milliy tadqiqot universiteti örtasida suv sohasida ta’lim, kasbiy tayyorgarlik va amaliy ilmiy tadqiqotlarni rivojlantirişga qaratilgan kelişuv bitimi imzolandi.</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/255922">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/03/b2c719e5-6a23-b04c-1e45-4b277355d853_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Bilim we ylym</span><time datetime="2026-12-03">3 dek 2026</time></div>
+                <h3 lang="uz-Latn">Navoiyda “Kelajak tadbirkori – 2026” körgazmasi ötkazildi</h3>
+                <div class="headline-source"><span>Ýokary bilim, ylym we innowasiýalar ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/255966">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/03/c8841e7e-390b-8f11-b465-67960c372c4c_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Suw hojalygy</span><time datetime="2026-12-03">3 dek 2026</time></div>
+                <h3 lang="uz-Latn">Suv xöjaligi vaziri Pop tumani fermerlari va suvdan foydalanuvçilar bilan videomuloqot ötkazdi</h3>
+                <div class="headline-source"><span>Suw hojalygy ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10141">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/99f02544da8744718a911b3beaddf78e.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Uniwersitet</span><time datetime="2026-12-02">2 dek 2026</time></div>
+                <h3 lang="uz-Latn">Andijon viloyatida suv tejovçi texnologiyalarning samaradorligi joyida örganildi</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/255917">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/03/8a69e907-b68b-a540-a9bf-3f651f664d65_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Bilim we ylym</span><time datetime="2026-12-03">3 dek 2026</time></div>
+                <h3 lang="uz-Latn">Sogʻlom bola — sifatli taʼlim va yorqin kelajak asosi</h3>
+                <div class="headline-source"><span>Ýokary bilim, ylym we innowasiýalar ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/255567">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/02/c5fe1357-df11-17f1-3d97-93930f6eae18_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Suw hojalygy</span><time datetime="2026-12-02">2 dek 2026</time></div>
+                <h3 lang="uz-Latn">Suv xöjaligi vaziri Sayxunobodda fermerlar bilan sayyor qabul ötkazdi</h3>
+                <div class="headline-source"><span>Suw hojalygy ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10140">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/19f25c3aa0cb48af9876626dd761ce34.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Uniwersitet</span><time datetime="2026-12-01">1 dek 2026</time></div>
+                <h3 lang="uz-Latn">“Iqlim özgarişi şaroitida suv resurslaridan samarali foydalaniş: muammo va yeçimlar” mavzusidagi Respublika ilmiy-amaliy anjumani yuqori saviyada bölib ötdi</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/255859">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/03/d044f947-5978-5142-5d48-8406a49d2db7_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Bilim we ylym</span><time datetime="2026-12-03">3 dek 2026</time></div>
+                <h3 lang="uz-Latn">Xorazmda “Universiada – 2026/2027” sport musobaqalarining şaxmat va şaşka böyiça respublika final bosqiçi ğoliblari taqdirlandi</h3>
+                <div class="headline-source"><span>Ýokary bilim, ylym we innowasiýalar ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/255564">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/02/daa3ebf3-20f3-8555-b57c-cadd8b2459fa_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Suw hojalygy</span><time datetime="2026-12-02">2 dek 2026</time></div>
+                <h3 lang="uz-Latn">Suv xöjaligi vaziri Şarof Raşidov tumanida sayyor qabul ötkazdi</h3>
+                <div class="headline-source"><span>Suw hojalygy ministrligi</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article></div>
+          <p class="empty" hidden>Gabat gelýän ýazgy tapylmady.</p>
+          <button type="button" class="newsroom-more" data-list-more="9" hidden>Has köp habar</button>
+        </div>
+        <nav class="newsroom-sources" aria-label="Resmi çeşmeler"><span>Resmi çeşmeler</span><a href="https://tiiame.uz/news">TIQXMMI MTU</a><a href="https://gov.uz/oz/edu/news/news">Ýokary bilim, ylym we innowasiýalar ministrligi</a><a href="https://gov.uz/oz/suvchi/news/news">Suw hojalygy ministrligi</a></nav>
+        <details class="newsroom-archive">
+          <summary>Öňki habarlar</summary>
+          <div class="newsroom-archive-inner" data-list data-count="Netije: {n}">
+            <div class="controls" hidden><fieldset class="filters"><legend class="sr-only">Süzgüç</legend><button type="button" data-filter="all" aria-pressed="true">Hemmesi</button><button type="button" data-filter="education" aria-pressed="false">Bilim we ylym</button><button type="button" data-filter="city" aria-pressed="false">Şäher gurluşygy</button><button type="button" data-filter="energy" aria-pressed="false">Energetika we senagat</button><button type="button" data-filter="transport" aria-pressed="false">Ulag</button><button type="button" data-filter="culture" aria-pressed="false">Medeniýet</button><button type="button" data-filter="water" aria-pressed="false">Suw hojalygy</button></fieldset><label class="search"><span class="sr-only">Habarlardan gözle</span><input type="search" placeholder="Habarlardan gözle"></label></div><p class="sr-only" data-result-count role="status"></p>
+            <div class="news-grid"><article class="news-card" data-item="education"><a class="photo-link" href="assets/meeting-rector-1.jpg" data-photo><img src="assets/meeting-rector-1.jpg" alt="Prezidentiň agtygyna ýazan hatyndaky durmuş sapaklary talyplara ýetirilýär" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Bilim we ylym</span><time datetime="2026-11-27">27 noý 2026</time></div><h3>Prezidentiň agtygyna ýazan hatyndaky durmuş sapaklary talyplara ýetirilýär</h3><p>TIIAME Milli ylmy-barlag uniwersitetiniň fakultetlerinde rektoryň gatnaşmagynda talyplara Prezidentiň agtygy Şawkatbeke ýazan hatyndaky durmuş sapaklaryny düşündirýän duşuşyklar dowam edýär.</p><p>Rektor hatdaky pikirleriň ähmiýetini durmuş mysallary bilen düşündirýär. Bilim almak, yzygiderli özüňi ösdürmek, häzirki zaman tehnologiýalaryndan we emeli aňdan paýhasly peýdalanmak, daşary ýurt dillerini öwrenmek hem-de milli gymmatlyklara wepaly bolmak barada aýratyn nygtalýar.</p><p>Her minudy gadyrly bilmek, anyk maksat goýmak we Watana peýda getirmek baradaky öwütler ýaşlaryň jogapkärçiligini we geljege ynamyny berkitmäge hyzmat edýär.</p><div class="news-photo-grid"><figure><a class="photo-link" href="assets/meeting-rector-2.jpg" data-photo><img src="assets/meeting-rector-2.jpg" alt="Rektor duşuşykda çykyş edýär" loading="lazy"></a><figcaption>Rektor duşuşykda çykyş edýär</figcaption></figure><figure><a class="photo-link" href="assets/meeting-rector-3.jpg" data-photo><img src="assets/meeting-rector-3.jpg" alt="Duşuşyga gatnaşan talyplar" loading="lazy"></a><figcaption>Duşuşyga gatnaşan talyplar</figcaption></figure><figure><a class="photo-link" href="assets/meeting-rector-4.jpg" data-photo><img src="assets/meeting-rector-4.jpg" alt="Duşuşykdaky gatnaşyjy" loading="lazy"></a><figcaption>Duşuşykdaky gatnaşyjy</figcaption></figure></div><a href="https://www.tiiame.uz/news?id=10135">Resmi çeşme</a></div></article>
+          <article class="news-card" data-item="education"><a class="photo-link" href="assets/physics.jpg" data-photo><img src="assets/physics.jpg" alt="TIIAME mekdebiniň fizika olimpiadalaryndaky netijeleri" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Bilim we ylym</span><time datetime="2026-11-23">23 noý 2026</time></div><h3>TIIAME mekdebiniň fizika olimpiadalaryndaky netijeleri</h3><p>Ýöriteleşdirilen mekdebiň okuwçylary we mugallymlary halkara fizika olimpiadalaryndaky netijeleri üçin sylaglandy.</p><a href="https://www.tiiame.uz/news?id=10128">Resmi çeşme</a></div></article>
+          <article class="news-card" data-item="water"><a class="photo-link" href="assets/water-saving-news.jpg" data-photo><img src="assets/water-saving-news.jpg" alt="2026-njy ýylyň suw tygşytlaýyş netijeleri" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Suw hojalygy</span><time datetime="2026-11-19">19 noý 2026</time></div><h3>2026-njy ýylyň suw tygşytlaýyş netijeleri</h3><p>Ministrlik ýanwar–oktýabr aýlarynda 10,69 mlrd m³ suw tygşytlanandygyny habar berdi.</p><a href="https://gov.uz/oz/suvchi/news/view/249915">Resmi çeşme</a></div></article>
+          <article class="news-card" data-item="city"><a class="photo-link" href="assets/new-tashkent-news.jpg" data-photo><img src="assets/new-tashkent-news.jpg" alt="Täze Daşkentde gurluşyk we bagy-bossanlyk" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Şäher gurluşygy</span><time datetime="2026-11-18">18 noý 2026</time></div><h3>Täze Daşkentde gurluşyk we bagy-bossanlyk</h3><p>Prezidentiň mejlisinde gurluşygyň depgini, bitewi binagärlik konsepsiýasy we güýzki nahal ekmek işleri ara alnyp maslahatlaşyldy.</p><a href="https://www.president.uz/oz/lists/view/9871">Resmi çeşme</a></div></article>
+          <article class="news-card" data-item="education"><a class="photo-link" href="assets/rectors-forum.jpg" data-photo><img src="assets/rectors-forum.jpg" alt="TIIAME-de Özbegistan–Iordaniýa rektorlar forumy" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Bilim we ylym</span><time datetime="2026-11-17">17 noý 2026</time></div><h3>TIIAME-de Özbegistan–Iordaniýa rektorlar forumy</h3><p>Uniwersitetler bilelikdäki okuw maksatnamalary, barlaglar we akademiki alyş-çalyş barada ylalaşdylar.</p><a href="https://www.tiiame.uz/news?id=10122">Resmi çeşme</a></div></article>
+          <article class="news-card" data-item="education"><a class="photo-link" href="assets/british-council-news.jpg" data-photo><img src="assets/british-council-news.jpg" alt="British Council TIIAME-niň rektoryny sylaglady" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Bilim we ylym</span><time datetime="2026-11-17">17 noý 2026</time></div><h3>British Council TIIAME-niň rektoryny sylaglady</h3><p>Bahodir Mirzaýew halkara synaglarynyň guralyşyndaky üstünlikleri üçin ýörite baýrak aldy.</p><a href="https://www.tiiame.uz/news?id=10119">Resmi çeşme</a></div></article>
+          <article class="news-card" data-item="education"><a class="photo-link" href="assets/ai-water-news.jpg" data-photo><img src="assets/ai-water-news.jpg" alt="TIIAME-de emeli aň bilen okuw" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Bilim we ylym</span><time datetime="2026-11-09">9 noý 2026</time></div><h3>TIIAME-de emeli aň bilen okuw</h3><p>Uniwersitet okuwda emeli aňy ulanmagy göz öňünde tutýan özgertmeler barada habar berdi.</p><a href="https://www.tiiame.uz/news?id=10111">Resmi çeşme</a></div></article>
+          <article class="news-card" data-item="energy"><a class="photo-link" href="assets/industry-news.jpg" data-photo><img src="assets/industry-news.jpg" alt="Elektrotehnika senagatynda täze önümçilik kuwwatlyklary" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Energetika we senagat</span><time datetime="2026-11-09">9 noý 2026</time></div><h3>Elektrotehnika senagatynda täze önümçilik kuwwatlyklary</h3><p>Prezident bilen duşuşykda pudakda 413 täze önümçilik kuwwatlygynyň işe girizilendigi habar berildi.</p><a href="https://www.president.uz/oz/lists/view/9831">Resmi çeşme</a></div></article>
+          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/imam-bukhari.jpg" data-photo><img src="assets/imam-bukhari.jpg" alt="Ymam Buhary toplumynyň täzelenmegi" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Medeniýet</span><time datetime="2026-10-18">18 okt 2026</time></div><h3>Ymam Buhary toplumynyň täzelenmegi</h3><p>Prezident Samarkant welaýatyndaky täzeden gurlan toplumda zyýaratçylar üçin döredilen şertler bilen tanyşdy.</p><a href="https://www.president.uz/oz/lists/view/9737">Resmi çeşme</a></div></article>
+          <article class="news-card" data-item="city"><a class="photo-link" href="assets/new-tashkent.jpg" data-photo><img src="assets/new-tashkent.jpg" alt="Täze Daşkentde ýedi desga işe girizildi" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Şäher gurluşygy</span><time datetime="2026-10-12">12 okt 2026</time></div><h3>Täze Daşkentde ýedi desga işe girizildi</h3><p>Işe girizilen desgalaryň arasynda 2 müň orunlyk mekdep, «Sohil» seýilgähi we energetika desgalary bar.</p><a href="https://www.president.uz/oz/lists/view/9707">Resmi çeşme</a></div></article>
+          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/national-museum-news.jpg" data-photo><img src="assets/national-museum-news.jpg" alt="Özbegistanyň Milli muzeýiniň gurluşygy" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Medeniýet</span><time datetime="2026-09-11">11 sen 2026</time></div><h3>Özbegistanyň Milli muzeýiniň gurluşygy</h3><p>Prezident Tadao Andonyň taslan muzeýiniň gurluşygyna baryp gördi. Gurluşyk dowam edýär.</p><a href="https://www.president.uz/oz/lists/view/9600">Resmi çeşme</a></div></article>
+          <article class="news-card" data-item="energy"><a class="photo-link" href="assets/regional-energy-news.jpg" data-photo><img src="assets/regional-energy-news.jpg" alt="Sebitlerde energiýa üpjünçiligini gowulandyrmak" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Energetika we senagat</span><time datetime="2026-08-13">13 awg 2026</time></div><h3>Sebitlerde energiýa üpjünçiligini gowulandyrmak</h3><p>Prezidente 14 etrapdaky tejribe, energiýa ýitgilerini azaltmak we bäş ýyllyk maksatnama barada maglumat berildi.</p><a href="https://www.president.uz/oz/lists/view/9496">Resmi çeşme</a></div></article>
+          <article class="news-card" data-item="transport"><a class="photo-link" href="assets/railway-news.jpg" data-photo><img src="assets/railway-news.jpg" alt="Demir ýol ulgamynda täze ugurlar" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Ulag</span><time datetime="2026-07-31">31 iýul 2026</time></div><h3>Demir ýol ulgamynda täze ugurlar</h3><p>Samarkant–Urgut we Ürgenç howa menzili–Hywa ugurlary guruldy. Nowaýy–Buhara aralygynda ikinji elektrikleşdirilen ugur işe girizildi.</p><a href="https://www.president.uz/oz/lists/view/9479">Resmi çeşme</a></div></article>
+          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/civilization-forum-news.jpg" data-photo><img src="assets/civilization-forum-news.jpg" alt="Yslam siwilizasiýasynyň halkara forumy" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Medeniýet</span><time datetime="2026-07-07">7 iýul 2026</time></div><h3>Yslam siwilizasiýasynyň halkara forumy</h3><p>Özbegistandaky Yslam siwilizasiýasy merkezinde geçirilen ilkinji foruma 40-dan gowrak ýurduň wekilleri gatnaşdy.</p><a href="https://www.president.uz/oz/lists/view/9390">Resmi çeşme</a></div></article></div>
+            <p class="empty" hidden>Gabat gelýän ýazgy tapylmady.</p>
+          </div>
+        </details>
       </div>
     </section>
 
     <section class="section-index" aria-labelledby="sections-title">
       <div class="wrap section-index-inner">
-        <div class="section-index-heading"><h2 id="sections-title">Esasy bölümler</h2><p>Mowzugy saýlaň: uniwersitet, Prezidentiň başlangyçlary, suw pudagy, özgertmeler ýa-da bilim çeşmeleri.</p></div>
+        <div class="section-index-heading"><h2 id="sections-title">Esasy bölümler</h2></div>
         <div class="primary-path-grid">
           <button class="primary-path" type="button" data-section-switch="tarix"><h3>TIIAME taryhy</h3><p>1923-nji ýyldaky inženerçilik biliminden milli ylmy-barlag uniwersiteti derejesine çenli taryhy ýol.</p></button>
           <button class="primary-path" type="button" data-section-switch="kelajak"><h3>TIIAME-niň geljegi</h3><p>Ylma, sanly bilime, halkara hyzmatdaşlyga we suw howpsuzlygyna gönükdirilen täze tapgyr.</p></button>
@@ -137,26 +449,6 @@
           <article class="strategy-card"><span>2030</span><h3>TIIAME milli ylmy-barlag uniwersitetiniň 2030-njy ýyla çenli ösüş maksatnamasy</h3><p>PQ-122 karary bilim standartlaryny halkara ölçeglerine laýyklaşdyrmagy, «Sanly uniwersitet» platformasyny döretmegi, inženerleri taýýarlamagy we ylmyň önümçilik bilen baglanyşygyny güýçlendirmegi göz öňünde tutýar.</p><a href="https://lex.uz/uz/acts/-8115447">Resmi çeşme · PQ-122</a></article>
         </div>
       </div>
-    </section>
-
-    <section class="wrap section" id="yangiliklar" data-list data-count="Netije: {n}">
-      <div class="section-heading split-heading"><h2>Habarlar</h2><p>Uniwersitet durmuşy, ylmy hyzmatdaşlyk we ýurduň iri taslamalary.</p></div>
-      <div class="controls" hidden><fieldset class="filters"><legend class="sr-only">Süzgüç</legend><button type="button" data-filter="all" aria-pressed="true">Hemmesi</button><button type="button" data-filter="education" aria-pressed="false">Bilim we ylym</button><button type="button" data-filter="city" aria-pressed="false">Şäher gurluşygy</button><button type="button" data-filter="energy" aria-pressed="false">Energetika we senagat</button><button type="button" data-filter="transport" aria-pressed="false">Ulag</button><button type="button" data-filter="culture" aria-pressed="false">Medeniýet</button><button type="button" data-filter="water" aria-pressed="false">Suw hojalygy</button></fieldset><label class="search"><span class="sr-only">Habarlardan gözle</span><input type="search" placeholder="Habarlardan gözle"></label></div><p class="sr-only" data-result-count role="status"></p>
-      <div class="news-grid"><article class="news-card" data-item="education"><a class="photo-link" href="assets/meeting-rector-1.jpg" data-photo><img src="assets/meeting-rector-1.jpg" alt="Prezidentiň agtygyna ýazan hatyndaky durmuş sapaklary talyplara ýetirilýär" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Bilim we ylym</span><time datetime="2026-11-27">27 noý 2026</time></div><h3>Prezidentiň agtygyna ýazan hatyndaky durmuş sapaklary talyplara ýetirilýär</h3><p>TIIAME Milli ylmy-barlag uniwersitetiniň fakultetlerinde rektoryň gatnaşmagynda talyplara Prezidentiň agtygy Şawkatbeke ýazan hatyndaky durmuş sapaklaryny düşündirýän duşuşyklar dowam edýär.</p><p>Rektor hatdaky pikirleriň ähmiýetini durmuş mysallary bilen düşündirýär. Bilim almak, yzygiderli özüňi ösdürmek, häzirki zaman tehnologiýalaryndan we emeli aňdan paýhasly peýdalanmak, daşary ýurt dillerini öwrenmek hem-de milli gymmatlyklara wepaly bolmak barada aýratyn nygtalýar.</p><p>Her minudy gadyrly bilmek, anyk maksat goýmak we Watana peýda getirmek baradaky öwütler ýaşlaryň jogapkärçiligini we geljege ynamyny berkitmäge hyzmat edýär.</p><div class="news-photo-grid"><figure><a class="photo-link" href="assets/meeting-rector-2.jpg" data-photo><img src="assets/meeting-rector-2.jpg" alt="Rektor duşuşykda çykyş edýär" loading="lazy"></a><figcaption>Rektor duşuşykda çykyş edýär</figcaption></figure><figure><a class="photo-link" href="assets/meeting-rector-3.jpg" data-photo><img src="assets/meeting-rector-3.jpg" alt="Duşuşyga gatnaşan talyplar" loading="lazy"></a><figcaption>Duşuşyga gatnaşan talyplar</figcaption></figure><figure><a class="photo-link" href="assets/meeting-rector-4.jpg" data-photo><img src="assets/meeting-rector-4.jpg" alt="Duşuşykdaky gatnaşyjy" loading="lazy"></a><figcaption>Duşuşykdaky gatnaşyjy</figcaption></figure></div><a href="https://www.tiiame.uz/news?id=10135">Resmi çeşme</a></div></article>
-          <article class="news-card" data-item="education"><a class="photo-link" href="assets/physics.jpg" data-photo><img src="assets/physics.jpg" alt="TIIAME mekdebiniň fizika olimpiadalaryndaky netijeleri" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Bilim we ylym</span><time datetime="2026-11-23">23 noý 2026</time></div><h3>TIIAME mekdebiniň fizika olimpiadalaryndaky netijeleri</h3><p>Ýöriteleşdirilen mekdebiň okuwçylary we mugallymlary halkara fizika olimpiadalaryndaky netijeleri üçin sylaglandy.</p><a href="https://www.tiiame.uz/news?id=10128">Resmi çeşme</a></div></article>
-          <article class="news-card" data-item="water"><a class="photo-link" href="assets/water-saving-news.jpg" data-photo><img src="assets/water-saving-news.jpg" alt="2026-njy ýylyň suw tygşytlaýyş netijeleri" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Suw hojalygy</span><time datetime="2026-11-19">19 noý 2026</time></div><h3>2026-njy ýylyň suw tygşytlaýyş netijeleri</h3><p>Ministrlik ýanwar–oktýabr aýlarynda 10,69 mlrd m³ suw tygşytlanandygyny habar berdi.</p><a href="https://gov.uz/oz/suvchi/news/view/249915">Resmi çeşme</a></div></article>
-          <article class="news-card" data-item="city"><a class="photo-link" href="assets/new-tashkent-news.jpg" data-photo><img src="assets/new-tashkent-news.jpg" alt="Täze Daşkentde gurluşyk we bagy-bossanlyk" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Şäher gurluşygy</span><time datetime="2026-11-18">18 noý 2026</time></div><h3>Täze Daşkentde gurluşyk we bagy-bossanlyk</h3><p>Prezidentiň mejlisinde gurluşygyň depgini, bitewi binagärlik konsepsiýasy we güýzki nahal ekmek işleri ara alnyp maslahatlaşyldy.</p><a href="https://www.president.uz/oz/lists/view/9871">Resmi çeşme</a></div></article>
-          <article class="news-card" data-item="education"><a class="photo-link" href="assets/rectors-forum.jpg" data-photo><img src="assets/rectors-forum.jpg" alt="TIIAME-de Özbegistan–Iordaniýa rektorlar forumy" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Bilim we ylym</span><time datetime="2026-11-17">17 noý 2026</time></div><h3>TIIAME-de Özbegistan–Iordaniýa rektorlar forumy</h3><p>Uniwersitetler bilelikdäki okuw maksatnamalary, barlaglar we akademiki alyş-çalyş barada ylalaşdylar.</p><a href="https://www.tiiame.uz/news?id=10122">Resmi çeşme</a></div></article>
-          <article class="news-card" data-item="education"><a class="photo-link" href="assets/british-council-news.jpg" data-photo><img src="assets/british-council-news.jpg" alt="British Council TIIAME-niň rektoryny sylaglady" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Bilim we ylym</span><time datetime="2026-11-17">17 noý 2026</time></div><h3>British Council TIIAME-niň rektoryny sylaglady</h3><p>Bahodir Mirzaýew halkara synaglarynyň guralyşyndaky üstünlikleri üçin ýörite baýrak aldy.</p><a href="https://www.tiiame.uz/news?id=10119">Resmi çeşme</a></div></article>
-          <article class="news-card" data-item="education"><a class="photo-link" href="assets/ai-water-news.jpg" data-photo><img src="assets/ai-water-news.jpg" alt="TIIAME-de emeli aň bilen okuw" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Bilim we ylym</span><time datetime="2026-11-09">9 noý 2026</time></div><h3>TIIAME-de emeli aň bilen okuw</h3><p>Uniwersitet okuwda emeli aňy ulanmagy göz öňünde tutýan özgertmeler barada habar berdi.</p><a href="https://www.tiiame.uz/news?id=10111">Resmi çeşme</a></div></article>
-          <article class="news-card" data-item="energy"><a class="photo-link" href="assets/industry-news.jpg" data-photo><img src="assets/industry-news.jpg" alt="Elektrotehnika senagatynda täze önümçilik kuwwatlyklary" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Energetika we senagat</span><time datetime="2026-11-09">9 noý 2026</time></div><h3>Elektrotehnika senagatynda täze önümçilik kuwwatlyklary</h3><p>Prezident bilen duşuşykda pudakda 413 täze önümçilik kuwwatlygynyň işe girizilendigi habar berildi.</p><a href="https://www.president.uz/oz/lists/view/9831">Resmi çeşme</a></div></article>
-          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/imam-bukhari.jpg" data-photo><img src="assets/imam-bukhari.jpg" alt="Ymam Buhary toplumynyň täzelenmegi" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Medeniýet</span><time datetime="2026-10-18">18 okt 2026</time></div><h3>Ymam Buhary toplumynyň täzelenmegi</h3><p>Prezident Samarkant welaýatyndaky täzeden gurlan toplumda zyýaratçylar üçin döredilen şertler bilen tanyşdy.</p><a href="https://www.president.uz/oz/lists/view/9737">Resmi çeşme</a></div></article>
-          <article class="news-card" data-item="city"><a class="photo-link" href="assets/new-tashkent.jpg" data-photo><img src="assets/new-tashkent.jpg" alt="Täze Daşkentde ýedi desga işe girizildi" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Şäher gurluşygy</span><time datetime="2026-10-12">12 okt 2026</time></div><h3>Täze Daşkentde ýedi desga işe girizildi</h3><p>Işe girizilen desgalaryň arasynda 2 müň orunlyk mekdep, «Sohil» seýilgähi we energetika desgalary bar.</p><a href="https://www.president.uz/oz/lists/view/9707">Resmi çeşme</a></div></article>
-          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/national-museum-news.jpg" data-photo><img src="assets/national-museum-news.jpg" alt="Özbegistanyň Milli muzeýiniň gurluşygy" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Medeniýet</span><time datetime="2026-09-11">11 sen 2026</time></div><h3>Özbegistanyň Milli muzeýiniň gurluşygy</h3><p>Prezident Tadao Andonyň taslan muzeýiniň gurluşygyna baryp gördi. Gurluşyk dowam edýär.</p><a href="https://www.president.uz/oz/lists/view/9600">Resmi çeşme</a></div></article>
-          <article class="news-card" data-item="energy"><a class="photo-link" href="assets/regional-energy-news.jpg" data-photo><img src="assets/regional-energy-news.jpg" alt="Sebitlerde energiýa üpjünçiligini gowulandyrmak" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Energetika we senagat</span><time datetime="2026-08-13">13 awg 2026</time></div><h3>Sebitlerde energiýa üpjünçiligini gowulandyrmak</h3><p>Prezidente 14 etrapdaky tejribe, energiýa ýitgilerini azaltmak we bäş ýyllyk maksatnama barada maglumat berildi.</p><a href="https://www.president.uz/oz/lists/view/9496">Resmi çeşme</a></div></article>
-          <article class="news-card" data-item="transport"><a class="photo-link" href="assets/railway-news.jpg" data-photo><img src="assets/railway-news.jpg" alt="Demir ýol ulgamynda täze ugurlar" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Ulag</span><time datetime="2026-07-31">31 iýul 2026</time></div><h3>Demir ýol ulgamynda täze ugurlar</h3><p>Samarkant–Urgut we Ürgenç howa menzili–Hywa ugurlary guruldy. Nowaýy–Buhara aralygynda ikinji elektrikleşdirilen ugur işe girizildi.</p><a href="https://www.president.uz/oz/lists/view/9479">Resmi çeşme</a></div></article>
-          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/civilization-forum-news.jpg" data-photo><img src="assets/civilization-forum-news.jpg" alt="Yslam siwilizasiýasynyň halkara forumy" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Medeniýet</span><time datetime="2026-07-07">7 iýul 2026</time></div><h3>Yslam siwilizasiýasynyň halkara forumy</h3><p>Özbegistandaky Yslam siwilizasiýasy merkezinde geçirilen ilkinji foruma 40-dan gowrak ýurduň wekilleri gatnaşdy.</p><a href="https://www.president.uz/oz/lists/view/9390">Resmi çeşme</a></div></article></div>
-      <p class="empty" hidden>Gabat gelýän ýazgy tapylmady.</p>
     </section>
 
     <section class="wrap section" id="universitet">

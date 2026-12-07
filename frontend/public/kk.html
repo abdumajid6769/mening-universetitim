@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#092f35">
-  <meta name="description" content="TIIAME мен Өзбекстан жаңалықтары, Президент бастамалары және салынған нысандар.">
-  <title>TIQXMMI kutubxonasi — Өзбекстан мен TIIAME жаңалықтары</title>
+  <meta name="description" content="TIIAME, жоғары білім және су шаруашылығы туралы ресми жаңалықтар, университет тарихы мен даму стратегиялары.">
+  <title>TIIAME кітапханасы — жаңалықтар, тарих және зерттеулер</title>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="TIQXMMI kutubxonasi — Өзбекстан мен TIIAME жаңалықтары">
-  <meta property="og:description" content="TIIAME мен Өзбекстан жаңалықтары, Президент бастамалары және салынған нысандар.">
+  <meta property="og:title" content="TIIAME кітапханасы — жаңалықтар, тарих және зерттеулер">
+  <meta property="og:description" content="TIIAME, жоғары білім және су шаруашылығы туралы ресми жаңалықтар, университет тарихы мен даму стратегиялары.">
   <meta property="og:image" content="https://abdumajid6769.github.io/mening-universetitim/assets/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light">
@@ -23,16 +23,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portal.css">
   <script src="app.js" defer></script>
 </head>
-<body>
+<body class="portal-home">
   <a href="#main" class="skip">Негізгі мазмұнға өту</a>
   <header class="masthead">
     <div class="wrap top">
       <a class="brand" href="#main"><span class="mark" aria-hidden="true">≋</span>TIQXMMI kutubxonasi</a>
-      <nav class="main-nav" role="tablist" aria-label="Негізгі мәзір">
-        <button type="button" id="tab-tarix" role="tab" aria-controls="tarix" aria-selected="true" data-section-switch="tarix">TIIAME тарихы</button>
-        <button type="button" id="tab-kelajak" role="tab" aria-controls="kelajak" aria-selected="false" data-section-switch="kelajak">TIIAME болашағы</button>
+      <nav class="main-nav" aria-label="Негізгі мәзір">
+        <a class="news-nav-link" href="#yangiliklar">Жаңалықтар</a>
+        <div class="main-tabs" role="tablist" aria-label="Негізгі бөлімдер">
+          <button type="button" id="tab-tarix" role="tab" aria-controls="tarix" aria-selected="true" data-section-switch="tarix">Тарих</button>
+          <button type="button" id="tab-kelajak" role="tab" aria-controls="kelajak" aria-selected="false" data-section-switch="kelajak">Болашақ</button>
+        </div>
+        <a href="about-kk.html">Жоба туралы</a>
       </nav>
       <a class="university-mark" href="#kelajak"><img src="assets/tiqxmm-logo.png" alt="TIIAME Ұлттық зерттеу университетінің ресми логотипі" width="170" height="49"></a>
     </div>
@@ -41,22 +46,329 @@
     </nav>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-image" src="assets/hero.jpg" alt="Тау арасындағы Шарвак су қоймасы" width="1920" height="859" fetchpriority="high">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow">Өзбекстан және TIIAME</p>
-          <h1 id="hero-title">Өзбекстан:<br><em>жаңару жолында</em></h1>
-          <p>Білім мен ғылымнан бастап көлік пен мәдениетке дейін. Өзбекстан жаңалықтары, Президент бастамалары және TIIAME зерттеулері.</p>
-          <div class="actions"><a class="button primary" href="#yangiliklar">Жаңалықтар</a><a class="button outline" href="#inshootlar">Нысандар</a></div>
+    <section class="portal-hero" aria-labelledby="hero-title">
+      <div class="wrap portal-hero-inner">
+        <div class="portal-hero-copy">
+          <h1 id="hero-title">TIIAME <em>Жаңалықтар мен зерттеулер</em></h1>
+          <p>Университет өмірі, зерттеулер мен су шаруашылығы жаңалықтары. TIIAME тарихы мен даму стратегияларын оқыңыз.</p>
+          <div class="actions"><a class="button primary" href="#yangiliklar">Соңғы жаңалықтар</a><a class="button outline" href="#tarix">TIIAME тарихы</a></div>
         </div>
-        <a class="photo-caption" href="#surat-manbalari">Шарвак су қоймасы · Ташкент облысы</a>
+        <figure class="portal-hero-media">
+          <img src="assets/hero.jpg" alt="Тау арасындағы Шарвак су қоймасы" width="1920" height="859" fetchpriority="high">
+          <figcaption><a href="#surat-manbalari">Шарвак су қоймасы · Ташкент облысы</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="newsroom" id="yangiliklar" aria-labelledby="newsroom-title">
+      <div class="wrap newsroom-inner">
+        <div class="newsroom-heading">
+          <div><h2 id="newsroom-title">Соңғы жаңалықтар</h2><p>Университет пен министрліктердің өзбек тіліндегі ресми хабарлары.</p></div>
+          <p class="newsroom-date">Соңғы тексеріс <time datetime="2026-12-07T11:38:31.180Z">2026 ж. 07 жел., 16:38</time></p>
+        </div>
+        <div data-list data-count="Нәтиже саны: {n}">
+          <div class="controls" hidden><fieldset class="filters"><legend class="sr-only">Сүзгі</legend><button type="button" data-filter="all" aria-pressed="true">Барлығы</button><button type="button" data-filter="campus" aria-pressed="false">Университет</button><button type="button" data-filter="education" aria-pressed="false">Білім және ғылым</button><button type="button" data-filter="water" aria-pressed="false">Су шаруашылығы</button></fieldset><label class="search"><span class="sr-only">Жаңалықтарды іздеу</span><input type="search" placeholder="Жаңалықтарды іздеу"></label></div><p class="sr-only" data-result-count role="status"></p>
+          <div class="headline-grid"><article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10148">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/344e338b37624e6ca119b7eebfd0dda6.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Университет</span><time datetime="2026-12-07">2026 ж. 7 жел.</time></div>
+                <h3 lang="uz-Latn">Konstitutsiya va raqamli davr: Inson qadri, huquq va erkinliklari — yangi kelajak poydevori</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/257119">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/07/421e7cec-0cda-38ce-58c9-39a37766abee_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Білім және ғылым</span><time datetime="2026-12-07">2026 ж. 7 жел.</time></div>
+                <h3 lang="uz-Latn">Ziyolilar kengaşi uçraşuvidagi taşabbuslar ijrosi muhokama qilindi</h3>
+                <div class="headline-source"><span>Жоғары білім, ғылым және инновациялар министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/256437">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/04/2e6595c6-12b2-15af-a9f6-20f2aeeab798_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Су шаруашылығы</span><time datetime="2026-12-04">2026 ж. 4 жел.</time></div>
+                <h3 lang="uz-Latn">Suv xöjaligi vazirligi tizimida ma’naviy-ma’rifiy işlar samaradorligi baholandi</h3>
+                <div class="headline-source"><span>Су шаруашылығы министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10147">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/a1cb20a004394f6e9469f1c2d3bad7a5.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Университет</span><time datetime="2026-12-07">2026 ж. 7 жел.</time></div>
+                <h3 lang="uz-Latn">Universitetimiz kafedra mudiri yuksak davlat mukofoti bilan taqdirlandi</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/256475">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/04/3386d313-ddb1-c41a-fff7-acd87405cbac_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Білім және ғылым</span><time datetime="2026-12-04">2026 ж. 4 жел.</time></div>
+                <h3 lang="uz-Latn">Bilim, tajriba va hamkorlik: qurultoy doirasida panel sessiyalari ötkazildi</h3>
+                <div class="headline-source"><span>Жоғары білім, ғылым және инновациялар министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/256309">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/04/5befd7c2-2c76-184e-744a-5d7ba053f364_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Су шаруашылығы</span><time datetime="2026-12-04">2026 ж. 4 жел.</time></div>
+                <h3 lang="uz-Latn">SUV XÖJALIGIDA RAQAMLAŞTIRIŞ – DAVR TALABI</h3>
+                <div class="headline-source"><span>Су шаруашылығы министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10146">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/02ef2c44ed514c258fecaa2f1da46d88.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Университет</span><time datetime="2026-12-07">2026 ж. 7 жел.</time></div>
+                <h3 lang="uz-Latn">Xitoyning Northwest A&amp;F University Universitetida xalqaro ilmiy hamkorlik doirasida akademik taşrif amalga oşirildi.</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/256474">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/04/fd30dd5b-ca03-261f-1066-5651ec454c63_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Білім және ғылым</span><time datetime="2026-12-04">2026 ж. 4 жел.</time></div>
+                <h3 lang="uz-Latn">Butunjahon vatandoşlar qurultoyi: muloqotdan amaliy hamkorlik sari</h3>
+                <div class="headline-source"><span>Жоғары білім, ғылым және инновациялар министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/256118">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/04/bd7a5924-58f5-a727-d49a-132e2bdad137_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Су шаруашылығы</span><time datetime="2026-12-04">2026 ж. 4 жел.</time></div>
+                <h3 lang="uz-Latn">G20 sammiti: Özbekistonning global iqtisodiy muloqotdagi yangi imkoniyatlari</h3>
+                <div class="headline-source"><span>Су шаруашылығы министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10145">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/290eb9ff059041a5a217cab1a3dea671.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Университет</span><time datetime="2026-12-05">2026 ж. 5 жел.</time></div>
+                <h3 lang="uz-Latn">“TIQXMMI” Milliy tadqiqot universiteti doktoranti — QS ImpACT Awards 2026 xalqaro mukofoti ğolibi!</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/256238">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/04/706f4a7c-f226-2553-257b-c425266f1782_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Білім және ғылым</span><time datetime="2026-12-03">2026 ж. 3 жел.</time></div>
+                <h3 lang="uz-Latn">Xalqaro tajriba va amaliyot: bölajak maxsus pedagoglar Indoneziyada</h3>
+                <div class="headline-source"><span>Жоғары білім, ғылым және инновациялар министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/256108">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/04/973ecd2e-82d3-839d-3632-17324a9f19b7_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Су шаруашылығы</span><time datetime="2026-12-04">2026 ж. 4 жел.</time></div>
+                <h3 lang="uz-Latn">“Daily News Hungary”: G20 sammiti Özbekiston uçun turizm sohasidagi hamkorlikning yangi imkoniyatlarini oçmoqda</h3>
+                <div class="headline-source"><span>Су шаруашылығы министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10144">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/26bc75bcb3fa4b1ebde45879b933db28.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Университет</span><time datetime="2026-12-05">2026 ж. 5 жел.</time></div>
+                <h3 lang="uz-Latn">Navoiy viloyatida suv xöjaligining innovasion rivoji: ilmiy yeçimlar amaliyot bilan uyğunlaşmoqda</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/255946">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/03/35b145c4-0563-2bfa-56df-adc9cccdd291_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Білім және ғылым</span><time datetime="2026-12-03">2026 ж. 3 жел.</time></div>
+                <h3 lang="uz-Latn">Fuqarolar murojaatlari — vazirlik eʼtibor markazida</h3>
+                <div class="headline-source"><span>Жоғары білім, ғылым және инновациялар министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/256009">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/03/5dcea537-94aa-c375-8010-79cab627a2e5_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Су шаруашылығы</span><time datetime="2026-12-03">2026 ж. 3 жел.</time></div>
+                <h3 lang="uz-Latn">Davlat-xususiy şeriklik: imkoniyat bor, natija-çi?</h3>
+                <div class="headline-source"><span>Су шаруашылығы министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10143">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/15c256fe927c4d3f888206054e4a36da.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Университет</span><time datetime="2026-12-04">2026 ж. 4 жел.</time></div>
+                <h3 lang="uz-Latn">Raqamli texnologiyalar va sunʼiy intellekt – iqtisodiyotning yangi oʻsish nuqtalari</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/255932">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/03/e6e3329e-1330-b32e-99a1-bf99e3d6e16e_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Білім және ғылым</span><time datetime="2026-12-03">2026 ж. 3 жел.</time></div>
+                <h3 lang="uz-Latn">Sanoat muammolariga endi yoşlar yeçim beradi</h3>
+                <div class="headline-source"><span>Жоғары білім, ғылым және инновациялар министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/255975">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/03/94a3b200-9906-5c84-07c3-0ffa4c7648cb_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Су шаруашылығы</span><time datetime="2026-12-03">2026 ж. 3 жел.</time></div>
+                <h3 lang="uz-Latn">Asaka tumanida suv ta’minoti bilan boğliq masalalar yeçimiga e’tibor qaratildi</h3>
+                <div class="headline-source"><span>Су шаруашылығы министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10142">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/f68bd7174bf2448fbb7625ff2714e233.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Университет</span><time datetime="2026-12-04">2026 ж. 4 жел.</time></div>
+                <h3 lang="uz-Latn">Joriy yilning 3-dekabr kuni «SUEZ» kompaniyasi va «TIQXMMI» Milliy tadqiqot universiteti örtasida suv sohasida ta’lim, kasbiy tayyorgarlik va amaliy ilmiy tadqiqotlarni rivojlantirişga qaratilgan kelişuv bitimi imzolandi.</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/255922">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/03/b2c719e5-6a23-b04c-1e45-4b277355d853_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Білім және ғылым</span><time datetime="2026-12-03">2026 ж. 3 жел.</time></div>
+                <h3 lang="uz-Latn">Navoiyda “Kelajak tadbirkori – 2026” körgazmasi ötkazildi</h3>
+                <div class="headline-source"><span>Жоғары білім, ғылым және инновациялар министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/255966">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/03/c8841e7e-390b-8f11-b465-67960c372c4c_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Су шаруашылығы</span><time datetime="2026-12-03">2026 ж. 3 жел.</time></div>
+                <h3 lang="uz-Latn">Suv xöjaligi vaziri Pop tumani fermerlari va suvdan foydalanuvçilar bilan videomuloqot ötkazdi</h3>
+                <div class="headline-source"><span>Су шаруашылығы министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10141">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/99f02544da8744718a911b3beaddf78e.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Университет</span><time datetime="2026-12-02">2026 ж. 2 жел.</time></div>
+                <h3 lang="uz-Latn">Andijon viloyatida suv tejovçi texnologiyalarning samaradorligi joyida örganildi</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/255917">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/03/8a69e907-b68b-a540-a9bf-3f651f664d65_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Білім және ғылым</span><time datetime="2026-12-03">2026 ж. 3 жел.</time></div>
+                <h3 lang="uz-Latn">Sogʻlom bola — sifatli taʼlim va yorqin kelajak asosi</h3>
+                <div class="headline-source"><span>Жоғары білім, ғылым және инновациялар министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/255567">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/02/c5fe1357-df11-17f1-3d97-93930f6eae18_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Су шаруашылығы</span><time datetime="2026-12-02">2026 ж. 2 жел.</time></div>
+                <h3 lang="uz-Latn">Suv xöjaligi vaziri Sayxunobodda fermerlar bilan sayyor qabul ötkazdi</h3>
+                <div class="headline-source"><span>Су шаруашылығы министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="campus">
+            <a class="headline-link" href="https://tiiame.uz/news?id=10140">
+              <div class="headline-image"><img src="https://cdn.tiiame.uz/assets/uploads/19f25c3aa0cb48af9876626dd761ce34.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Университет</span><time datetime="2026-12-01">2026 ж. 1 жел.</time></div>
+                <h3 lang="uz-Latn">“Iqlim özgarişi şaroitida suv resurslaridan samarali foydalaniş: muammo va yeçimlar” mavzusidagi Respublika ilmiy-amaliy anjumani yuqori saviyada bölib ötdi</h3>
+                <div class="headline-source"><span>TIQXMMI MTU</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="education">
+            <a class="headline-link" href="https://gov.uz/oz/edu/news/view/255859">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/7/2026/12/03/d044f947-5978-5142-5d48-8406a49d2db7_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Білім және ғылым</span><time datetime="2026-12-03">2026 ж. 3 жел.</time></div>
+                <h3 lang="uz-Latn">Xorazmda “Universiada – 2026/2027” sport musobaqalarining şaxmat va şaşka böyiça respublika final bosqiçi ğoliblari taqdirlandi</h3>
+                <div class="headline-source"><span>Жоғары білім, ғылым және инновациялар министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article>
+          <article class="headline-card" data-item="water">
+            <a class="headline-link" href="https://gov.uz/oz/suvchi/news/view/255564">
+              <div class="headline-image"><img src="https://api-portal.gov.uz/uploads/25/2026/12/02/daa3ebf3-20f3-8555-b57c-cadd8b2459fa_news_lang_.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="headline-copy">
+                <div class="headline-meta"><span>Су шаруашылығы</span><time datetime="2026-12-02">2026 ж. 2 жел.</time></div>
+                <h3 lang="uz-Latn">Suv xöjaligi vaziri Şarof Raşidov tumanida sayyor qabul ötkazdi</h3>
+                <div class="headline-source"><span>Су шаруашылығы министрлігі</span><span aria-hidden="true">↗</span></div>
+              </div>
+            </a>
+          </article></div>
+          <p class="empty" hidden>Сәйкес жазба табылмады.</p>
+          <button type="button" class="newsroom-more" data-list-more="9" hidden>Тағы жаңалықтар</button>
+        </div>
+        <nav class="newsroom-sources" aria-label="Ресми дереккөздер"><span>Ресми дереккөздер</span><a href="https://tiiame.uz/news">TIQXMMI MTU</a><a href="https://gov.uz/oz/edu/news/news">Жоғары білім, ғылым және инновациялар министрлігі</a><a href="https://gov.uz/oz/suvchi/news/news">Су шаруашылығы министрлігі</a></nav>
+        <details class="newsroom-archive">
+          <summary>Бұрынғы жаңалықтар</summary>
+          <div class="newsroom-archive-inner" data-list data-count="Нәтиже саны: {n}">
+            <div class="controls" hidden><fieldset class="filters"><legend class="sr-only">Сүзгі</legend><button type="button" data-filter="all" aria-pressed="true">Барлығы</button><button type="button" data-filter="education" aria-pressed="false">Білім және ғылым</button><button type="button" data-filter="city" aria-pressed="false">Қала құрылысы</button><button type="button" data-filter="energy" aria-pressed="false">Энергетика және өнеркәсіп</button><button type="button" data-filter="transport" aria-pressed="false">Көлік</button><button type="button" data-filter="culture" aria-pressed="false">Мәдениет</button><button type="button" data-filter="water" aria-pressed="false">Су шаруашылығы</button></fieldset><label class="search"><span class="sr-only">Жаңалықтарды іздеу</span><input type="search" placeholder="Жаңалықтарды іздеу"></label></div><p class="sr-only" data-result-count role="status"></p>
+            <div class="news-grid"><article class="news-card" data-item="education"><a class="photo-link" href="assets/meeting-rector-1.jpg" data-photo><img src="assets/meeting-rector-1.jpg" alt="Президенттің немересіне жазған хатындағы өмірлік өсиеттер студенттерге жеткізілуде" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Білім және ғылым</span><time datetime="2026-11-27">2026 ж. 27 қар.</time></div><h3>Президенттің немересіне жазған хатындағы өмірлік өсиеттер студенттерге жеткізілуде</h3><p>TIIAME ұлттық зерттеу университетінің факультеттерінде ректордың қатысуымен Президенттің немересі Шавкатбекке жолдаған хатындағы өмірлік сабақтарды студенттерге түсіндіретін кездесулер өтуде.</p><p>Ректор хаттағы ойлардың мәнін өмірлік мысалдармен түсіндіріп, білім алу, үздіксіз іздену, заманауи технологиялар мен жасанды интеллектіні орынды пайдалану, шет тілдерін үйрену және ұлттық құндылықтарға адалдық мәселелеріне тоқталады.</p><p>Әр минутты бағалау, нақты мақсат қою және Отанға пайда келтіру туралы өсиеттер жастардың жауапкершілігін, болашаққа сенімін нығайтуға бағытталған.</p><div class="news-photo-grid"><figure><a class="photo-link" href="assets/meeting-rector-2.jpg" data-photo><img src="assets/meeting-rector-2.jpg" alt="Ректор кездесуде сөз сөйлеп тұр" loading="lazy"></a><figcaption>Ректор кездесуде сөз сөйлеп тұр</figcaption></figure><figure><a class="photo-link" href="assets/meeting-rector-3.jpg" data-photo><img src="assets/meeting-rector-3.jpg" alt="Кездесуге қатысқан студенттер" loading="lazy"></a><figcaption>Кездесуге қатысқан студенттер</figcaption></figure><figure><a class="photo-link" href="assets/meeting-rector-4.jpg" data-photo><img src="assets/meeting-rector-4.jpg" alt="Кездесуге қатысушы" loading="lazy"></a><figcaption>Кездесуге қатысушы</figcaption></figure></div><a href="https://www.tiiame.uz/news?id=10135">Ресми дереккөз</a></div></article>
+          <article class="news-card" data-item="education"><a class="photo-link" href="assets/physics.jpg" data-photo><img src="assets/physics.jpg" alt="TIIAME мектебінің физика олимпиадаларындағы нәтижелері" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Білім және ғылым</span><time datetime="2026-11-23">2026 ж. 23 қар.</time></div><h3>TIIAME мектебінің физика олимпиадаларындағы нәтижелері</h3><p>Мамандандырылған мектеп оқушылары мен ұстаздары халықаралық физика олимпиадаларындағы жетістіктері үшін марапатталды.</p><a href="https://www.tiiame.uz/news?id=10128">Ресми дереккөз</a></div></article>
+          <article class="news-card" data-item="water"><a class="photo-link" href="assets/water-saving-news.jpg" data-photo><img src="assets/water-saving-news.jpg" alt="2026 жылғы су үнемдеу нәтижелері" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Су шаруашылығы</span><time datetime="2026-11-19">2026 ж. 19 қар.</time></div><h3>2026 жылғы су үнемдеу нәтижелері</h3><p>Министрлік қаңтар–қазан айларында 10,69 млрд м³ су үнемделгенін хабарлады.</p><a href="https://gov.uz/oz/suvchi/news/view/249915">Ресми дереккөз</a></div></article>
+          <article class="news-card" data-item="city"><a class="photo-link" href="assets/new-tashkent-news.jpg" data-photo><img src="assets/new-tashkent-news.jpg" alt="Жаңа Ташкенттегі құрылыс пен көгалдандыру" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Қала құрылысы</span><time datetime="2026-11-18">2026 ж. 18 қар.</time></div><h3>Жаңа Ташкенттегі құрылыс пен көгалдандыру</h3><p>Президенттің жиынында құрылыс қарқыны, бірыңғай сәулет тұжырымдамасы және күзгі көшет отырғызу қаралды.</p><a href="https://www.president.uz/oz/lists/view/9871">Ресми дереккөз</a></div></article>
+          <article class="news-card" data-item="education"><a class="photo-link" href="assets/rectors-forum.jpg" data-photo><img src="assets/rectors-forum.jpg" alt="TIIAME-де Өзбекстан–Иордания ректорлар форумы" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Білім және ғылым</span><time datetime="2026-11-17">2026 ж. 17 қар.</time></div><h3>TIIAME-де Өзбекстан–Иордания ректорлар форумы</h3><p>Университеттер бірлескен білім бағдарламалары, зерттеу және академиялық алмасу жөнінде келісімге келді.</p><a href="https://www.tiiame.uz/news?id=10122">Ресми дереккөз</a></div></article>
+          <article class="news-card" data-item="education"><a class="photo-link" href="assets/british-council-news.jpg" data-photo><img src="assets/british-council-news.jpg" alt="British Council TIIAME ректорын марапаттады" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Білім және ғылым</span><time datetime="2026-11-17">2026 ж. 17 қар.</time></div><h3>British Council TIIAME ректорын марапаттады</h3><p>Баходир Мирзаев халықаралық емтихандарды ұйымдастырудағы жетістіктері үшін арнайы марапат алды.</p><a href="https://www.tiiame.uz/news?id=10119">Ресми дереккөз</a></div></article>
+          <article class="news-card" data-item="education"><a class="photo-link" href="assets/ai-water-news.jpg" data-photo><img src="assets/ai-water-news.jpg" alt="TIIAME-де жасанды интеллект арқылы оқыту" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Білім және ғылым</span><time datetime="2026-11-09">2026 ж. 9 қар.</time></div><h3>TIIAME-де жасанды интеллект арқылы оқыту</h3><p>Университет оқу үдерісіне жасанды интеллект енгізуді көздейтін өзгерістер туралы хабарлады.</p><a href="https://www.tiiame.uz/news?id=10111">Ресми дереккөз</a></div></article>
+          <article class="news-card" data-item="energy"><a class="photo-link" href="assets/industry-news.jpg" data-photo><img src="assets/industry-news.jpg" alt="Электр техникасы өнеркәсібіндегі жаңа өндіріс қуаттары" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Энергетика және өнеркәсіп</span><time datetime="2026-11-09">2026 ж. 9 қар.</time></div><h3>Электр техникасы өнеркәсібіндегі жаңа өндіріс қуаттары</h3><p>Президентпен кездесуде салада 413 жаңа өндіріс қуаты іске қосылғаны хабарланды.</p><a href="https://www.president.uz/oz/lists/view/9831">Ресми дереккөз</a></div></article>
+          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/imam-bukhari.jpg" data-photo><img src="assets/imam-bukhari.jpg" alt="Имам Бұхари кешенінің жаңаруы" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Мәдениет</span><time datetime="2026-10-18">2026 ж. 18 қаз.</time></div><h3>Имам Бұхари кешенінің жаңаруы</h3><p>Президент Самарқанд облысындағы қайта салынған кешенде зияратшыларға жасалған жағдаймен танысты.</p><a href="https://www.president.uz/oz/lists/view/9737">Ресми дереккөз</a></div></article>
+          <article class="news-card" data-item="city"><a class="photo-link" href="assets/new-tashkent.jpg" data-photo><img src="assets/new-tashkent.jpg" alt="Жаңа Ташкентте жеті нысан іске қосылды" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Қала құрылысы</span><time datetime="2026-10-12">2026 ж. 12 қаз.</time></div><h3>Жаңа Ташкентте жеті нысан іске қосылды</h3><p>Ашылған нысандар қатарында 2 мың орындық мектеп, «Сохил» саябағы және энергетика нысандары бар.</p><a href="https://www.president.uz/oz/lists/view/9707">Ресми дереккөз</a></div></article>
+          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/national-museum-news.jpg" data-photo><img src="assets/national-museum-news.jpg" alt="Өзбекстан Ұлттық музейінің құрылысы" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Мәдениет</span><time datetime="2026-09-11">2026 ж. 11 қыр.</time></div><h3>Өзбекстан Ұлттық музейінің құрылысы</h3><p>Президент Тадао Андо жобалаған музейдің құрылыс алаңын аралады. Құрылыс жалғасуда.</p><a href="https://www.president.uz/oz/lists/view/9600">Ресми дереккөз</a></div></article>
+          <article class="news-card" data-item="energy"><a class="photo-link" href="assets/regional-energy-news.jpg" data-photo><img src="assets/regional-energy-news.jpg" alt="Өңірлердің энергиямен қамтылуын жақсарту" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Энергетика және өнеркәсіп</span><time datetime="2026-08-13">2026 ж. 13 там.</time></div><h3>Өңірлердің энергиямен қамтылуын жақсарту</h3><p>Президентке 14 аудандағы тәжірибе, энергия шығынын азайту және бес жылдық бағдарлама туралы баяндалды.</p><a href="https://www.president.uz/oz/lists/view/9496">Ресми дереккөз</a></div></article>
+          <article class="news-card" data-item="transport"><a class="photo-link" href="assets/railway-news.jpg" data-photo><img src="assets/railway-news.jpg" alt="Теміржол желісіндегі жаңа бағыттар" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Көлік</span><time datetime="2026-07-31">2026 ж. 31 шіл.</time></div><h3>Теміржол желісіндегі жаңа бағыттар</h3><p>Самарқанд–Үргіт және Үргеніш әуежайы–Хиуа желілері салынды. Науаи–Бұхара бөлігінде екінші электрлендірілген желі іске қосылды.</p><a href="https://www.president.uz/oz/lists/view/9479">Ресми дереккөз</a></div></article>
+          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/civilization-forum-news.jpg" data-photo><img src="assets/civilization-forum-news.jpg" alt="Ислам өркениетінің халықаралық форумы" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Мәдениет</span><time datetime="2026-07-07">2026 ж. 7 шіл.</time></div><h3>Ислам өркениетінің халықаралық форумы</h3><p>Өзбекстандағы Ислам өркениеті орталығында өткен алғашқы форумға 40-тан астам елдің өкілдері қатысты.</p><a href="https://www.president.uz/oz/lists/view/9390">Ресми дереккөз</a></div></article></div>
+            <p class="empty" hidden>Сәйкес жазба табылмады.</p>
+          </div>
+        </details>
       </div>
     </section>
 
     <section class="section-index" aria-labelledby="sections-title">
       <div class="wrap section-index-inner">
-        <div class="section-index-heading"><h2 id="sections-title">Негізгі бөлімдер</h2><p>Тақырыпты таңдаңыз: университет, Президент бастамалары, су шаруашылығы, реформалар немесе білім ресурстары.</p></div>
+        <div class="section-index-heading"><h2 id="sections-title">Негізгі бөлімдер</h2></div>
         <div class="primary-path-grid">
           <button class="primary-path" type="button" data-section-switch="tarix"><h3>TIIAME тарихы</h3><p>1923 жылғы инженерлік білімнен ұлттық зерттеу университеті мәртебесіне дейінгі жол.</p></button>
           <button class="primary-path" type="button" data-section-switch="kelajak"><h3>TIIAME болашағы</h3><p>Ғылымға, цифрлық білімге, халықаралық әріптестікке және су қауіпсіздігіне бағытталған жаңа кезең.</p></button>
@@ -137,26 +449,6 @@
           <article class="strategy-card"><span>2030</span><h3>TIIAME ұлттық зерттеу университетінің 2030 жылға дейінгі даму бағдарламасы</h3><p>PQ-122 қаулысы білім стандарттарын халықаралық талаптарға сәйкестендіруді, «Цифрлық университет» платформасын құруды, инженер даярлауды және ғылым мен өндіріс байланысын нығайтуды көздейді.</p><a href="https://lex.uz/uz/acts/-8115447">Ресми дереккөз · PQ-122</a></article>
         </div>
       </div>
-    </section>
-
-    <section class="wrap section" id="yangiliklar" data-list data-count="Нәтиже саны: {n}">
-      <div class="section-heading split-heading"><h2>Жаңалықтар</h2><p>Университет өмірі, ғылыми ынтымақтастық және елдегі ірі жобалар.</p></div>
-      <div class="controls" hidden><fieldset class="filters"><legend class="sr-only">Сүзгі</legend><button type="button" data-filter="all" aria-pressed="true">Барлығы</button><button type="button" data-filter="education" aria-pressed="false">Білім және ғылым</button><button type="button" data-filter="city" aria-pressed="false">Қала құрылысы</button><button type="button" data-filter="energy" aria-pressed="false">Энергетика және өнеркәсіп</button><button type="button" data-filter="transport" aria-pressed="false">Көлік</button><button type="button" data-filter="culture" aria-pressed="false">Мәдениет</button><button type="button" data-filter="water" aria-pressed="false">Су шаруашылығы</button></fieldset><label class="search"><span class="sr-only">Жаңалықтарды іздеу</span><input type="search" placeholder="Жаңалықтарды іздеу"></label></div><p class="sr-only" data-result-count role="status"></p>
-      <div class="news-grid"><article class="news-card" data-item="education"><a class="photo-link" href="assets/meeting-rector-1.jpg" data-photo><img src="assets/meeting-rector-1.jpg" alt="Президенттің немересіне жазған хатындағы өмірлік өсиеттер студенттерге жеткізілуде" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Білім және ғылым</span><time datetime="2026-11-27">2026 ж. 27 қар.</time></div><h3>Президенттің немересіне жазған хатындағы өмірлік өсиеттер студенттерге жеткізілуде</h3><p>TIIAME ұлттық зерттеу университетінің факультеттерінде ректордың қатысуымен Президенттің немересі Шавкатбекке жолдаған хатындағы өмірлік сабақтарды студенттерге түсіндіретін кездесулер өтуде.</p><p>Ректор хаттағы ойлардың мәнін өмірлік мысалдармен түсіндіріп, білім алу, үздіксіз іздену, заманауи технологиялар мен жасанды интеллектіні орынды пайдалану, шет тілдерін үйрену және ұлттық құндылықтарға адалдық мәселелеріне тоқталады.</p><p>Әр минутты бағалау, нақты мақсат қою және Отанға пайда келтіру туралы өсиеттер жастардың жауапкершілігін, болашаққа сенімін нығайтуға бағытталған.</p><div class="news-photo-grid"><figure><a class="photo-link" href="assets/meeting-rector-2.jpg" data-photo><img src="assets/meeting-rector-2.jpg" alt="Ректор кездесуде сөз сөйлеп тұр" loading="lazy"></a><figcaption>Ректор кездесуде сөз сөйлеп тұр</figcaption></figure><figure><a class="photo-link" href="assets/meeting-rector-3.jpg" data-photo><img src="assets/meeting-rector-3.jpg" alt="Кездесуге қатысқан студенттер" loading="lazy"></a><figcaption>Кездесуге қатысқан студенттер</figcaption></figure><figure><a class="photo-link" href="assets/meeting-rector-4.jpg" data-photo><img src="assets/meeting-rector-4.jpg" alt="Кездесуге қатысушы" loading="lazy"></a><figcaption>Кездесуге қатысушы</figcaption></figure></div><a href="https://www.tiiame.uz/news?id=10135">Ресми дереккөз</a></div></article>
-          <article class="news-card" data-item="education"><a class="photo-link" href="assets/physics.jpg" data-photo><img src="assets/physics.jpg" alt="TIIAME мектебінің физика олимпиадаларындағы нәтижелері" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Білім және ғылым</span><time datetime="2026-11-23">2026 ж. 23 қар.</time></div><h3>TIIAME мектебінің физика олимпиадаларындағы нәтижелері</h3><p>Мамандандырылған мектеп оқушылары мен ұстаздары халықаралық физика олимпиадаларындағы жетістіктері үшін марапатталды.</p><a href="https://www.tiiame.uz/news?id=10128">Ресми дереккөз</a></div></article>
-          <article class="news-card" data-item="water"><a class="photo-link" href="assets/water-saving-news.jpg" data-photo><img src="assets/water-saving-news.jpg" alt="2026 жылғы су үнемдеу нәтижелері" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Су шаруашылығы</span><time datetime="2026-11-19">2026 ж. 19 қар.</time></div><h3>2026 жылғы су үнемдеу нәтижелері</h3><p>Министрлік қаңтар–қазан айларында 10,69 млрд м³ су үнемделгенін хабарлады.</p><a href="https://gov.uz/oz/suvchi/news/view/249915">Ресми дереккөз</a></div></article>
-          <article class="news-card" data-item="city"><a class="photo-link" href="assets/new-tashkent-news.jpg" data-photo><img src="assets/new-tashkent-news.jpg" alt="Жаңа Ташкенттегі құрылыс пен көгалдандыру" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Қала құрылысы</span><time datetime="2026-11-18">2026 ж. 18 қар.</time></div><h3>Жаңа Ташкенттегі құрылыс пен көгалдандыру</h3><p>Президенттің жиынында құрылыс қарқыны, бірыңғай сәулет тұжырымдамасы және күзгі көшет отырғызу қаралды.</p><a href="https://www.president.uz/oz/lists/view/9871">Ресми дереккөз</a></div></article>
-          <article class="news-card" data-item="education"><a class="photo-link" href="assets/rectors-forum.jpg" data-photo><img src="assets/rectors-forum.jpg" alt="TIIAME-де Өзбекстан–Иордания ректорлар форумы" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Білім және ғылым</span><time datetime="2026-11-17">2026 ж. 17 қар.</time></div><h3>TIIAME-де Өзбекстан–Иордания ректорлар форумы</h3><p>Университеттер бірлескен білім бағдарламалары, зерттеу және академиялық алмасу жөнінде келісімге келді.</p><a href="https://www.tiiame.uz/news?id=10122">Ресми дереккөз</a></div></article>
-          <article class="news-card" data-item="education"><a class="photo-link" href="assets/british-council-news.jpg" data-photo><img src="assets/british-council-news.jpg" alt="British Council TIIAME ректорын марапаттады" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Білім және ғылым</span><time datetime="2026-11-17">2026 ж. 17 қар.</time></div><h3>British Council TIIAME ректорын марапаттады</h3><p>Баходир Мирзаев халықаралық емтихандарды ұйымдастырудағы жетістіктері үшін арнайы марапат алды.</p><a href="https://www.tiiame.uz/news?id=10119">Ресми дереккөз</a></div></article>
-          <article class="news-card" data-item="education"><a class="photo-link" href="assets/ai-water-news.jpg" data-photo><img src="assets/ai-water-news.jpg" alt="TIIAME-де жасанды интеллект арқылы оқыту" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Білім және ғылым</span><time datetime="2026-11-09">2026 ж. 9 қар.</time></div><h3>TIIAME-де жасанды интеллект арқылы оқыту</h3><p>Университет оқу үдерісіне жасанды интеллект енгізуді көздейтін өзгерістер туралы хабарлады.</p><a href="https://www.tiiame.uz/news?id=10111">Ресми дереккөз</a></div></article>
-          <article class="news-card" data-item="energy"><a class="photo-link" href="assets/industry-news.jpg" data-photo><img src="assets/industry-news.jpg" alt="Электр техникасы өнеркәсібіндегі жаңа өндіріс қуаттары" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Энергетика және өнеркәсіп</span><time datetime="2026-11-09">2026 ж. 9 қар.</time></div><h3>Электр техникасы өнеркәсібіндегі жаңа өндіріс қуаттары</h3><p>Президентпен кездесуде салада 413 жаңа өндіріс қуаты іске қосылғаны хабарланды.</p><a href="https://www.president.uz/oz/lists/view/9831">Ресми дереккөз</a></div></article>
-          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/imam-bukhari.jpg" data-photo><img src="assets/imam-bukhari.jpg" alt="Имам Бұхари кешенінің жаңаруы" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Мәдениет</span><time datetime="2026-10-18">2026 ж. 18 қаз.</time></div><h3>Имам Бұхари кешенінің жаңаруы</h3><p>Президент Самарқанд облысындағы қайта салынған кешенде зияратшыларға жасалған жағдаймен танысты.</p><a href="https://www.president.uz/oz/lists/view/9737">Ресми дереккөз</a></div></article>
-          <article class="news-card" data-item="city"><a class="photo-link" href="assets/new-tashkent.jpg" data-photo><img src="assets/new-tashkent.jpg" alt="Жаңа Ташкентте жеті нысан іске қосылды" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Қала құрылысы</span><time datetime="2026-10-12">2026 ж. 12 қаз.</time></div><h3>Жаңа Ташкентте жеті нысан іске қосылды</h3><p>Ашылған нысандар қатарында 2 мың орындық мектеп, «Сохил» саябағы және энергетика нысандары бар.</p><a href="https://www.president.uz/oz/lists/view/9707">Ресми дереккөз</a></div></article>
-          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/national-museum-news.jpg" data-photo><img src="assets/national-museum-news.jpg" alt="Өзбекстан Ұлттық музейінің құрылысы" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Мәдениет</span><time datetime="2026-09-11">2026 ж. 11 қыр.</time></div><h3>Өзбекстан Ұлттық музейінің құрылысы</h3><p>Президент Тадао Андо жобалаған музейдің құрылыс алаңын аралады. Құрылыс жалғасуда.</p><a href="https://www.president.uz/oz/lists/view/9600">Ресми дереккөз</a></div></article>
-          <article class="news-card" data-item="energy"><a class="photo-link" href="assets/regional-energy-news.jpg" data-photo><img src="assets/regional-energy-news.jpg" alt="Өңірлердің энергиямен қамтылуын жақсарту" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Энергетика және өнеркәсіп</span><time datetime="2026-08-13">2026 ж. 13 там.</time></div><h3>Өңірлердің энергиямен қамтылуын жақсарту</h3><p>Президентке 14 аудандағы тәжірибе, энергия шығынын азайту және бес жылдық бағдарлама туралы баяндалды.</p><a href="https://www.president.uz/oz/lists/view/9496">Ресми дереккөз</a></div></article>
-          <article class="news-card" data-item="transport"><a class="photo-link" href="assets/railway-news.jpg" data-photo><img src="assets/railway-news.jpg" alt="Теміржол желісіндегі жаңа бағыттар" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Көлік</span><time datetime="2026-07-31">2026 ж. 31 шіл.</time></div><h3>Теміржол желісіндегі жаңа бағыттар</h3><p>Самарқанд–Үргіт және Үргеніш әуежайы–Хиуа желілері салынды. Науаи–Бұхара бөлігінде екінші электрлендірілген желі іске қосылды.</p><a href="https://www.president.uz/oz/lists/view/9479">Ресми дереккөз</a></div></article>
-          <article class="news-card" data-item="culture"><a class="photo-link" href="assets/civilization-forum-news.jpg" data-photo><img src="assets/civilization-forum-news.jpg" alt="Ислам өркениетінің халықаралық форумы" loading="lazy"></a><div class="news-copy"><div class="meta"><span class="pill">Мәдениет</span><time datetime="2026-07-07">2026 ж. 7 шіл.</time></div><h3>Ислам өркениетінің халықаралық форумы</h3><p>Өзбекстандағы Ислам өркениеті орталығында өткен алғашқы форумға 40-тан астам елдің өкілдері қатысты.</p><a href="https://www.president.uz/oz/lists/view/9390">Ресми дереккөз</a></div></article></div>
-      <p class="empty" hidden>Сәйкес жазба табылмады.</p>
     </section>
 
     <section class="wrap section" id="universitet">
