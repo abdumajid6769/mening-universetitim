@@ -1,0 +1,156 @@
+[
+  {
+    "id": "andijon",
+    "mhobt": "1703",
+    "osmRelationId": "178016",
+    "type": "region",
+    "names": {
+      "uz": "Andijon viloyati",
+      "ru": "Андижанская область",
+      "en": "Andijan Region"
+    }
+  },
+  {
+    "id": "buxoro",
+    "mhobt": "1706",
+    "osmRelationId": "1670973",
+    "type": "region",
+    "names": {
+      "uz": "Buxoro viloyati",
+      "ru": "Бухарская область",
+      "en": "Bukhara Region"
+    }
+  },
+  {
+    "id": "jizzax",
+    "mhobt": "1708",
+    "osmRelationId": "196254",
+    "type": "region",
+    "names": {
+      "uz": "Jizzax viloyati",
+      "ru": "Джизакская область",
+      "en": "Jizzakh Region"
+    }
+  },
+  {
+    "id": "qashqadaryo",
+    "mhobt": "1710",
+    "osmRelationId": "1670974",
+    "type": "region",
+    "names": {
+      "uz": "Qashqadaryo viloyati",
+      "ru": "Кашкадарьинская область",
+      "en": "Kashkadarya Region"
+    }
+  },
+  {
+    "id": "navoiy",
+    "mhobt": "1712",
+    "osmRelationId": "196246",
+    "type": "region",
+    "names": {
+      "uz": "Navoiy viloyati",
+      "ru": "Навоийская область",
+      "en": "Navoi Region"
+    }
+  },
+  {
+    "id": "namangan",
+    "mhobt": "1714",
+    "osmRelationId": "178017",
+    "type": "region",
+    "names": {
+      "uz": "Namangan viloyati",
+      "ru": "Наманганская область",
+      "en": "Namangan Region"
+    }
+  },
+  {
+    "id": "samarqand",
+    "mhobt": "1718",
+    "osmRelationId": "196249",
+    "type": "region",
+    "names": {
+      "uz": "Samarqand viloyati",
+      "ru": "Самаркандская область",
+      "en": "Samarkand Region"
+    }
+  },
+  {
+    "id": "surxondaryo",
+    "mhobt": "1722",
+    "osmRelationId": "196248",
+    "type": "region",
+    "names": {
+      "uz": "Surxondaryo viloyati",
+      "ru": "Сурхандарьинская область",
+      "en": "Surkhandarya Region"
+    }
+  },
+  {
+    "id": "sirdaryo",
+    "mhobt": "1724",
+    "osmRelationId": "196253",
+    "type": "region",
+    "names": {
+      "uz": "Sirdaryo viloyati",
+      "ru": "Сырдарьинская область",
+      "en": "Syrdarya Region"
+    }
+  },
+  {
+    "id": "toshkent-shahri",
+    "mhobt": "1726",
+    "osmRelationId": "2216724",
+    "type": "city",
+    "names": {
+      "uz": "Toshkent shahri",
+      "ru": "город Ташкент",
+      "en": "Tashkent City"
+    }
+  },
+  {
+    "id": "toshkent-viloyati",
+    "mhobt": "1727",
+    "osmRelationId": "196251",
+    "type": "region",
+    "names": {
+      "uz": "Toshkent viloyati",
+      "ru": "Ташкентская область",
+      "en": "Tashkent Region"
+    }
+  },
+  {
+    "id": "fargona",
+    "mhobt": "1730",
+    "osmRelationId": "178018",
+    "type": "region",
+    "names": {
+      "uz": "Farg‘ona viloyati",
+      "ru": "Ферганская область",
+      "en": "Fergana Region"
+    }
+  },
+  {
+    "id": "xorazm",
+    "mhobt": "1733",
+    "osmRelationId": "196242",
+    "type": "region",
+    "names": {
+      "uz": "Xorazm viloyati",
+      "ru": "Хорезмская область",
+      "en": "Khorezm Region"
+    }
+  },
+  {
+    "id": "qoraqalpogiston",
+    "mhobt": "1735",
+    "osmRelationId": "196241",
+    "type": "republic",
+    "names": {
+      "uz": "Qoraqalpog‘iston Respublikasi",
+      "ru": "Республика Каракалпакстан",
+      "en": "Republic of Karakalpakstan"
+    }
+  }
+]
