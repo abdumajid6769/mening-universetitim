@@ -59,6 +59,10 @@ try {
     db.exec(readFileSync(new URL("../database/president-water/004-reform-sources.sql", import.meta.url), "utf8"));
     db.exec("INSERT INTO president_migrations VALUES (4)");
   }
+  if (!db.prepare("SELECT 1 FROM president_migrations WHERE version=5").get()) {
+    db.exec(readFileSync(new URL("../database/president-water/005-translations.sql", import.meta.url), "utf8"));
+    db.exec("INSERT INTO president_migrations VALUES (5)");
+  }
   db.exec("COMMIT");
   console.log("Prezident bo‘limi uchun SQLite migratsiyasi va boshlang‘ich yozuvlar tayyor.");
 } finally {

@@ -22,10 +22,10 @@ export function matchesText(query: string, text: string) {
   return queryTerms(query).every((term) => haystack.includes(term));
 }
 
-function searchIndex(event: Reform) {
+function searchIndex(event: Reform, labels:Record<string,string>) {
   return normalize([
     event.title, event.summary, event.date, formatDate(event.date), event.region, event.document?.number, event.referenceNumber,
-    event.document?.title, ...event.tags, ...event.topics.map((topic) => topics[topic]),
+    event.document?.title, ...event.tags, ...event.topics.map((topic) => labels[topic]),
     ...Object.values(event.details),
   ].join(" "));
 }
@@ -34,8 +34,8 @@ function queryTerms(query: string) {
   return normalize(query).trim().split(/\s+/).filter(Boolean);
 }
 
-export function indexReforms(events: Reform[]) {
-  return events.map((event) => ({ event, text: searchIndex(event) }));
+export function indexReforms(events: Reform[],labels:Record<string,string>=topics) {
+  return events.map((event) => ({ event, text: searchIndex(event,labels) }));
 }
 
 export function filterReforms(index: ReturnType<typeof indexReforms>, filters: { query: string; year: string; topic: string; region?: string }) {

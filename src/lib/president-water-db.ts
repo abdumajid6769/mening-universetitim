@@ -98,9 +98,9 @@ function readDocuments(db: DatabaseSync): DocumentRecord[] {
   });
 }
 
-function readMetrics(db: DatabaseSync): MetricRecord[] {
+function readMetrics(db: DatabaseSync): (MetricRecord & {parentId?:string})[] {
   return db.prepare(`
-    SELECT m.content, m.kind, COALESCE(m.region, r.region) AS region,
+    SELECT m.reform_id, m.content, m.kind, COALESCE(m.region, r.region) AS region,
            m.checked_at AS metric_checked, m.year_from, m.year_to, m.methodology, m.series, m.period_start, m.period_end,
            s.name, s.url, s.published, s.type, s.checked_at
     FROM president_metrics m
@@ -109,6 +109,7 @@ function readMetrics(db: DatabaseSync): MetricRecord[] {
     WHERE m.archived = 0 AND (r.id IS NULL OR r.archived = 0)
     ORDER BY r.date DESC, m.id
   `).all().map((row) => ({
+    parentId: optionalText(row.reform_id),
     metric: parseMetric(row.content, row),
     kind: row.kind === "target" ? "target" : "result",
     region: String(row.region),

@@ -1,3 +1,5 @@
+import {accessPresidentDatabase} from "@/lib/president-water-db";
+import {translationList,changeTranslation} from "@/lib/water-translations";
 import { authenticateEditor, editorConfiguration, editorCookies, editorOrigin, endEditorSession, validEditor } from "@/lib/president-water-auth";
 import { changeEditorRecord, EditorError, editorRecord, editorRecords, editorReformChoices, editorSourceDependencies, recordKey } from "@/lib/president-water-editor";
 import { editorEntities, editorStates, type EditorEntity } from "@/types/president-editor";
@@ -51,6 +53,11 @@ export function GET(request: Request) {
     const authenticated = !!config && validEditor(request, config);
     if (!entity && !lookup) return reply({ enabled: !!config, authenticated });
     if (!authenticated) return reply({ error: "Muharrir sessiyasi kerak." }, 401);
+    if (lookup==="translations") {
+      const locale=params.get("locale");
+      if(locale!=="ru" && locale!=="en") return reply({error:"Tilni tanlang."},400);
+      return reply(accessPresidentDatabase(db=>translationList(db,locale)));
+    }
     const key = params.get("key");
     const query = params.get("q")?.trim() ?? "";
     const state = params.get("state") ?? "";
@@ -87,6 +94,10 @@ export async function POST(request: Request) {
       if (result.status === "invalid") return reply({ error: "Kirish ma’lumotlari noto‘g‘ri." }, 401);
       endEditorSession(request);
       return reply({ authenticated: true }, 200, editorCookies(origin, result.token));
+    }
+    if (input.action==="translation") {
+      const ok=accessPresidentDatabase(db=>changeTranslation(db,input),true);
+      return ok ? reply({ok:true}) : reply({error:"Holat, versiya, raqamlar va barcha maydonlarni tekshiring. Zarur bo‘lsa sahifani yangilang."},409);
     }
     if (input.action === "logout") {
       endEditorSession(request);

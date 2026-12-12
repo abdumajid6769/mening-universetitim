@@ -1,10 +1,13 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { useEffect, useState } from "react";
 
 type RequestResult<T> = { state: "success"; data: T } | { state: "error" };
 
-export function useWaterApi<T>(url: string | null, delay = 0) {
+export function useWaterApi<T>(path: string | null, delay = 0) {
+  const locale = useLocale();
+  const url = path && !path.includes("/editor") ? path + (path.includes("?") ? "&" : "?") + "locale=" + locale : path;
   const [attempt, setAttempt] = useState(0);
   const [response, setResponse] = useState<{ url: string; attempt: number; result: RequestResult<T> }>();
 

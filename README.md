@@ -86,3 +86,102 @@ The editor page checks the session server-side. After moving from an earlier API
 The Next.js configuration maps the `next-intl` request alias directly for Turbopack and Webpack. Message catalogs and locale routing still use `next-intl`.
 
 The portrait is served from Wikimedia Commons and credited on the Sources page. Its original author is the Press Service of the President of the Republic of Uzbekistan. The display crop uses the terms of the [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). [Original image and attribution](https://commons.wikimedia.org/wiki/File:Shavkat_Mirziyoyev_official_portrait.jpg).
+
+## SQLite zaxirasi va kontentni yangi serverga ko‘chirish
+
+Buyruqlarni loyiha ildizida Node.js 24.12+ bilan bajaring. Skriptlar standart
+`.data/president-water.sqlite` faylini o‘qiydi. Boshqa baza uchun
+`PRESIDENT_DB_PATH` ni terminal muhitida aniq belgilang. Skriptlar
+`.env.local` ni o‘zlari yuklamaydi. Quyidagi yo‘llar PowerShell uchun misol.
+
+### 1. To‘liq zaxira va ko‘chiriladigan eksport
+
+```powershell
+npm run db:backup
+# Yuqorida chiqarilgan haqiqiy fayl yo‘lini kiriting
+$backup = ".data/backups/president-<vaqt>.sqlite"
+npm run db:export -- "$backup"
+```
+
+SQLite online backup API manbani faqat o‘qiydi. Zaxira barcha jadvallar,
+muharrir nomlari va sessiya ma’lumotlarini ham saqlaydi. Uni maxfiy saqlang,
+fayl ruxsatlarini cheklang va alohida shifrlangan diskda nusxa saqlang.
+Zaxira o‘z-o‘zidan shifrlanmaydi. Yangi serverga faqat JSON eksportni yuboring.
+
+`npm run db:export` parametrsiz ishlatilsa joriy bazadan izchil o‘qish
+tranzaksiyasi orqali eksport qiladi. Natija `.data/exports/president-<vaqt>.json`.
+Format `president-water/v2`, migratsiyalar 1–5. Eski `v1` fayllari ham import qilinadi. Profil, manbalar, islohotlar,
+hujjatlar, ko‘rsatkichlar, qo‘shimcha manba bog‘lanishlari va muharrir yozuvlari
+saqlanadi. Hisob nomi (`changed_by`) chiqarilmaydi, importda `import` bilan
+almashtiriladi. Sessiyalar, urinishlar, parollar va muhit sozlamalari ko‘chmaydi.
+Qoralama va arxivlar ham eksportga kiradi. Erkin matnga sir yozmang, uzatishdan
+oldin tekshiring. Avtomatik tekshiruv barcha erkin matn sirlarini taniy olmaydi.
+Zaxira va eksportni Git yoki public papkasiga joylamang.
+
+### 2. Alohida bazada sinash
+
+```powershell
+$export = ".data/exports/president-<vaqt>.json"
+$target = ".data/check/restored.sqlite"
+npm run db:import -- "$export" "$target"
+npm run db:verify -- "$target"
+npm run db:import -- "$export" "$target"
+```
+
+Har bir buyruq muvaffaqiyatli tugagach keyingisiga o‘ting. Importdan oldin
+`db:init` ishlatmang. Import yangi faylda sxemani SQL migratsiyalaridan
+yaratadi, barcha yozuvlarni bitta tranzaksiyada tiklaydi va SHA-256,
+`integrity_check` hamda `foreign_key_check` ni tekshiradi. Yakuniy fayl
+tekshiruvdan keyin shu papkada qattiq havola orqali yaratiladi. Disk qattiq
+havolalarni qo‘llashi kerak. Mavjud kontent aynan mos bo‘lsa qayta yozilmaydi,
+farq qilsa import to‘xtaydi. Bunday vaziyatda boshqa yangi fayl nomini tanlang.
+`db:verify` joriy manba va tiklangan bazaning eksport qilinadigan barcha
+maydonlarini solishtiradi. Zaxiradan keyin asosiy baza o‘zgargan bo‘lsa,
+taqqoslash uchun PRESIDENT_DB_PATH ni vaqtincha o‘sha zaxiraga yo‘naltiring.
+
+### 3. Yangi serverda tiklash
+
+1. Mos loyiha versiyasi va SQL migratsiyalarini o‘rnating. Eksportni himoyalangan
+   kanal orqali uzating. SHA-256 ni manba terminalidagi qiymat bilan alohida
+   solishtiring. Ichki nazorat summasi faylning kimdan kelganini tasdiqlamaydi.
+2. Ilovani ishga tushirishdan oldin doimiy, yoziladigan va ommaviy katalogdan
+   tashqaridagi yangi faylni tanlang. Masalan, Linux serverida
+   `npm run db:import -- /private/export.json /srv/data/restored.sqlite`.
+3. Natijadagi sonlar va kontent SHA-256 qiymatini manba bilan solishtiring.
+   Xizmatning PRESIDENT_DB_PATH qiymatini yangi faylning mutlaq yo‘liga sozlang.
+   Muharrir rekvizitlari va HTTPS manzilini serverda alohida sozlang.
+4. Ilovani ishga tushiring, profil, ro‘yxatlar, manbalar va muharrirni tekshiring.
+   Oldingi bazani saqlang. Ortga qaytishda yozishni to‘xtating, yangi o‘zgarishlarni
+   zaxiralang, avvalgi baza yo‘lini qaytaring va xizmatni qayta ishga tushiring.
+
+To‘liq mahalliy tiklash zarur bo‘lsa xizmatni to‘xtating, yopiq zaxirani
+`[System.IO.File]::Copy($backup, ".data/recovery-new.sqlite", $false)`
+bilan **faqat avval mavjud bo‘lmagan** yo‘lga nusxalang. Buning oldidan
+`Test-Path ".data/recovery-new.sqlite"` natijasi False ekanini tekshiring.
+Sessiyalar ham qaytishi mumkinligi sabab muharrir rekvizitlarini yangilang.
+Asl baza ustiga yozmang. Avtomatik sinovlar uchun `npm test` ishlating.
+
+## Uch tilli kontent
+
+UZ asosiy yozuvlari o‘z jadvallarida turadi. 005-migratsiya RU va EN uchun
+`president_translations` jadvalini qo‘shadi. Kalitlar kontent turi, mavjud
+identifikator va tildan iborat. Tarjimani qayta tahrirlash ommadagi avvalgi
+nusxani saqlaydi. Asl yozuv o‘zgarsa eski tarjima yashiriladi.
+
+1. Avval `npm run db:backup` bajaring. Sinash uchun v1 yoki v2 eksportni yangi
+   bazaga import qiling va PRESIDENT_DB_PATH ni shu nusxaga yo‘naltiring.
+2. `npm run db:translations` faqat 005-migratsiyani va lug‘atda to‘liq mos
+   kelgan qoralamalarni qo‘shadi. Mavjud tarjimalarni almashtirmaydi.
+   v1 importi tarjimasiz tiklanadi. v2 qoralama va nashrlarni ham saqlaydi.
+3. `/uz/water-reforms/editor` ichida **Tarjimalar** ni tanlang. UZ asl matnni
+   ko‘rsatadi. Asl kontent avvalgidek asosiy tahrir bo‘limida boshqariladi.
+   RU yoki EN uchun qoralamani saqlang, manba bilan solishtiring, tekshiring va
+   nashr qiling. Profil tarkibiga tarjimayi hol, davlat xizmati va prezidentlik
+   yozuvlari kiradi. Tarjima matnlari tahririy talqin, rasmiy tarjima emas.
+4. Faqat ushbu bosqichda tekshirilgan aynan bir xil 188 yozuvli nashr uchun
+   `npm run db:translations -- release-reviewed` ishlaydi. Matnlar, kalitlar
+   yoki manba izlari farqlansa buyruq rad etiladi. Keyingi tahrirlarni paneldan
+   tekshirib chiqish kerak.
+5. Ommaviy API namunalari: `/api/president-water/profile?locale=ru` va
+   `/api/president-water/reforms?locale=en&year=2026`. Til berilmasa UZ ishlaydi.
+   `npm test` orqali tarjima holatlari va eksport tekshiruvlarini bajaring.

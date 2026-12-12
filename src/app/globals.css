@@ -473,3 +473,11 @@ main:focus { outline-offset: -3px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::after, *::before { transition-duration: .01ms !important; }
 }
+
+@media(max-width: 36rem) {
+  .header-inner { flex-wrap: wrap; padding-block: .45rem; }
+  .language-icon { display:none; }
+  .site-nav { margin-inline-start:auto; gap:.35rem; }
+  .language-switcher a { min-width:2rem; min-height:2.5rem; }
+}
+html[lang="ru"] .nav-links { gap: .85rem; }
