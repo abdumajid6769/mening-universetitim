@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4-bosqich · Dizayn taqqoslanishi</title>
+<style>
+body{margin:0;background:#eef4f6;color:#0c2944;font:16px/1.45 "Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;padding:1rem 3%;background:#0c2944;color:white;position:sticky;top:0}
+h1{font:1.5rem Georgia;margin:0 auto 0 0}select{padding:.6rem;border-radius:.5rem;font:inherit;max-width:100%}
+main{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1rem 3%}figure{margin:0;text-align:center}img{width:100%;max-width:var(--w);box-shadow:0 4px 20px #102b4618}figcaption{font-weight:700;margin-bottom:1rem}
+@media(max-width:680px){main{grid-template-columns:1fr}header{position:static}}
+</style>
+<header><h1>4-bosqich · Dizayn auditi</h1>
+<label>Sahifa <select id="route">
+<option value="home">Bosh sahifa</option><option value="water-reforms">Suv islohotlari</option>
+<option value="water-reforms-pq-144">PQ-144 tafsilotlari</option><option value="statistics">Statistika</option>
+<option value="documents">Hujjatlar</option><option value="sources">Manbalar</option>
+<option value="search">Qidiruv</option><option value="biography">Tarjimayi hol</option>
+<option value="career">Davlat xizmati</option><option value="timeline">Prezidentlik davri</option>
+<option value="water-reforms-editor">Muharrirga kirish</option></select></label>
+<label>Kenglik <select id="width"><option>1440</option><option>768</option><option>390</option></select> px</label></header>
+<main><figure><figcaption>Oldin</figcaption><a data-folder="oldin"><img alt="Dastlabki ko‘rinishni asl hajmida ochish"></a></figure>
+<figure><figcaption>Keyin</figcaption><a data-folder="keyin"><img alt="Yangi ko‘rinishni asl hajmida ochish"></a></figure></main>
+<script>
+function show(){
+ const size=document.querySelector('#width').value;
+ document.documentElement.style.setProperty('--w',size+'px');
+ for(const link of document.querySelectorAll('[data-folder]')){
+   link.href=link.dataset.folder+'/'+document.querySelector('#route').value+'-'+size+'.png';
+   link.querySelector('img').src=link.href;
+ }
+}
+document.addEventListener('change',show);show()
+</script></html>

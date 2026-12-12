@@ -1,11 +1,11 @@
 {
   "meta": {
-    "siteName": "O‘zbekiston Prezidenti profili",
-    "description": "O‘zbekiston Prezidenti tarjimai holi, faoliyati, prezidentlik davri va hujjatlashtirilgan suv islohotlariga bag‘ishlangan mustaqil axborot platformasi."
+    "siteName": "O‘zbekistonda suv islohotlari",
+    "description": "Shavkat Mirziyoyevning suv xo‘jaligi sohasidagi faoliyati, suvni tejash va sug‘orish tizimlarini yangilashga doir qarorlar hamda natijalar."
   },
   "brand": {
     "name": "O‘zbekiston",
-    "descriptor": "Prezident profili"
+    "descriptor": "Suv islohotlari"
   },
   "nav": {
     "label": "Asosiy navigatsiya",
@@ -14,20 +14,28 @@
     "open": "Menyuni ochish",
     "close": "Menyuni yopish",
     "skip": "Asosiy mazmunga o‘tish",
-    "home": "Bosh sahifa"
+    "home": "Bosh sahifa",
+    "search": "Qidiruv",
+    "empty": "Hech narsa topilmadi",
+    "profile": "Prezident"
   },
   "home": {
-    "eyebrow": "O‘zbekiston Respublikasi",
+    "eyebrow": "Suv xo‘jaligi",
     "firstName": "Shavkat Miromonovich",
     "lastName": "Mirziyoyev",
     "office": "O‘zbekiston Respublikasi Prezidenti",
-    "description": "Prezidentning tarjimai holi, davlat xizmatidagi faoliyati va O‘zbekistonning suv siyosati bilan birlamchi manbalar orqali tanishing.",
-    "browse": "Profil bilan tanishish",
+    "description": "Shavkat Mirziyoyevning suv xo‘jaligi sohasidagi faoliyati, suvni tejash va sug‘orish tizimlarini yangilashga doir qarorlar hamda natijalar.",
+    "browse": "Islohotlarni ko‘rish",
     "sourceAction": "Manbalarni ko‘rish",
     "portraitAlt": "Shavkat Mirziyoyev O‘zbekiston bayrog‘i yonida",
     "portraitLabel": "Prezident portreti",
     "sectionsTitle": "Profil bo‘limlari",
-    "sectionsIntro": "Tarjimai hol, davlat xizmati, prezidentlik davri va suv siyosati."
+    "sectionsIntro": "Tarjimai hol, davlat xizmati, prezidentlik davri va suv siyosati.",
+    "latest": "So‘nggi islohotlar",
+    "headline": "O‘zbekistonda suv islohotlari",
+    "featured": "Muhim islohotlar",
+    "all": "Barchasi",
+    "sources": "Rasmiy manbalar"
   },
   "sections": {
     "biography": {
@@ -46,7 +54,7 @@
       "status": "Tarjima hali nashr qilinmagan"
     },
     "water-reforms": {
-      "title": "Prezident va suv islohotlari",
+      "title": "Suv islohotlari",
       "description": "Shavkat Mirziyoyevning rasmiy tarjimayi holi va O‘zbekistonda 2016–2026-yillardagi suv siyosati, qarorlar, maqsadlar hamda e’lon qilingan natijalar.",
       "status": "Tarjima hali nashr qilinmagan"
     },
@@ -82,7 +90,7 @@
     "related": "Bog‘liq bo‘limlar"
   },
   "footer": {
-    "description": "O‘zbekiston prezidentligi va suv siyosatiga bag‘ishlangan mustaqil axborot platformasi.",
+    "description": "Shavkat Mirziyoyevning suv xo‘jaligi sohasidagi faoliyati, suvni tejash va sug‘orish tizimlarini yangilashga doir qarorlar hamda natijalar.",
     "sections": "Bo‘limlar",
     "references": "Ma’lumotnomalar",
     "disclaimer": "Davlat idoralariga aloqador bo‘lmagan mustaqil axborot loyihasi."
@@ -127,7 +135,7 @@
     "updated": "Oxirgi yangilanish",
     "author": "Portret muallifi",
     "office": "O‘zbekiston Respublikasi Prezidenti Matbuot xizmati",
-    "crop": "Rasm sahifaga mos qirqimda ko‘rsatiladi.",
+    "crop": "Rasm sahifaga mos qirqimda ko‘rsatiladi. WebP.",
     "license": "CC BY-SA 4.0 litsenziyasi",
     "credit": "O‘zbekiston Prezidenti profili · Mustaqil axborot loyihasi. Bo‘limni loyiha jamoasi tayyorlagan.",
     "missing": "Tarjima hali nashr qilinmagan",
@@ -210,8 +218,8 @@
       "result": "E’lon qilingan natija"
     },
     "documentKinds": {
-      "decree": "Farmon",
-      "decision": "Qaror",
+      "decree": "Prezident farmoni",
+      "decision": "Prezident qarori",
       "law": "Qonun"
     },
     "legalStatuses": {
@@ -233,7 +241,16 @@
     },
     "invalidFilter": "Qidiruv yoki filtr parametrlari noto‘g‘ri.",
     "notFound": "Yozuv topilmadi.",
-    "byYear": "Yillik taqqoslash"
+    "byYear": "Yillik taqqoslash",
+    "sourceType": "Manba turi",
+    "program": "Davlat dasturlari",
+    "government": "Hukumat qarorlari",
+    "reports": "Rasmiy hisobotlar",
+    "election": "Prezident saylovi",
+    "oldest": "Avval eskilari",
+    "newest": "Avval yangilari",
+    "cabinetTitle": "Suv tejovchi sug‘orish texnologiyalari xarajatlarini qisman qoplash",
+    "editionDate": "LexUZ tahriri"
   },
   "editor": {
     "editor_sign_in": "Muharrir kirishi",

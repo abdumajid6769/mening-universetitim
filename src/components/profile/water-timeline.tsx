@@ -1,5 +1,6 @@
 "use client";
 
+import { cabinet } from "@/data/government-document";
 import { ChevronDown, ExternalLink, Link2, Search } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 import { type Catalog, type Reform, type ReformPage, type ReformSummary } from "@/types/president-water";
@@ -10,7 +11,7 @@ import { useWaterApi } from "./use-water-api";
 import { ApiStatus, eventLink } from "./water-collections";
 import styles from "./president-water.module.css";
 
-function EventDetails({ event }: { event: Reform }) {
+export function EventDetails({ event }: { event: Reform }) {
   const { t, formatDate, formatNumber } = useWaterText();
   const metric = event.metric;
   return (
@@ -65,6 +66,7 @@ function EventDetails({ event }: { event: Reform }) {
           </a>
         </p>
       )}
+      {event.id === cabinet.reform && <p><a className={styles.textLink} href={cabinet.url}>{cabinet.number} · {t("cabinetTitle")}</a></p>}
       {!!event.additionalSources?.length && (
         <ul aria-label={t("moreSources")}>
           {event.additionalSources.map((source) => (
@@ -101,7 +103,7 @@ function TimelineEvent({ event }: { event: ReformSummary }) {
           </span>
           {number && <span>{number}</span>}
         </div>
-        <h3 id={`title-${event.id}`}>{event.title}</h3>
+        <h3 id={`title-${event.id}`}><a href={eventLink(event.id)}>{event.title}</a></h3>
         <p>{event.summary}</p>
         <p className={styles.eventContext}>
           {event.topics.map((topic) => t(`topics.${topic}`)).join(" · ")} / {event.region}
@@ -123,7 +125,7 @@ function TimelineEvent({ event }: { event: ReformSummary }) {
             <summary className={styles.textLink}>
               {t("details")} <ChevronDown size={17} aria-hidden="true" />
             </summary>
-            {detail.state === "loading" && <p role="status">{t("detailLoading")}</p>}
+            {detail.state === "loading" && <p className={styles.loadPanel} role="status">{t("detailLoading")}</p>}
             {detail.state === "error" && (
               <div role="alert">
                 {t("detailError")}{" "}
@@ -140,7 +142,7 @@ function TimelineEvent({ event }: { event: ReformSummary }) {
   );
 }
 
-const emptyFilters = { query: "", year: "", topic: "", region: "", page: 1 };
+const emptyFilters = { order: "", kind: "", query: "", year: "", topic: "", region: "", page: 1 };
 
 function subscribeToLocation(read: () => void) {
   window.addEventListener("popstate", read);
@@ -178,7 +180,7 @@ function LinkedEvent({ id }: { id: string }) {
 export function WaterTimeline({ catalog }: { catalog: Catalog }) {
   const labels = useMessages().water;
   const { t } = useWaterText();
-  const state = useWaterFilters("reforms", ["query", "year", "region", "topic"], { region: catalog.regionIds });
+  const state = useWaterFilters("reforms", ["order", "kind", "query", "year", "region", "topic"], { region: catalog.regionIds });
   const filters = { ...emptyFilters, ...state.filters, page: state.page };
   function setFilters({ page, ...values }: typeof emptyFilters) {
     state.update(values, page);
@@ -186,13 +188,15 @@ export function WaterTimeline({ catalog }: { catalog: Catalog }) {
   const linkedEvent = useSyncExternalStore(subscribeToLocation, linkedEventId, () => "");
   const params = new URLSearchParams({
     q: filters.query,
+    order: filters.order,
+    kind: filters.kind,
     year: filters.year,
     topic: filters.topic,
     region: filters.region,
     page: String(filters.page),
   });
   const result = useWaterApi<ReformPage>(`/api/president-water/reforms?${params}`, filters.query ? 200 : 0);
-  const hasFilters = Boolean(filters.query || filters.year || filters.topic || filters.region);
+  const hasFilters = Boolean(filters.order || filters.kind || filters.query || filters.year || filters.topic || filters.region);
   const answer = result.state === "success" ? result.data : null;
   const pageCount = answer ? Math.ceil(answer.total / answer.pageSize) : 0;
 
@@ -260,6 +264,20 @@ export function WaterTimeline({ catalog }: { catalog: Catalog }) {
                 {title}
               </option>
             ))}
+          </select>
+        </label>
+      </div>
+      <div className={styles.catalogFilters}>
+        <label>{t("kind")}
+          <select value={filters.kind} onChange={e=>setFilters({...filters,kind:e.target.value,page:1})}>
+            <option value="">{t("all")}</option>
+            {Object.entries(labels.kinds).map(([key,title])=><option key={key} value={key}>{title}</option>)}
+          </select>
+        </label>
+        <label>{t("years")}
+          <select value={filters.order} onChange={e=>setFilters({...filters,order:e.target.value,page:1})}>
+            <option value="">{t("newest")}</option>
+            <option value="asc">{t("oldest")}</option>
           </select>
         </label>
       </div>

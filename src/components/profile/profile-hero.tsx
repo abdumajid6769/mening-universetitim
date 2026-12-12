@@ -1,31 +1,29 @@
-import { Landmark, LibraryBig } from "lucide-react";
+import { Landmark, ArrowRight, ChartNoAxesColumn } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
 import { portrait } from "@/data/sources";
 import { Link } from "@/i18n/navigation";
 import { PortraitImage } from "./portrait-image";
 
-export async function ProfileHero() {
+export async function ProfileHero({years}:{years:string}) {
   const t = await getTranslations("home");
+  const sections = await getTranslations("sections");
   const references = await getTranslations("references");
 
   return (
     <section className="profile-hero" aria-labelledby="profile-title">
-      <div className="hero-contours" aria-hidden="true" />
+      <svg className="hero-contours" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="none">
+        {Array.from({length:12},(_,n)=><path key={n} fill="none" stroke="currentColor" d={`M-30 ${480+n*14} C440 750 600 ${180+n*25} 960 ${350+n*11} S1370 ${260+n*14} 1500 ${130+n*22}`}/>)}
+      </svg>
       <div className="page-wrap hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow">{t("eyebrow")}</p>
-          <h1 id="profile-title">
-            <span>{t("firstName")}</span>
-            <strong>{t("lastName")}</strong>
-          </h1>
-          <p className="hero-office">{t("office")}</p>
+          <p className="eyebrow">{t("eyebrow")} · {years}</p>
+          <h1 id="profile-title">{t("headline")}</h1>
           <p className="hero-description">{t("description")}</p>
           <div className="hero-actions">
-            <a href="#profile-sections" className={buttonVariants({ variant: "light" })}>{t("browse")}</a>
-            <Link href="/sources" className={buttonVariants({ variant: "outline" })}>
-              <LibraryBig size={17} strokeWidth={1.75} aria-hidden="true" />
-              {t("sourceAction")}
+            <Link href="/water-reforms" className={buttonVariants({ variant: "light" })}>{t("browse")} <ArrowRight size={18} aria-hidden="true"/></Link>
+            <Link href="/statistics" className={buttonVariants({ variant: "outline" })}>
+              <ChartNoAxesColumn size={18} aria-hidden="true"/> {sections("statistics.title")}
             </Link>
           </div>
         </div>
@@ -35,9 +33,9 @@ export async function ProfileHero() {
             <PortraitImage alt={t("portraitAlt")} src={portrait.imageUrl} />
           </div>
           <figcaption>
-            <Link href="/sources#portrait-attribution">{t("portraitLabel")}</Link>
+            <Link href="/biography">{t("firstName")} {t("lastName")}</Link>
             <span aria-hidden="true" className="portrait-rule" />
-            <span>{references("license")}</span>
+            <Link href="/sources#portrait-attribution">{references("license")}</Link>
           </figcaption>
         </figure>
       </div>

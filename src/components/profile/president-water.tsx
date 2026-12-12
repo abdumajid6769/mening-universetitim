@@ -1,22 +1,30 @@
 "use client";
 
-import { ChevronDown, Droplets, ExternalLink, Landmark } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useEffect } from "react";
 import { portrait } from "@/data/sources";
 import { useWaterText } from "./use-water-text";
 import { type Catalog, type PresidentProfile } from "@/types/president-water";
-import { PortraitImage } from "./portrait-image";
+import type { Section } from "@/lib/sections";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { useWaterApi } from "./use-water-api";
 import { WaterDocuments, WaterMetrics, WaterSources } from "./water-collections";
 import { WaterTimeline } from "./water-timeline";
 import styles from "./president-water.module.css";
 
-export function PresidentWater() {
+export function PresidentWater({ section }: { section: Section }) {
   const { t } = useWaterText();
   const overview = useWaterApi<PresidentProfile>("/api/president-water/profile");
   const catalog = useWaterApi<Catalog>("/api/president-water/catalog");
   const ready = overview.state === "success" && catalog.state === "success";
   useEffect(() => {
+    const legacy = new Map(Object.entries({"tarjimayi-hol":"biography","davlat-xizmati":"career",prezidentlik:"timeline",hujjatlar:"documents",korsatkichlar:"statistics",manbalar:"sources","portrait-attribution":"sources"}));
+    const destination = legacy.get(window.location.hash.slice(1));
+    if (section === "water-reforms" && destination) {
+      window.location.replace(window.location.href.replace("/water-reforms", "/" + destination));
+      return;
+    }
     if (!ready) return;
     const target = document.getElementById(window.location.hash.slice(1));
     if (!target) return;
@@ -36,16 +44,16 @@ export function PresidentWater() {
       clearTimeout(timeout);
       controller.abort();
     };
-  }, [ready]);
+  }, [ready, section]);
 
   if (overview.state === "success" && catalog.state === "success")
-    return <PresidentWaterContent overview={overview.data} catalog={catalog.data} />;
+    return <PresidentWaterContent section={section} overview={overview.data} catalog={catalog.data} />;
   return (
     <div className={styles.page}>
       <section className={`${styles.wrap} ${styles.section}`}>
         <h1 className={styles.overviewHeading}>{t("heading")}</h1>
         {overview.state !== "error" && catalog.state !== "error" ? (
-          <p role="status">{t("loading")}</p>
+          <p className="skeleton" role="status">{t("loading")}</p>
         ) : (
           <div role="alert">
             {t("failed")}{" "}
@@ -66,64 +74,19 @@ export function PresidentWater() {
   );
 }
 
-export function PresidentWaterContent({ overview, catalog }: { overview: PresidentProfile; catalog: Catalog }) {
+export function PresidentWaterContent({ overview, catalog, section }: { section: Section; overview: PresidentProfile; catalog: Catalog }) {
   const { t, formatDate } = useWaterText();
-  const navigation = [
-    ["tarjimayi-hol", t("bio")],
-    ["xronologiya", t("timeline")],
-    ["hujjatlar", t("docs")],
-    ["korsatkichlar", t("metrics")],
-    ["manbalar", t("sources")],
-  ];
-  const { biography, coverage } = overview;
+  const labels = useTranslations();
 
+  const { biography, coverage } = overview;
+  const title = labels(`sections.${section}.title`);
   return (
     <div className={styles.page}>
-      <section className={styles.hero} aria-labelledby="water-title">
-        <div className={`${styles.wrap} ${styles.heroGrid}`}>
-          <div className={styles.heroCopy}>
-            <span className={styles.kicker}>{t("heading")}</span>
-            <h1 id="water-title">
-              {t("first")} <span>{t("last")}</span>
-            </h1>
-            <p className={styles.heroSubtitle}>
-              {t("policy")} · {coverage.from}–{coverage.to}
-            </p>
-            <p className={styles.heroIntro}>{t("intro")}</p>
-            <div className={styles.heroActions}>
-              <a href="#xronologiya">
-                <Droplets size={18} aria-hidden="true" /> {t("explore")}
-              </a>
-              <a href="#tarjimayi-hol">{t("bio")}</a>
-            </div>
-          </div>
-          <figure className={styles.heroFigure}>
-            <div className={styles.portraitFrame}>
-              <div className={styles.portraitPlaceholder} aria-hidden="true">
-                <Landmark size={56} strokeWidth={1} />
-              </div>
-              <PortraitImage alt={t("portrait")} src={portrait.imageUrl} />
-            </div>
-            <figcaption>
-              <a href={portrait.sourceUrl}>{t("press")}</a>
-              <a href={portrait.licenseUrl}>CC BY-SA 4.0</a>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <div className={styles.jumpBar}>
-        <nav className={styles.wrap} aria-label={t("sections")}>
-          <ul>
-            {navigation.map(([id, label]) => (
-              <li key={id}>
-                <a href={`#${id}`}>{label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-
+      <header className="page-wrap edition">
+        <nav><Link href="/">{labels("nav.home")}</Link> / {title}</nav>
+        <h1>{title}</h1>
+      </header>
+      {["biography","career","timeline"].includes(section) &&
       <section
         id="tarjimayi-hol"
         className={`${styles.wrap} ${styles.section} ${styles.bio}`}
@@ -131,16 +94,16 @@ export function PresidentWaterContent({ overview, catalog }: { overview: Preside
       >
         <div>
           <span className={styles.kicker}>{t("career")}</span>
-          <h2 id="bio-heading">{t("bio")}</h2>
+          <h2 id="bio-heading">{biography.fullName}</h2>
           <p className={styles.intro}>
-            <strong>{biography.fullName}.</strong> {biography.intro}
+            {biography.intro}
           </p>
           <a href={biography.source.url} className={styles.textLink}>
             {biography.source.name} <ExternalLink size={14} aria-hidden="true" />
           </a>
         </div>
         <div className={styles.bioCard}>
-          <dl className={styles.bioFacts}>
+          {section === "biography" && <dl className={styles.bioFacts}>
             <div>
               <dt>{t("birth")}</dt>
               <dd>
@@ -159,23 +122,25 @@ export function PresidentWaterContent({ overview, catalog }: { overview: Preside
               <dt>{t("specialty")}</dt>
               <dd>{biography.specialty}</dd>
             </div>
-          </dl>
-          <details className={styles.bioDetails}>
-            <summary className={styles.textLink}>
-              {t("details")} <ChevronDown size={17} aria-hidden="true" />
-            </summary>
+          </dl>}
+          <div className={styles.bioDetails}>
+            {section !== "timeline" && <>
             <h3 id="davlat-xizmati">{t("positions")}</h3>
             <ol className={styles.bioHistory}>
               {biography.career.map((item) => (
                 <li key={item.period}>
                   <strong>{item.period}</strong>
-                  <p>{item.text}</p>
+                  <p>{item.text}</p><a href={biography.source.url} className={styles.textLink}>{t("official")}</a>
                 </li>
               ))}
-            </ol>
-            <h3 id="prezidentlik">{t("presidency")}</h3>
+            </ol></>}
+            {section !== "career" && <><h3 id="prezidentlik">{t("presidency")}</h3>
             <ol className={styles.bioHistory}>
-              {biography.presidency.map((item) => (
+              {[...biography.presidency,
+                ...[["2021-10-24","4742"],["2023-07-09","6274"]]
+                  .filter(([date])=>!biography.presidency.some(item=>item.date===date))
+                  .map(([date,id])=>({date,text:t("election"),source:{url:"https://president.uz/oz/lists/view/"+id}}))
+              ].sort((a,b)=>a.date.localeCompare(b.date)).map((item) => (
                 <li key={item.date}>
                   <strong>
                     <time dateTime={item.date}>{formatDate(item.date)}</time>
@@ -186,40 +151,40 @@ export function PresidentWaterContent({ overview, catalog }: { overview: Preside
                   </a>
                 </li>
               ))}
-            </ol>
-          </details>
+            </ol></>}
+          </div>
         </div>
-      </section>
+      </section>}
 
-      <section id="xronologiya" className={styles.timelineSection} aria-labelledby="timeline-heading">
+      {section === "water-reforms" && <section id="xronologiya" className={styles.timelineSection} aria-labelledby="timeline-heading">
         <div className={`${styles.wrap} ${styles.section}`}>
           <div className={styles.sectionHead}>
-            <h2 id="timeline-heading">{t("events")}</h2>
+            <h2 className="sr-only" id="timeline-heading">{t("events")}</h2>
             <p className={styles.intro}>{t("eventsIntro")}</p>
           </div>
           <WaterTimeline catalog={catalog} />
         </div>
-      </section>
+      </section>}
 
-      <section id="hujjatlar" className={`${styles.wrap} ${styles.section}`} aria-labelledby="documents-heading">
+      {section === "documents" && <section id="hujjatlar" className={`${styles.wrap} ${styles.section}`} aria-labelledby="documents-heading">
         <div className={styles.sectionHead}>
-          <h2 id="documents-heading">{t("laws")}</h2>
+          <h2 className="sr-only" id="documents-heading">{t("laws")}</h2>
           <p className={styles.intro}>{t("lawsIntro")}</p>
         </div>
         <WaterDocuments catalog={catalog} />
-      </section>
+      </section>}
 
-      <section id="korsatkichlar" className={styles.metricsSection} aria-labelledby="metrics-heading">
+      {section === "statistics" && <section id="korsatkichlar" className={styles.metricsSection} aria-labelledby="metrics-heading">
         <div className={`${styles.wrap} ${styles.section}`}>
           <div className={styles.sectionHead}>
-            <h2 id="metrics-heading">{t("figures")}</h2>
+            <h2 className="sr-only" id="metrics-heading">{t("figures")}</h2>
             <p className={styles.intro}>{t("figuresIntro")}</p>
           </div>
           <WaterMetrics catalog={catalog} />
         </div>
-      </section>
+      </section>}
 
-      <section
+      {section === "sources" && <section
         id="manbalar"
         className={`${styles.wrap} ${styles.section} ${styles.sources}`}
         aria-labelledby="sources-heading"
@@ -247,10 +212,10 @@ export function PresidentWaterContent({ overview, catalog }: { overview: Preside
           </p>
           <p className={styles.projectCredit}>{t("credit")}</p>
         </div>
-        <div>
+        <div className={styles.sourceDirectory}>
           <WaterSources catalog={catalog} />
         </div>
-      </section>
+      </section>}
     </div>
   );
 }

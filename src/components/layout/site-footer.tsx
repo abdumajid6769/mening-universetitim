@@ -6,7 +6,7 @@ import { Brand } from "./brand";
 export async function SiteFooter() {
   const t = await getTranslations();
   const groups = [
-    { title: t("footer.sections"), links: sectionGroups.explore },
+    { title: t("footer.sections"), links: ["water-reforms", "biography", "career", "timeline"] as const },
     { title: t("footer.references"), links: sectionGroups.evidence },
   ];
 
@@ -26,6 +26,7 @@ export async function SiteFooter() {
                   {links.map((section) => (
                     <li key={section}><Link href={`/${section}`}>{t(`sections.${section}.title`)}</Link></li>
                   ))}
+                {links === sectionGroups.evidence && <li><Link href="/search">{t("nav.search")}</Link></li>}
                 </ul>
               </div>
             ))}

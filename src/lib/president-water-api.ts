@@ -1,3 +1,4 @@
+import { cabinet } from "@/data/government-document";
 import {
   documentKinds,
   legalStatuses,
@@ -53,7 +54,10 @@ function paged<T>(items: T[], { page, pageSize }: { page: number; pageSize: numb
 
 function listReforms({ getReforms, messages }: Water, filter: NonNullable<ReturnType<typeof filters>>) {
   const { matches, hasYear } = filterReforms(indexReforms(getReforms(), messages.topics), filter);
-  const page = paged(matches, filter);
+  const kind = filter.get("kind");
+  const selected = kind ? matches.filter(({event})=>event.kind===kind) : matches;
+  if (filter.get("order")==="asc") selected.reverse();
+  const page = paged(selected, filter);
   const items: ReformSummary[] = page.items.map(({ event }) => ({
     id: event.id,
     date: event.date,
@@ -164,14 +168,30 @@ export function waterResource(request: Request, resource: string): Response {
         if (!params.size) return reply(records);
         const kind = get("kind");
         const status = get("status");
-        if ((kind && !Object.hasOwn(documentKinds, kind)) || (status && !Object.hasOwn(legalStatuses, status)))
+        // Only public catalogue requests opt into the supplementary LexUZ edition.
+        if ((get("catalogue") === "1" || kind === "government") && !status &&
+            records.some(row => row.id === cabinet.reform) &&
+            !records.some(row => row.document.number === cabinet.number)) {
+          records.push({
+            id: cabinet.reform,
+            date: cabinet.date,
+            summary: water.messages.government,
+            source: { name: "LexUZ", url: cabinet.url, published: null, verification: "verified" },
+            document: {
+              number: cabinet.number, currentUrl: cabinet.url, title: water.messages.cabinetTitle,
+              status: water.messages.editionDate + " · 2025-03-03"
+            }
+          });
+          records.sort((a,b)=>b.date.localeCompare(a.date));
+        }
+        if ((kind && !["program","government"].includes(kind) && !Object.hasOwn(documentKinds, kind)) || (status && !Object.hasOwn(legalStatuses, status)))
           return reply({ error: water.messages.invalidFilter }, 400);
         return reply(
           paged(
             records.filter(
               ({ date, document }) =>
                 (!year || date.startsWith(year)) &&
-                (!kind || document.kind === kind) &&
+                (!kind || (kind === "program" ? ["PQ-250","PQ-2731","PQ-2910"].includes(document.number) : kind === "government" ? /^VMQ-/i.test(document.number) : document.kind === kind)) &&
                 (!status || document.legalStatus === status) &&
                 matchesText(query, `${document.title} ${document.number}`),
             ),
@@ -197,7 +217,8 @@ export function waterResource(request: Request, resource: string): Response {
         const selectedYear = Number(year);
         const selected = records.filter(
           ({ kind: recordKind, region: recordRegion, metric }) =>
-            (!kind || recordKind === kind) &&
+            (!get("id") || metric.id === get("id")) &&
+              (!kind || recordKind === kind) &&
             (!region || normalize(recordRegion) === normalize(region)) &&
             (!classification ||
               (metric.classification ?? (water.scope(metric) === "Qisman davr" ? "reporting" : recordKind)) ===
@@ -210,6 +231,7 @@ export function waterResource(request: Request, resource: string): Response {
       case "sources": {
         const records = getSources();
         if (!params.size) return reply(records);
+        records.sort((a,b)=>a.name.localeCompare(b.name) || (a.type ?? "").localeCompare(b.type ?? ""));
         const organization = get("organization");
         const type = get("type");
         if (type && !Object.hasOwn(sourceTypes, type)) return reply({ error: water.messages.invalidFilter }, 400);
@@ -232,6 +254,7 @@ export function waterResource(request: Request, resource: string): Response {
         const reforms = getReformsForSource(url);
         const ids = new Set(reforms.map(({ id }) => id));
         return reply({
+          metrics: getMetrics().filter(({ source }) => source.url === url),
           reforms: reforms.map(({ id, title, date }) => ({ id, title, date })),
           documents: getDocuments().filter(({ id, document }) => ids.has(id) || document.currentUrl === url),
         });

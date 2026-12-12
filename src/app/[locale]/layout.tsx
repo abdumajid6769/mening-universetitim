@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
+import "../editorial.css";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

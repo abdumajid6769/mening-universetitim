@@ -83,6 +83,6 @@ export type ReformSummary = Omit<Reform, "details" | "metric" | "document" | "ad
 export type PageResult<T> = { items: T[]; total: number; page: number; pageSize: number };
 export type ReformPage = PageResult<ReformSummary> & { hasYear: boolean };
 export type Catalog = { regionIds:Record<string,string>; periodIds:Record<string,string>; organizationIds:Record<string,string>; years: { year: number; count: number }[]; regions: string[]; organizations: string[]; periods: string[]; metricYears: number[]; documentCounts: Record<keyof typeof documentKinds, number> };
-export type SourceLinks = { reforms: Pick<Reform, "id" | "title" | "date">[]; documents: DocumentRecord[] };
+export type SourceLinks = { metrics: MetricRecord[]; reforms: Pick<Reform, "id" | "title" | "date">[]; documents: DocumentRecord[] };
 export type MetricSeries = { key: string; label: string; unit: string; region: string; points: { year: number; value: number }[] };
 

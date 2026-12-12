@@ -1,11 +1,11 @@
 {
   "meta": {
-    "siteName": "Uzbekistan Presidential Profile",
-    "description": "An independent information platform for the presidential biography, career, timeline and documented water reforms of Uzbekistan."
+    "siteName": "Water reforms in Uzbekistan",
+    "description": "Shavkat Mirziyoyev’s work in water management, including decisions and reported results on water conservation and irrigation upgrades."
   },
   "brand": {
     "name": "Uzbekistan",
-    "descriptor": "Presidential profile"
+    "descriptor": "Water reforms"
   },
   "nav": {
     "label": "Main navigation",
@@ -14,20 +14,28 @@
     "open": "Open menu",
     "close": "Close menu",
     "skip": "Skip to content",
-    "home": "Overview"
+    "home": "Overview",
+    "search": "Search",
+    "empty": "No matches",
+    "profile": "President"
   },
   "home": {
-    "eyebrow": "Republic of Uzbekistan",
+    "eyebrow": "Water management",
     "firstName": "Shavkat Miromonovich",
     "lastName": "Mirziyoyev",
     "office": "President of the Republic of Uzbekistan",
-    "description": "Explore the presidential biography, public service, and water policy of Uzbekistan through primary sources.",
-    "browse": "Explore the profile",
+    "description": "Shavkat Mirziyoyev’s work in water management, including decisions and reported results on water conservation and irrigation upgrades.",
+    "browse": "Explore reforms",
     "sourceAction": "View sources",
     "portraitAlt": "Shavkat Mirziyoyev beside the flag of Uzbekistan",
     "portraitLabel": "Presidential portrait",
     "sectionsTitle": "Explore the profile",
-    "sectionsIntro": "Biography, public service, the presidency and water policy."
+    "sectionsIntro": "Biography, public service, the presidency and water policy.",
+    "latest": "Latest reforms",
+    "headline": "Water reforms in Uzbekistan",
+    "featured": "Key reforms",
+    "all": "View all",
+    "sources": "Official sources"
   },
   "sections": {
     "biography": {
@@ -82,7 +90,7 @@
     "related": "Related collections"
   },
   "footer": {
-    "description": "An independent information platform on the presidency and water policy of Uzbekistan.",
+    "description": "Shavkat Mirziyoyev’s work in water management, including decisions and reported results on water conservation and irrigation upgrades.",
     "sections": "Explore",
     "references": "References",
     "disclaimer": "Independent informational project. No government affiliation."
@@ -127,7 +135,7 @@
     "updated": "Last updated",
     "author": "Portrait by",
     "office": "Press Service of the President of the Republic of Uzbekistan",
-    "crop": "Image cropped for display.",
+    "crop": "Image cropped for display. WebP.",
     "license": "CC BY-SA 4.0 licence",
     "credit": "Uzbekistan Presidential Profile · Independent information project. Editorial translations are unofficial.",
     "missing": "Translation not yet published",
@@ -210,8 +218,8 @@
       "result": "Reported result"
     },
     "documentKinds": {
-      "decree": "Decree",
-      "decision": "Resolution",
+      "decree": "Presidential decree",
+      "decision": "Presidential resolution",
       "law": "Law"
     },
     "legalStatuses": {
@@ -233,7 +241,16 @@
     },
     "invalidFilter": "Check your search and filter settings.",
     "notFound": "Record not found.",
-    "byYear": "Annual comparison"
+    "byYear": "Annual comparison",
+    "sourceType": "Source type",
+    "program": "State programmes",
+    "government": "Government resolutions",
+    "reports": "Official reports",
+    "election": "Presidential election",
+    "oldest": "Oldest first",
+    "newest": "Newest first",
+    "cabinetTitle": "Partial reimbursement of water-saving irrigation costs",
+    "editionDate": "LexUZ edition"
   },
   "editor": {
     "editor_sign_in": "Editor sign-in",

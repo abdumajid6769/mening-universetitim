@@ -2,32 +2,50 @@
 
 import { domAnimation, LazyMotion, MotionConfig } from "framer-motion";
 import * as m from "framer-motion/m";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Link, usePathname } from "@/i18n/navigation";
-import { sectionGroups } from "@/lib/sections";
+import { sectionGroups, type Section } from "@/lib/sections";
 import { LanguageSwitcher } from "./language-switcher";
 
 function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
   const nav = useTranslations("nav");
   const t = useTranslations("sections");
   const pathname = usePathname();
-
+  const menu = useRef<HTMLDetailsElement>(null);
+  function item(href:string, title:string) {
+    const active = pathname === href || pathname.startsWith(href + "/");
+    return <li key={href}><Link href={href} aria-current={active ? "page" : undefined}
+      onClick={() => {
+        if (menu.current) menu.current.open = false;
+        onNavigate?.();
+      }}>{href==="/search" && <Search size={16} aria-hidden="true"/>}{title}</Link></li>;
+  }
+  const sectionLink = (section:Section) => item("/"+section,t(`${section}.title`));
+  function group(title:string, links:readonly Section[]) {
+    if (onNavigate) return links.map(sectionLink);
+    return <li><details ref={menu} className="reference-menu"
+      onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open=false;}}
+      onKeyDown={e=>{
+        if(e.key==="Escape"){
+          e.currentTarget.open=false;
+          e.currentTarget.querySelector("summary")?.focus();
+        }
+      }}>
+      <summary>{title}</summary>
+      <ul>{links.map(sectionLink)}</ul>
+    </details></li>;
+  }
   return (
     <nav aria-label={nav("label")}>
       <ul className="nav-links">
-        {[...sectionGroups.explore, "sources" as const].map((section) => {
-          const href = `/${section}`;
-          return (
-            <li key={section}>
-              <Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={onNavigate}>
-                {t(`${section}.title`)}
-              </Link>
-            </li>
-          );
-        })}
+        {item("/",nav("home"))}
+        {sectionLink("water-reforms")}
+        {sectionGroups.evidence.map(sectionLink)}
+        {group(nav("profile"),["biography","career","timeline"])}
+        {item("/search",nav("search"))}
       </ul>
     </nav>
   );

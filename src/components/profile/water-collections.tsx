@@ -2,7 +2,8 @@
 
 import { ChevronDown, ExternalLink } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { useMessages } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { useLocale, useMessages } from "next-intl";
 import { useWaterText } from "./use-water-text";
 import {
   type Catalog,
@@ -18,9 +19,7 @@ import { useWaterApi } from "./use-water-api";
 import styles from "./president-water.module.css";
 
 export function eventLink(id: string) {
-  const params = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
-  params.set("event", id);
-  return `?${params}#xronologiya`;
+  return "/" + window.location.pathname.split("/")[1] + "/water-reforms/" + encodeURIComponent(id);
 }
 
 export function ApiStatus({ result, loading }: { result: { state: string; retry: () => void }; loading: string }) {
@@ -105,10 +104,11 @@ function Collection<T>({
     update: saveFilters,
   } = useWaterFilters(
     resource,
-    fields.map((field) => field.key),
+    resource === "metrics" ? [...fields.map((field) => field.key), "id"] : fields.map((field) => field.key),
     { region: catalog.regionIds, organization: catalog.organizationIds, period: catalog.periodIds },
   );
-  const params = new URLSearchParams({ ...filters, page: String(page), pageSize: "8" });
+  const params = new URLSearchParams({ ...filters, page: String(page), pageSize: resource === "sources" ? "50" : "8" });
+  if (resource === "documents") params.set("catalogue", "1");
   const response = useWaterApi<PageResult<T>>(`/api/president-water/${resource}?${params}`, filters.q ? 180 : 0);
   function update(key: string, value: string) {
     saveFilters({ ...filters, [key]: value }, 1);
@@ -140,6 +140,7 @@ function Collection<T>({
           </label>
         ))}
       </div>
+      {filters.id && <button className={styles.textLink} onClick={() => update("id", "")}>{t("all")}</button>}
       <ApiStatus result={response} loading={t("busy", { label })} />
       {response.state === "success" && (
         <>
@@ -167,6 +168,7 @@ export function WaterDocuments({ catalog }: { catalog: Catalog }) {
           </div>
         ))}
       </dl>
+      <Link className={styles.textLink} href="/sources?sources_type=report">{t("reports")} →</Link>
       <Collection<DocumentRecord>
         catalog={catalog}
         resource="documents"
@@ -174,23 +176,23 @@ export function WaterDocuments({ catalog }: { catalog: Catalog }) {
         fields={[
           { key: "q", label: t("docSearch") },
           { key: "year", label: t("docYear"), options: yearOptions(catalog) },
-          { key: "kind", label: t("docType"), options: Object.entries(labels.documentKinds) },
+          { key: "kind", label: t("docType"), options: [...Object.entries(labels.documentKinds), ["program", t("program")], ["government", t("government")]] },
           { key: "status", label: t("status"), options: Object.entries(labels.legalStatuses) },
         ]}
       >
         {(records) => (
           <ul className={styles.documents}>
             {records.map(({ id, date, summary, source, document }) => (
-              <li key={id}>
+              <li key={document.number}>
                 <span className={styles.docIcon} aria-hidden="true">
-                  {document.kind === "decree" ? "PF" : document.kind === "law" ? "Q" : "PQ"}
+                  {document.number.startsWith("VMQ-") ? "VMQ" : document.kind === "decree" ? "PF" : document.kind === "law" ? "Q" : "PQ"}
                 </span>
                 <div>
                   <p className={styles.docMeta}>
                     <strong>{document.number}</strong> <time dateTime={date}>{formatDate(date)}</time>
                   </p>
                   <h3>{document.title}</h3>
-                  <p className={styles.docStatus}>{t(`legalStatuses.${document.legalStatus ?? "unmarked"}`)}</p>
+                  <p className={styles.docStatus}>{document.number.startsWith("VMQ-") ? document.status : t(`legalStatuses.${document.legalStatus ?? "unmarked"}`)}</p>
                   <details className={styles.eventDetails}>
                     <summary className={styles.textLink}>
                       {t("docDetails")} <ChevronDown size={16} aria-hidden="true" />
@@ -233,7 +235,7 @@ function MetricCards({ records }: { records: MetricRecord[] }) {
       {records.map(({ source, region, metric, kind }) => (
         <article className={styles.metricCard} data-kind={kind} key={metric.id}>
           <span className={styles.badge} data-kind={kind}>
-            {metric.scope}
+            {t(kind)} · {metric.scope}
           </span>
           <p className={styles.metricValue}>
             {formatNumber(metric.value)} <span>{metric.unit}</span>
@@ -243,7 +245,7 @@ function MetricCards({ records }: { records: MetricRecord[] }) {
             <p className={styles.metricShare}>{t("share", { value: formatNumber(metric.share) })}</p>
           )}
           <p className={styles.metricContext}>
-            {region} · {metric.period}
+            {region}<span className={styles.period}>{metric.period}</span>
           </p>
           {metric.classification && (
             <p className={styles.metricContext}>{t(`metricClassifications.${metric.classification}`)}</p>
@@ -345,6 +347,7 @@ export function WaterMetrics({ catalog }: { catalog: Catalog }) {
 
 function RelatedSource({ source }: { source: SourceRecord }) {
   const { t, formatDate } = useWaterText();
+  const locale = useLocale();
   const [opened, setOpened] = useState(false);
   const result = useWaterApi<SourceLinks>(
     opened ? `/api/president-water/source-links?${new URLSearchParams({ url: source.url })}` : null,
@@ -375,8 +378,9 @@ function RelatedSource({ source }: { source: SourceRecord }) {
         </summary>
         <ApiStatus result={result} loading={t("linksLoading")} />
         {result.state === "success" &&
-          (result.data.reforms.length || result.data.documents.length ? (
+          (result.data.metrics.length || result.data.reforms.length || result.data.documents.length ? (
             <ul className={styles.relatedList}>
+              {result.data.metrics.map(({metric}) => <li key={metric.id}><a className={styles.textLink} href={`/${locale}/statistics?metrics_id=${encodeURIComponent(metric.id)}`}>{metric.label} · {metric.period}</a></li>)}
               {result.data.reforms.map((item) => (
                 <li key={item.id}>
                   <a className={styles.textLink} href={eventLink(item.id)}>
@@ -401,6 +405,7 @@ function RelatedSource({ source }: { source: SourceRecord }) {
 }
 
 export function WaterSources({ catalog }: { catalog: Catalog }) {
+  const labels = useMessages().water;
   const { t } = useWaterText();
   return (
     <Collection<SourceRecord>
@@ -409,15 +414,14 @@ export function WaterSources({ catalog }: { catalog: Catalog }) {
       label={t("sources")}
       fields={[
         { key: "q", label: t("sourceName") },
+        { key: "type", label: t("sourceType"), options: Object.entries(labels.sourceTypes) },
         { key: "organization", label: t("org"), options: options(catalog.organizations) },
         { key: "year", label: t("year"), options: yearOptions(catalog) },
       ]}
     >
       {(items) => (
         <ul className={styles.sourceResults}>
-          {items.map((source) => (
-            <RelatedSource key={source.url} source={source} />
-          ))}
+          {Object.entries(Object.groupBy(items, s => s.name + " · " + (s.type ? t(`sourceTypes.${s.type}`) : ""))).map(([heading, group]) => <li key={heading}><h3>{heading}</h3><ul>{group?.map(source => <RelatedSource key={source.url} source={source} />)}</ul></li>)}
         </ul>
       )}
     </Collection>

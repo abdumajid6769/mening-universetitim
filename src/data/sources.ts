@@ -11,7 +11,7 @@ export const sourceLinks = {
 } as const;
 
 export const portrait = {
-  imageUrl: "https://upload.wikimedia.org/wikipedia/commons/5/54/Shavkat_Mirziyoyev_official_portrait.jpg",
+  imageUrl: "/images/portrait.webp",
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Shavkat_Mirziyoyev_official_portrait.jpg",
   licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   width: 1028,
