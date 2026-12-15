@@ -11,6 +11,9 @@ const specs = [
   ["source", "url", ""],
 ] as const;
 const fixed = new Set([
+  "publishedFiles",
+  "cover",
+  "attachments",
   "id",
   "topics",
   "kind",
@@ -68,10 +71,45 @@ function rows(db: DatabaseSync, locale: string) {
 }
 export function translationList(db: DatabaseSync, locale: string) {
   const saved = rows(db, locale);
-  return originals(db).map((item) => {
+  const items = originals(db);
+  const published = new Set(items.map((i) => i.entity + ":" + i.key));
+  if (db.prepare("SELECT 1 FROM president_migrations WHERE version=7").get()) {
+    for (const draft of db.prepare("SELECT * FROM president_editor_drafts WHERE state IN ('draft','reviewed')").all()) {
+      const entity = String(draft.entity),
+        key = String(draft.record_key);
+      if (published.has(entity + ":" + key)) continue;
+      const raw = JSON.parse(String(draft.content)),
+        fields: Fields = {};
+      for (const name of [
+        "title",
+        "summary",
+        "region",
+        "issue",
+        "action",
+        "outcome",
+        "body",
+        "plan",
+        "work",
+        "label",
+        "name",
+        "period",
+        "scope",
+        "methodology",
+        "unit",
+        "status",
+      ]) {
+        if (raw[name])
+          fields[["issue", "action", "outcome", "body", "plan", "work"].includes(name) ? "details." + name : name] =
+            raw[name];
+      }
+      items.push({ entity, key, fields, hash: createHash("sha256").update(String(draft.content)).digest("hex") });
+    }
+  }
+  return items.map((item) => {
     const row = saved.get(item.entity + ":" + item.key);
     return {
       ...item,
+      originalLive: published.has(item.entity + ":" + item.key),
       revision: row?.revision ?? 0,
       data: row ? (JSON.parse(row.content) as Fields) : {},
       state: !row ? "missing" : row.source_hash !== item.hash ? "stale" : row.state,
@@ -96,7 +134,11 @@ export function checkTranslation(fields: Fields, data: Fields) {
   });
 }
 
-export function changeTranslation(db: DatabaseSync, input: Record<string, unknown>) {
+export function changeTranslation(
+  db: DatabaseSync,
+  input: Record<string, unknown>,
+  audit?: (previous: unknown, next: unknown) => void,
+) {
   const { locale, entity, key, operation, revision, hash } = input;
   if (locale !== "ru" && locale !== "en") return false;
   db.exec("BEGIN IMMEDIATE");
@@ -116,7 +158,7 @@ export function changeTranslation(db: DatabaseSync, input: Record<string, unknow
       }
       state = "draft";
     } else {
-      if (!checkTranslation(current.fields, data)) return false;
+      if (!current.originalLive || !checkTranslation(current.fields, data)) return false;
       if (operation === "verify" && current.state === "draft") state = "reviewed";
       else if (operation === "publish" && current.state === "reviewed") state = "published";
       else return false;
@@ -128,6 +170,7 @@ export function changeTranslation(db: DatabaseSync, input: Record<string, unknow
       live_hash=CASE WHEN excluded.state='published' THEN excluded.source_hash ELSE live_hash END,
       live_content=CASE WHEN excluded.state='published' THEN excluded.content ELSE live_content END`,
     ).run(current.entity, current.key, locale, current.hash, JSON.stringify(data), state, current.revision + 1);
+    audit?.(current, { data, state, revision: current.revision + 1 });
     db.exec("COMMIT");
     return true;
   } finally {

@@ -1,3 +1,4 @@
+import { published } from "./cms";
 import * as db from "./president-water-db";
 import { translator } from "./water-translations";
 import type { Reform, Source, DocumentRecord, Metric } from "@/types/president-water";
@@ -12,6 +13,7 @@ export function waterMessages(language: string | null) {
 export function localizedWater(language: string | null) {
   const locale = language === "ru" || language === "en" ? language : "uz";
   const messages = waterMessages(locale);
+  const cabinet = published("supplement");
   const apply =
     locale === "uz"
       ? () => {}
@@ -28,6 +30,17 @@ export function localizedWater(language: string | null) {
     if (value.document) apply("document", value.id, value.document);
     if ("metric" in value && value.metric) metric(value.metric);
     if ("additionalSources" in value) value.additionalSources?.forEach(source);
+    if ("details" in value) {
+      if (!cabinet.archived && value.id === cabinet.reform)
+        value.supplement = { number: cabinet.number, url: cabinet.url, title: cabinet["title." + locale] };
+      value.files = value.publishedFiles?.map((file) => ({
+        id: file.id,
+        alt: file[locale],
+        title: file.title,
+        mime: file.mime,
+      }));
+      delete value.publishedFiles;
+    }
     source(value.source);
     return value;
   }
@@ -36,6 +49,18 @@ export function localizedWater(language: string | null) {
     apply("profile", "1", profile.biography);
     source(profile.biography.source);
     for (const item of profile.biography.presidency) if (item.source) source(item.source);
+    const config = published("profile"),
+      b = profile.biography;
+    b.career = b.career.filter((_, i) => !config["archive.career" + i]);
+    for (const key of Object.keys(config)) {
+      if (!key.startsWith("event.") || !key.endsWith("." + locale)) continue;
+      const date = key.split(".")[1];
+      if (!b.presidency.some((p) => p.date === date))
+        b.presidency.push({ date, text: config[key], source: { ...b.source, url: config["url." + date] } });
+    }
+    b.presidency = b.presidency
+      .filter((item) => !config["archive." + item.date])
+      .sort((a, b) => a.date.localeCompare(b.date));
     return profile;
   }
   const scopes = new WeakMap<Metric, Metric["scope"]>();
@@ -65,6 +90,8 @@ export function localizedWater(language: string | null) {
     });
   return {
     messages,
+    cabinet,
+    locale,
     scope: (metric: Metric) => scopes.get(metric),
     getProfile,
     getDocuments,

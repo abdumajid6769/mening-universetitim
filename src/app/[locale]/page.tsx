@@ -1,3 +1,4 @@
+import {published} from "@/lib/cms"
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -15,7 +16,10 @@ type HomeProps = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: HomeProps) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  return pageMetadata(locale);
+  await connection()
+  const config=published("settings"),meta=await pageMetadata(locale)
+  const title=config["seo."+locale],description=config["summary."+locale]
+  return {...meta,title,description,openGraph:{...meta.openGraph,title,description}};
 }
 
 export default async function HomePage({ params }: HomeProps) {
@@ -35,18 +39,18 @@ export default async function HomePage({ params }: HomeProps) {
     const host = new URL(source.url).hostname.replace(/^www\./,"");
     if (!sources.has(host)) sources.set(host, source.url);
   }
-  const featured = ["pf-6024","pq-144","pq-250"];
+  const config=published("settings"), featured=config.featured.split(",");
   const date = new Intl.DateTimeFormat(locale,{dateStyle:"medium",timeZone:"UTC"});
   function heading(title:string,href:string) {
     return <div className="block-title"><h2>{title}</h2><Link href={href} aria-label={title+" · "+t("all")}>{t("all")} <ArrowUpRight size={18} aria-hidden="true"/></Link></div>;
   }
   return <>
-    <ProfileHero years={coverage.from+"–"+coverage.to}/>
+    <ProfileHero config={config} locale={locale} years={coverage.from+"–"+coverage.to}/>
     <div className="page-wrap digest" id="profile-sections">
       <section>
         {heading(w("results"),"/statistics")}
         <div className="cards">
-          {db.getMetrics().filter(r=>r.kind==="result").slice(0,3).map(({metric})=>
+          {db.getMetrics().filter(r=>r.kind==="result"&&(!config.metrics||config.metrics.split(",").includes(r.metric.id))).slice(0,3).map(({metric})=>
             <Link className="paper" key={metric.id} href={"/statistics?metrics_id="+encodeURIComponent(metric.id)}>
               <span className="figure">{metric.value.toLocaleString(locale)} <small>{metric.unit}</small></span>
               <strong>{metric.label}</strong><span className="period">{metric.period}</span>

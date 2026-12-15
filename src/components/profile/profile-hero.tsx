@@ -5,7 +5,7 @@ import { portrait } from "@/data/sources";
 import { Link } from "@/i18n/navigation";
 import { PortraitImage } from "./portrait-image";
 
-export async function ProfileHero({years}:{years:string}) {
+export async function ProfileHero({years,locale,config}:{years:string;locale:string;config:Record<string,string>}) {
   const t = await getTranslations("home");
   const sections = await getTranslations("sections");
   const references = await getTranslations("references");
@@ -18,8 +18,8 @@ export async function ProfileHero({years}:{years:string}) {
       <div className="page-wrap hero-grid">
         <div className="hero-copy">
           <p className="eyebrow">{t("eyebrow")} · {years}</p>
-          <h1 id="profile-title">{t("headline")}</h1>
-          <p className="hero-description">{t("description")}</p>
+          <h1 id="profile-title">{config["headline."+locale]}</h1>
+          <p className="hero-description">{config["description."+locale]}</p>
           <div className="hero-actions">
             <Link href="/water-reforms" className={buttonVariants({ variant: "light" })}>{t("browse")} <ArrowRight size={18} aria-hidden="true"/></Link>
             <Link href="/statistics" className={buttonVariants({ variant: "outline" })}>
@@ -30,7 +30,7 @@ export async function ProfileHero({years}:{years:string}) {
         <figure className="portrait">
           <div className="portrait-frame">
             <Landmark className="portrait-fallback" size={102} strokeWidth={0.65} aria-hidden="true" />
-            <PortraitImage alt={t("portraitAlt")} src={portrait.imageUrl} />
+            <PortraitImage alt={t("portraitAlt")} src={config.portrait?"/api/president-water/media/"+config.portrait:portrait.imageUrl} />
           </div>
           <figcaption>
             <Link href="/biography">{t("firstName")} {t("lastName")}</Link>

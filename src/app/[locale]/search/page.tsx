@@ -1,4 +1,4 @@
-import { cabinet } from "@/data/government-document";
+
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { localizedWater } from "@/lib/localized-water";
@@ -28,7 +28,8 @@ export default async function Search({params, searchParams}: {
     for(const {event,text} of indexReforms(db.getReforms(),db.messages.topics))
       add("water-reforms",event.title,text+" "+event.date,"/water-reforms/"+encodeURIComponent(event.id));
     const documents=db.getDocuments();
-    if(documents.some(row=>row.id===cabinet.reform)) add("documents",cabinet.number+" · "+db.messages.cabinetTitle,cabinet.date+" "+db.messages.government,"/documents?documents_kind=government");
+    const cabinet=db.cabinet;
+    if(!cabinet.archived&&documents.some(row=>row.id===cabinet.reform)) add("documents",cabinet.number+" · "+cabinet["title."+db.locale],cabinet.date+" "+db.messages.government,"/documents?documents_kind=government");
     for(const {document:d,date} of documents)
       add("documents",d.number+" · "+d.title,date,"/documents?documents_q="+encodeURIComponent(d.number));
     for(const {metric:m,region} of db.getMetrics())

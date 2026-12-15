@@ -7,7 +7,7 @@ export function canonicalEditorUrl(input: string): string | null {
   } catch { return null; }
 }
 
-export const metricUnits = ["gektar", "ming gektar", "mln gektar", "m³", "ming m³", "mln m³", "mlrd m³", "m", "km", "%", "ta", "mlrd so‘m"] as const;
+export const metricUnits = ["gektar", "ming gektar", "mln gektar", "m³", "ming m³", "mln m³", "mlrd m³", "m", "km", "%", "ta", "mlrd so‘m","mln AQSh dollari"] as const;
 export const metricScopes = ["Yillik natija", "Yillik reja", "Jami qamrov", "Qisman davr", "Ko‘p yillik reja"] as const;
 export const scopesForKind = (kind: string) => kind === "target" ? ["Yillik reja", "Ko‘p yillik reja"] : ["Yillik natija", "Jami qamrov", "Qisman davr"];
 

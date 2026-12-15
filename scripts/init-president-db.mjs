@@ -1,3 +1,4 @@
+import {seedCms} from './cms-seed.mjs'
 import { mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -62,6 +63,19 @@ try {
   if (!db.prepare("SELECT 1 FROM president_migrations WHERE version=5").get()) {
     db.exec(readFileSync(new URL("../database/president-water/005-translations.sql", import.meta.url), "utf8"));
     db.exec("INSERT INTO president_migrations VALUES (5)");
+  }
+  if (!db.prepare("SELECT 1 FROM president_migrations WHERE version=6").get()) {
+    db.exec(readFileSync(new URL("../database/president-water/006-cms.sql", import.meta.url),"utf8"));
+    seedCms(db);
+    db.exec("INSERT INTO president_migrations VALUES (6)");
+  }
+  if(!db.prepare("SELECT 1 FROM president_migrations WHERE version=7").get()){
+    db.exec(readFileSync(new URL("../database/president-water/007-quality.sql",import.meta.url),"utf8"));
+    db.exec("INSERT INTO president_migrations VALUES(7)")
+  }
+  if(!db.prepare("SELECT 1 FROM president_migrations WHERE version=8").get()){
+    db.exec(readFileSync(new URL("../database/president-water/008-atlas.sql",import.meta.url),"utf8"));
+    db.exec("INSERT INTO president_migrations VALUES(8)")
   }
   db.exec("COMMIT");
   console.log("Prezident bo‘limi uchun SQLite migratsiyasi va boshlang‘ich yozuvlar tayyor.");

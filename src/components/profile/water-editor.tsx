@@ -1,5 +1,8 @@
 "use client";
 
+import {AtlasEditor} from "./atlas-editor"
+import { QualityPanel } from "./quality-panel";
+import { CmsPanel, menu, Preview, type Board } from "./cms-panel";
 import { useEditorLabels } from "./use-editor-labels";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -29,11 +32,14 @@ import styles from "./water-editor.module.css";
 async function send<T>(body: object, login = false): Promise<T> {
   let result: Response;
   try {
-    result = await fetch(`${endpoint}${login ? "?action=login" : ""}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
+    result = await fetch(
+      `${endpoint}${login ? "?action=login" : "action" in body && body.action === "media" ? "?action=media" : ""}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      },
+    );
   } catch {
     throw new Error("Server bilan aloqa uzildi. Qayta urinib ko‘ring.");
   }
@@ -99,13 +105,17 @@ function RecordForm({
   openExisting: (key: string) => void;
 }) {
   const { editor, errorText, labelFor } = useEditorLabels();
+  const [reason, note] = useState("");
+  const library = useWaterApi<Board>(entity === "reform" ? endpoint + "?lookup=dashboard" : null);
   const [record, setRecord] = useState(initial);
   const [key, setKey] = useState(initial?.key ?? "");
   const [data, setData] = useState(initial?.data ?? {});
   const [dirty, setDirty] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [archivePrompt, setArchivePrompt] = useState(false);
-  const [pending, setPending] = useState<"save" | "verify" | "publish" | "archive" | null>(null);
+  const [pending, setPending] = useState<"save" | "verify" | "publish" | "archive" | "restore" | "unpublish" | null>(
+    null,
+  );
   const busy = pending !== null;
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -149,7 +159,7 @@ function RecordForm({
     markChanged();
   }
 
-  async function apply(action: "save" | "verify" | "publish" | "archive") {
+  async function apply(action: "save" | "verify" | "publish" | "archive" | "restore" | "unpublish") {
     if (action === "save") {
       const invalidUrl = editorFields[entity].find(
         (field) => field.input === "url" && data[field.key] && !canonicalEditorUrl(data[field.key]),
@@ -176,6 +186,7 @@ function RecordForm({
         data,
         revision: record?.revision ?? 0,
         create: !record,
+        reason,
       });
       setRecord(result);
       setKey(result.key);
@@ -190,6 +201,8 @@ function RecordForm({
           verify: editor.review_recorded_,
           publish: editor.record_published_,
           archive: editor.record_archived_,
+          restore: labelFor("Qoralamaga tiklandi"),
+          unpublish: labelFor("Nashrdan olindi"),
         }[action],
       );
       reload();
@@ -214,6 +227,18 @@ function RecordForm({
         <h2>{record ? record.title : editor.new_record + " · " + labelFor(editorEntities[entity])}</h2>
         <span>{status}</span>
       </div>
+      {entity === "reform" && record && library.state === "success" && (
+        <div className={styles.notice}>
+          {library.data.links
+            .filter((l) => l.parent === record.key)
+            .map((l) => (
+              <p key={String(l.kind)}>
+                {labelFor(menu[String(l.kind)])} · {String(l.key)}
+              </p>
+            ))}
+          <small>{labelFor("Bog‘lanishni hujjat yoki ko‘rsatkich bo‘limida belgilang.")}</small>
+        </div>
+      )}
       {record?.live && state !== "published" && (
         <p className={styles.help}>{editor.the_previous_edition_remains_public_}</p>
       )}
@@ -263,6 +288,29 @@ function RecordForm({
         )}
         {editorFields[entity].map((field) => {
           const value = data[field.key] ?? "";
+          if (field.key === "cover" || field.key === "attachments") {
+            const multi = field.key === "attachments";
+            return (
+              <label key={field.key}>
+                {labelFor(field.label)}
+                <select
+                  multiple={multi}
+                  value={multi ? value.split(",") : value}
+                  onChange={(e) => update(field.key, Array.from(e.target.selectedOptions, (o) => o.value).join(","))}
+                >
+                  {!multi && <option value="">{labelFor("Tanlanmagan")}</option>}
+                  {library.state === "success" &&
+                    library.data.media
+                      .filter((f) => multi || f.mime === "image/webp")
+                      .map((f) => (
+                        <option key={String(f.id)} value={String(f.id)}>
+                          {f.data.title}
+                        </option>
+                      ))}
+                </select>
+              </label>
+            );
+          }
           if (field.input === "reform")
             return (
               <ReformPicker
@@ -355,6 +403,11 @@ function RecordForm({
           );
         })}
       </fieldset>
+      <label>
+        {labelFor("O‘zgarish sababi")}
+        <input value={reason} onChange={(e) => note(e.target.value)} />
+      </label>
+      <Preview data={data} entity={entity} />
       {numberError && (
         <p role="alert" className={styles.error}>
           {numberError}
@@ -379,6 +432,20 @@ function RecordForm({
         {state === "reviewed" && (
           <button type="button" disabled={busy || dirty} onClick={() => apply("publish")}>
             {editor.publish}
+          </button>
+        )}
+        {state === "archived" && (
+          <button type="button" disabled={busy || dirty} onClick={() => apply("restore")}>
+            {labelFor("Arxivdan tiklash")}
+          </button>
+        )}
+        {record?.live && (
+          <button
+            type="button"
+            disabled={busy || dirty}
+            onClick={() => confirm(labelFor("Nashrdan olinsinmi?")) && apply("unpublish")}
+          >
+            {labelFor("Nashrdan olish")}
           </button>
         )}
         {record?.archivable && (
@@ -429,17 +496,20 @@ const listGroups: { label: string; states: EditorState[] }[] = [
 type TranslatedItem = ReturnType<typeof import("@/lib/water-translations").translationList>[number];
 const translationStates: Record<string, string> = { ...editorStates, missing: "Tarjima yo‘q", stale: "Eskirgan" };
 function TranslationPanel({
+  editOriginal,
   dirty,
   setDirty,
   busy,
   setBusy,
 }: {
+  editOriginal: (entity: string, key: string) => void;
   dirty: boolean;
   setDirty: (v: boolean) => void;
   busy: boolean;
   setBusy: (v: boolean) => void;
 }) {
   const { editor, errorText, fieldTitle, labelFor, confirmLeave } = useEditorLabels();
+  const [reason, note] = useState("");
   const [locale, setLocale] = useState("ru");
   const [filter, setFilter] = useState("");
   const [query, setQuery] = useState("");
@@ -468,6 +538,7 @@ function TranslationPanel({
       const { entity, key, revision, hash } = selected;
       await send({
         action: "translation",
+        reason,
         operation,
         locale,
         entity,
@@ -564,13 +635,37 @@ function TranslationPanel({
         ) : (
           <>
             <h2>{title(selected)}</h2>
+            <button disabled={busy} onClick={() => editOriginal(selected.entity, selected.key)}>
+              UZ · {labelFor("Asl nusxani tahrirlash")}
+            </button>
             <p>
               {locale === "uz" ? editor.original : labelFor(translationStates[selected.state])}{" "}
               {locale !== "uz" && selected.live && " · " + editor.published_version_available}
             </p>
+            {locale !== "uz" && (
+              <label>
+                {labelFor("O‘zgarish sababi")}
+                <input value={reason} onChange={(e) => note(e.target.value)} />
+              </label>
+            )}
+            {!selected.originalLive && <p>{labelFor("Asl nusxa nashrini kutmoqda")}</p>}
+            <Preview
+              entity={selected.entity}
+              locale={locale}
+              data={locale === "uz" ? selected.fields : { ...selected.data, ...data }}
+            />
             {Object.entries(selected.fields).map(([field, text]) => (
-              <label key={field} style={{ display: "block", marginBlock: "1rem", overflowWrap: "anywhere" }}>
-                <strong>UZ · {fieldTitle(field)}</strong>
+              <label
+                key={field}
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: 12,
+                  marginBlock: "1rem",
+                  overflowWrap: "anywhere",
+                }}
+              >
+                <strong style={{ gridColumn: "1/-1" }}>UZ · {fieldTitle(field)}</strong>
                 <p>{text}</p>
                 {locale !== "uz" && (
                   <textarea
@@ -594,10 +689,16 @@ function TranslationPanel({
                 <button disabled={busy || (!dirty && selected.state !== "stale")} onClick={() => apply("save")}>
                   {editor.save_draft}
                 </button>
-                <button disabled={busy || dirty || selected.state !== "draft"} onClick={() => apply("verify")}>
+                <button
+                  disabled={busy || dirty || !selected.originalLive || selected.state !== "draft"}
+                  onClick={() => apply("verify")}
+                >
                   {editor.review}
                 </button>
-                <button disabled={busy || dirty || selected.state !== "reviewed"} onClick={() => apply("publish")}>
+                <button
+                  disabled={busy || dirty || !selected.originalLive || selected.state !== "reviewed"}
+                  onClick={() => apply("publish")}
+                >
                   {editor.publish}
                 </button>
               </div>
@@ -627,7 +728,23 @@ function Workspace({
   const [state, setState] = useState("");
   const [year, setYear] = useState("");
   const [busy, setBusy] = useState(false);
-  const [translations, setTranslations] = useState(false);
+  const [tab, show] = useState("home");
+  const [sort, order] = useState("title");
+  const translations = tab === "translations";
+  const panel = !translations && !Object.hasOwn(editorEntities, tab);
+  const board = useWaterApi<Board>(panel && tab !== "atlas" && tab !== "quality" ? endpoint + "?lookup=dashboard&tab=" + tab : null);
+  function navigate(name: string, key = "") {
+    if (busy || !confirmLeave(dirty)) return;
+    list.retry();
+    detail.retry();
+    setDirty(false);
+    show(name);
+    setSelected(Object.hasOwn(editorEntities, name) ? key : "");
+    setQuery("");
+    setState("");
+    setYear("");
+    if (Object.hasOwn(editorEntities, name)) setEntity(name as EditorEntity);
+  }
   const formPanel = useRef<HTMLDivElement>(null);
   const list = useWaterApi<EditorSummary[]>(
     `${endpoint}?${new URLSearchParams({ entity, q: query, state, year: /^\d{4}$/.test(year) ? year : "" })}`,
@@ -656,42 +773,13 @@ function Workspace({
   }
   const formProps = { entity, reload: list.retry, onDirty: setDirty, onBusy: setBusy, openExisting: openRecord };
   return (
-    <>
-      <div className={styles.toolbar}>
-        <div className={styles.tabs} aria-label={editor.content_types} role="group">
-          <button
-            disabled={busy}
-            aria-pressed={translations}
-            onClick={() => {
-              if (confirmLeave(dirty)) {
-                setDirty(false);
-                setTranslations(!translations);
-              }
-            }}
-          >
-            {editor.translations}
+    <div className={styles.shell}>
+      <nav className={styles.side}>
+        {Object.entries(menu).map(([k, title]) => (
+          <button type="button" disabled={busy} aria-pressed={tab === k} key={k} onClick={() => navigate(k)}>
+            {labelFor(title)}
           </button>
-          {Object.entries(editorEntities).map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              disabled={busy}
-              aria-pressed={!translations && value === entity}
-              onClick={() => {
-                if ((!translations && value === entity) || !confirmLeave(dirty)) return;
-                setTranslations(false);
-                setDirty(false);
-                setEntity(value as EditorEntity);
-                setSelected("");
-                setQuery("");
-                setState("");
-                setYear("");
-              }}
-            >
-              {labelFor(label)}
-            </button>
-          ))}
-        </div>
+        ))}
         <button
           type="button"
           disabled={busy}
@@ -712,133 +800,167 @@ function Workspace({
         >
           {editor.sign_out}
         </button>
-      </div>
-      {logoutError && (
-        <p role="alert" className={styles.error}>
-          {logoutError}
-        </p>
-      )}
-      {translations ? (
-        <TranslationPanel {...{ dirty, setDirty, busy, setBusy }} />
-      ) : (
-        <div className={styles.workspace}>
-          <aside className={styles.surface} aria-label={editor.content_list}>
-            <button className={styles.primary} type="button" disabled={busy} onClick={startNew}>
-              {editor.new_record}
-            </button>
-            <div className={styles.listFilters} role="search" aria-label={editor.search_editor_records}>
-              <label>
-                {entity === "source" ? editor.title_organisation_or_year : editor.search_records}
-                <input type="search" value={query} maxLength={120} onChange={(event) => setQuery(event.target.value)} />
-              </label>
-              <label>
-                {editor.publication_status}
-                <select value={state} onChange={(event) => setState(event.target.value)}>
-                  <option value="">{editor.all_statuses}</option>
-                  {Object.entries(editorStates).map(([value, label]) => (
-                    <option value={value} key={value}>
-                      {labelFor(label)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {entity === "source" && (
+      </nav>
+      <div style={{ minWidth: 0 }}>
+        {logoutError && (
+          <p role="alert" className={styles.error}>
+            {logoutError}
+          </p>
+        )}
+        {tab==="atlas"?<AtlasEditor send={send} changed={setDirty}/>:tab === "quality" ? (
+          <QualityPanel send={send} changed={setDirty} />
+        ) : panel ? (
+          board.state === "success" ? (
+            <CmsPanel
+              board={board.data}
+              key={tab}
+              tab={tab}
+              open={navigate}
+              send={send}
+              refresh={board.retry}
+              changed={setDirty}
+            />
+          ) : (
+            <ApiStatus result={board} loading={labelFor("Yuklanmoqda…")} />
+          )
+        ) : translations ? (
+          <TranslationPanel editOriginal={navigate} {...{ dirty, setDirty, busy, setBusy }} />
+        ) : (
+          <div className={styles.workspace}>
+            <aside className={styles.surface} aria-label={editor.content_list}>
+              <button className={styles.primary} type="button" disabled={busy} onClick={startNew}>
+                {editor.new_record}
+              </button>
+              <div className={styles.listFilters} role="search" aria-label={editor.search_editor_records}>
                 <label>
-                  {editor.publication_year}
+                  {entity === "source" ? editor.title_organisation_or_year : editor.search_records}
                   <input
-                    type="text"
-                    inputMode="numeric"
-                    value={year}
-                    maxLength={4}
-                    onChange={(event) => setYear(event.target.value.replace(/\D/g, ""))}
+                    type="search"
+                    value={query}
+                    maxLength={120}
+                    onChange={(event) => setQuery(event.target.value)}
                   />
                 </label>
+                <label>
+                  {editor.publication_status}
+                  <select value={state} onChange={(event) => setState(event.target.value)}>
+                    <option value="">{editor.all_statuses}</option>
+                    {Object.entries(editorStates).map(([value, label]) => (
+                      <option value={value} key={value}>
+                        {labelFor(label)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {entity === "source" && (
+                  <label>
+                    {editor.publication_year}
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      value={year}
+                      maxLength={4}
+                      onChange={(event) => setYear(event.target.value.replace(/\D/g, ""))}
+                    />
+                  </label>
+                )}
+              </div>
+              <ApiStatus result={list} loading={editor.loading_records_} />
+              {list.state === "success" && (
+                <>
+                  <p role="status" className={styles.help}>
+                    {list.data.length
+                      ? editor.records_count.replace("{n}", String(list.data.length))
+                      : editor.no_matching_record_}
+                  </p>
+                  <select aria-label={labelFor("Saralash")} value={sort} onChange={(e) => order(e.target.value)}>
+                    <option value="title">A → Z</option>
+                    <option value="date">{labelFor("Yangi sana")}</option>
+                    <option value="old">{labelFor("Eski sana")}</option>
+                  </select>
+                  <div className={styles.recordGroups}>
+                    {listGroups.map((group) => {
+                      const records = list.data
+                        .filter((record) => group.states.includes(record.state))
+                        .sort((a, b) =>
+                          sort === "title"
+                            ? a.title.localeCompare(b.title)
+                            : (sort === "date" ? -1 : 1) * (a.date || "").localeCompare(b.date || ""),
+                        );
+                      return (
+                        records.length > 0 && (
+                          <section key={labelFor(group.label)}>
+                            <h3>{labelFor(group.label)}</h3>
+                            <ul className={styles.records}>
+                              {records.map((record) => (
+                                <li key={record.key}>
+                                  <button
+                                    type="button"
+                                    disabled={busy}
+                                    aria-pressed={record.key === selected}
+                                    onClick={() => openRecord(record.key)}
+                                  >
+                                    <strong>{record.title}</strong>
+                                    <small>
+                                      {labelFor(editorStates[record.state])}
+                                      {record.live &&
+                                        record.state !== "published" &&
+                                        " · " + editor.public_version_available}
+                                    </small>
+                                    {(record.date || record.context) && (
+                                      <small>
+                                        {[record.context, record.date && formatDate(record.date)]
+                                          .filter(Boolean)
+                                          .join(" · ")}
+                                      </small>
+                                    )}
+                                  </button>
+                                </li>
+                              ))}
+                            </ul>
+                          </section>
+                        )
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+            </aside>
+            <div ref={formPanel} className={styles.formPanel}>
+              {selected ? (
+                <>
+                  <ApiStatus result={detail} loading={editor.opening_record_} />
+                  {detail.state === "success" && (
+                    <>
+                      <button
+                        className={styles.refreshRecord}
+                        type="button"
+                        disabled={busy}
+                        onClick={() => {
+                          if (confirmLeave(dirty)) {
+                            setDirty(false);
+                            detail.retry();
+                          }
+                        }}
+                      >
+                        {editor.reload_record}
+                      </button>
+                      <RecordForm
+                        key={`${entity}:${selected}:${detail.data.revision}`}
+                        {...formProps}
+                        initial={detail.data}
+                      />
+                    </>
+                  )}
+                </>
+              ) : (
+                <RecordForm key={`${entity}:new:${draftSequence}`} {...formProps} />
               )}
             </div>
-            <ApiStatus result={list} loading={editor.loading_records_} />
-            {list.state === "success" && (
-              <>
-                <p role="status" className={styles.help}>
-                  {list.data.length
-                    ? editor.records_count.replace("{n}", String(list.data.length))
-                    : editor.no_matching_record_}
-                </p>
-                <div className={styles.recordGroups}>
-                  {listGroups.map((group) => {
-                    const records = list.data.filter((record) => group.states.includes(record.state));
-                    return (
-                      records.length > 0 && (
-                        <section key={labelFor(group.label)}>
-                          <h3>{labelFor(group.label)}</h3>
-                          <ul className={styles.records}>
-                            {records.map((record) => (
-                              <li key={record.key}>
-                                <button
-                                  type="button"
-                                  disabled={busy}
-                                  aria-pressed={record.key === selected}
-                                  onClick={() => openRecord(record.key)}
-                                >
-                                  <strong>{record.title}</strong>
-                                  <small>
-                                    {labelFor(editorStates[record.state])}
-                                    {record.live &&
-                                      record.state !== "published" &&
-                                      " · " + editor.public_version_available}
-                                  </small>
-                                  {(record.date || record.context) && (
-                                    <small>
-                                      {[record.context, record.date && formatDate(record.date)]
-                                        .filter(Boolean)
-                                        .join(" · ")}
-                                    </small>
-                                  )}
-                                </button>
-                              </li>
-                            ))}
-                          </ul>
-                        </section>
-                      )
-                    );
-                  })}
-                </div>
-              </>
-            )}
-          </aside>
-          <div ref={formPanel} className={styles.formPanel}>
-            {selected ? (
-              <>
-                <ApiStatus result={detail} loading={editor.opening_record_} />
-                {detail.state === "success" && (
-                  <>
-                    <button
-                      className={styles.refreshRecord}
-                      type="button"
-                      disabled={busy}
-                      onClick={() => {
-                        if (confirmLeave(dirty)) {
-                          setDirty(false);
-                          detail.retry();
-                        }
-                      }}
-                    >
-                      {editor.reload_record}
-                    </button>
-                    <RecordForm
-                      key={`${entity}:${selected}:${detail.data.revision}`}
-                      {...formProps}
-                      initial={detail.data}
-                    />
-                  </>
-                )}
-              </>
-            ) : (
-              <RecordForm key={`${entity}:new:${draftSequence}`} {...formProps} />
-            )}
           </div>
-        </div>
-      )}
-    </>
+        )}
+      </div>
+    </div>
   );
 }
 

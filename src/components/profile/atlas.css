@@ -1,0 +1,204 @@
+.atlas {
+  padding-block: 2.5rem 5rem;
+  color: var(--deep);
+  overflow-wrap: anywhere;
+}
+.atlas :is(nav, .tools, .scale, .choices) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+.atlas :is(nav a, button, .download) {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--rule);
+  background: white;
+  border-radius: 2rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.atlas :is(nav a[aria-current], button:hover, .download) {
+  background: var(--sea);
+  color: white;
+}
+.atlas h1,
+.atlas h2 {
+  font:
+    500 clamp(2rem, 4.4vw, 4rem)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 1.4rem 0;
+}
+.atlas h2 {
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
+}
+.atlas h3 {
+  font:
+    600 1.2rem/1.35 Georgia,
+    serif;
+  margin: 0.6rem 0;
+}
+.atlas a {
+  color: var(--sea);
+  text-underline-offset: 0.22em;
+}
+.atlas a:hover {
+  text-decoration: underline;
+}
+.atlas .filters,
+.atlas .cards,
+.atlas .spread {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.atlas .filters {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: end;
+  background: var(--sheet);
+  padding: 1rem;
+  border-radius: 1rem;
+}
+.atlas label,
+.atlas small {
+  display: block;
+  color: var(--caption);
+  font-size: 0.85rem;
+}
+.atlas select {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 0.55rem;
+  background: white;
+  color: var(--deep);
+  padding: 0.6rem;
+  margin-top: 0.2rem;
+}
+.atlas .spread {
+  grid-template-columns: 2fr 1fr;
+}
+.atlas :is(article, aside, .geo) {
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  padding: 1.2rem;
+  box-shadow: var(--lift);
+  background: white;
+}
+.atlas article strong {
+  font: 500 2rem Georgia;
+  color: var(--sea);
+}
+.atlas section {
+  border-top: 1px solid var(--rule);
+  margin-block: 2rem;
+}
+.atlas section svg {
+  width: 100%;
+  max-width: 58rem;
+  display: block;
+  margin: auto;
+}
+.atlas .geo {
+  background:
+    radial-gradient(#bfd5df 0.8px, transparent 1px) 0 0/18px 18px,
+    #f2fafc;
+  align-self: start;
+}
+.atlas .viewport {
+  overflow: auto;
+  aspect-ratio: 3/2;
+  margin: 1rem 0;
+}
+.atlas .viewport svg {
+  display: block;
+}
+.atlas path {
+  cursor: pointer;
+}
+.atlas path:hover,
+.atlas path:focus-visible {
+  stroke: #03605d;
+  stroke-width: 4;
+}
+.atlas path[aria-pressed="true"] {
+  stroke: #d8790d;
+  stroke-width: 5;
+  filter: drop-shadow(0 3px 4px #143c5740);
+}
+.atlas .scale span {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.atlas .scale i {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 4px;
+}
+.atlas p,
+.atlas small {
+  margin-block: 0.8rem;
+}
+.atlas .row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.3rem;
+}
+.atlas .choices label {
+  padding: 0.45rem;
+  border-radius: 0.5rem;
+  background: var(--sheet);
+  cursor: pointer;
+}
+.atlas .choices label:has(:checked) {
+  background: var(--foam);
+  color: var(--sea);
+}
+.atlas .scroll {
+  overflow: auto;
+}
+.atlas table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+.atlas :is(td, th) {
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+.atlas .bar {
+  display: block;
+  height: 0.55rem;
+  background: var(--sea);
+  border-radius: 5px;
+}
+.atlas summary {
+  cursor: pointer;
+  font-weight: bold;
+  padding-block: 1rem;
+}
+@media (max-width: 800px) {
+  .atlas .spread {
+    grid-template-columns: 100%;
+  }
+  .atlas .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .atlas .geo {
+    padding: 0.6rem;
+  }
+  .atlas .tools strong {
+    font-size: 0.78rem;
+  }
+  .atlas .scroll table {
+    min-width: 29rem;
+  }
+}

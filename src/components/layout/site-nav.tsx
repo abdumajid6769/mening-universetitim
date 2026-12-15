@@ -3,7 +3,7 @@
 import { domAnimation, LazyMotion, MotionConfig } from "framer-motion";
 import * as m from "framer-motion/m";
 import { Menu, Search, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import {useLocale, useTranslations } from "next-intl";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -11,6 +11,7 @@ import { sectionGroups, type Section } from "@/lib/sections";
 import { LanguageSwitcher } from "./language-switcher";
 
 function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
+  const lang=useLocale()
   const nav = useTranslations("nav");
   const t = useTranslations("sections");
   const pathname = usePathname();
@@ -43,6 +44,7 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
       <ul className="nav-links">
         {item("/",nav("home"))}
         {sectionLink("water-reforms")}
+        {item("/regions",lang==="uz"?"Xarita":lang==="ru"?"Карта":"Map")}
         {sectionGroups.evidence.map(sectionLink)}
         {group(nav("profile"),["biography","career","timeline"])}
         {item("/search",nav("search"))}

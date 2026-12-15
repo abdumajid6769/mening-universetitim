@@ -1,10 +1,19 @@
+import { cmsDefaults } from "./cms-seed.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync, linkSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { backup, DatabaseSync } from "node:sqlite";
 import { presidentDatabasePath } from "../src/lib/president-water-db.ts";
 
-const migrations = ["001-initial", "002-editorial", "003-editor-integrity", "004-reform-sources", "005-translations"];
+const migrations = [
+  "001-initial",
+  "002-editorial",
+  "003-editor-integrity",
+  "004-reform-sources",
+  "005-translations",
+  "006-cms",
+  "007-quality","008-atlas",
+];
 // Fixed order respects foreign keys. Never derive identifiers from an import file.
 const tables = {
   sources: "url name label published verification type checked_at archived",
@@ -17,8 +26,15 @@ const tables = {
   editor_drafts: "entity record_key content state revision changed_at",
 };
 const legacy = "president-water/v1";
-const format = "president-water/v2";
+const format = "president-water/v5";
 tables.translations = "entity record_key locale source_hash content state revision live_hash live_content";
+const cms = {
+  history: "id entity record_key actor created reason previous next",
+  media: "id mime payload metadata revision",
+  config: "name draft live state revision",
+};
+const quality = { quality: "id content revision updated", link_checks: "url status checked" };
+Object.assign(tables,cms,quality,{atlas:"id draft live state revision"});
 const hash = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 function check(ok, reason) {
   if (!ok) throw new Error(reason);
@@ -29,9 +45,16 @@ function inspect(db) {
   check(integrity.length === 1 && integrity[0].integrity_check === "ok", "SQLite yaxlitligi buzilgan");
   check(!db.prepare("PRAGMA foreign_key_check").get(), "Tashqi kalit xatosi");
   const versions = db.prepare("SELECT version FROM president_migrations ORDER BY version").all();
-  check(["1,2,3,4", "1,2,3,4,5"].includes(versions.map((row) => row.version).join()), "Sxema versiyasi mos emas");
+  check(
+    ["1,2,3,4", "1,2,3,4,5", "1,2,3,4,5,6", "1,2,3,4,5,6,7","1,2,3,4,5,6,7,8"].includes(versions.map((row) => row.version).join()),
+    "Sxema versiyasi mos emas",
+  );
   const data = {};
   for (const [name, fields] of Object.entries(tables)) {
+    if ((name==="atlas"&&versions.length<8)||(name in cms && versions.length < 6) || (name in quality && versions.length < 7)) {
+      data[name] = [];
+      continue;
+    }
     if (name === "translations" && versions.length === 4) {
       data.translations = [];
       continue;
@@ -47,6 +70,7 @@ function inspect(db) {
     data[name] = db.prepare("SELECT " + columns.join() + " FROM president_" + name + " ORDER BY " + order).all();
   }
   check(data.profile.length === 1, "Profil topilmadi");
+  if (versions.length < 6) data.config = cmsDefaults(data.profile[0]);
   return data;
 }
 
@@ -108,6 +132,17 @@ function validate(data) {
       check(row && Object.keys(row).join(" ") === fields, "Yozuv tarkibi mos emas: " + name);
     }
   }
+  check(data.config.map((c) => c.name).join() === "profile,settings,supplement", "CMS sozlamalari yetishmaydi");
+  for (const item of data.media) {
+    const bytes = Buffer.from(item.payload, "base64");
+    check(createHash("sha256").update(bytes).digest("hex") === item.id, "Media nazorat summasi mos emas");
+    check(
+      item.mime === "image/webp"
+        ? bytes.subarray(0, 4).toString() === "RIFF" && bytes.subarray(8, 12).toString() === "WEBP"
+        : item.mime === "application/pdf" && bytes.subarray(0, 5).toString() === "%PDF-",
+      "Media formati mos emas",
+    );
+  }
   // Refuse credential-like fields even inside JSON stored as text.
   const text = JSON.stringify(data).replaceAll("\\", "");
   check(
@@ -142,6 +177,7 @@ function restore(path, data) {
       }
     }
     same(data, inspect(db));
+
     db.exec("COMMIT");
   } finally {
     db.close();
@@ -174,11 +210,18 @@ async function run([command, first, second, ...extra]) {
   check(command === "import" && first && second, "import <export.json> <new.sqlite> yoki verify <restored.sqlite>");
   const bundle = JSON.parse(readFileSync(first, "utf8"));
   check(
-    [format, legacy].includes(bundle.format) && bundle.sha256 === hash(bundle.data),
+    [format, legacy, "president-water/v2", "president-water/v3","president-water/v4"].includes(bundle.format) &&
+      bundle.sha256 === hash(bundle.data),
     "Eksport formati yoki SHA-256 mos emas",
   );
   const data = bundle.data;
   if (bundle.format === legacy && !Object.hasOwn(data, "translations")) data.translations = [];
+  if (![format, "president-water/v3","president-water/v4"].includes(bundle.format)) {
+    for (const k in cms) data[k] = [];
+    data.config = cmsDefaults(data.profile[0]);
+  }
+  if (![format,"president-water/v4"].includes(bundle.format)) for (const k in quality) data[k] = [];
+  if(bundle.format!==format)data.atlas=[];
   validate(data);
   check(/\.sqlite$/i.test(second), "Yangi .sqlite faylini ko‘rsating");
   if (existsSync(second)) {

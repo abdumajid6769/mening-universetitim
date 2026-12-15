@@ -15,6 +15,9 @@
     "db:export": "node scripts/president-transfer.mjs export",
     "db:import": "node scripts/president-transfer.mjs import",
     "db:verify": "node scripts/president-transfer.mjs verify",
+    "db:audit-six": "node scripts/audit-six.mjs",
+    "db:stage-six": "node scripts/stage-six.mjs",
+    "test:cms": "node scripts/cms-browser.mjs",
     "test": "node --test scripts/*.test.mjs",
     "db:stage-water-content": "node scripts/import-president-water-drafts.mjs",
     "editor:hash": "node scripts/hash-president-password.mjs",
@@ -28,10 +31,12 @@
     "lucide-react": "1.80.0",
     "next": "16.4.6",
     "next-intl": "4.14.9",
+    "pdf-lib": "^1.17.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-is": "19.3.0",
     "recharts": "^3.6.0",
+    "sharp": "^0.35.6",
     "tailwind-merge": "^3.3.0"
   },
   "devDependencies": {
@@ -41,6 +46,8 @@
     "@types/react-dom": "^19.0.0",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.2",
     "tailwindcss": "4.3.3",
     "typescript": "5.9.3"
   },

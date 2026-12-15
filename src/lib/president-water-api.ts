@@ -1,4 +1,4 @@
-import { cabinet } from "@/data/government-document";
+
 import {
   documentKinds,
   legalStatuses,
@@ -165,11 +165,12 @@ export function waterResource(request: Request, resource: string): Response {
         return reply(getYearCounts());
       case "documents": {
         const records = getDocuments();
+        const cabinet=water.cabinet;
         if (!params.size) return reply(records);
         const kind = get("kind");
         const status = get("status");
         // Only public catalogue requests opt into the supplementary LexUZ edition.
-        if ((get("catalogue") === "1" || kind === "government") && !status &&
+        if (!cabinet.archived && (get("catalogue") === "1" || kind === "government") && !status &&
             records.some(row => row.id === cabinet.reform) &&
             !records.some(row => row.document.number === cabinet.number)) {
           records.push({
@@ -178,8 +179,8 @@ export function waterResource(request: Request, resource: string): Response {
             summary: water.messages.government,
             source: { name: "LexUZ", url: cabinet.url, published: null, verification: "verified" },
             document: {
-              number: cabinet.number, currentUrl: cabinet.url, title: water.messages.cabinetTitle,
-              status: water.messages.editionDate + " · 2025-03-03"
+              number: cabinet.number, currentUrl: cabinet.url, title: cabinet["title."+water.locale],
+              status: water.messages.editionDate + " · "+cabinet.edition
             }
           });
           records.sort((a,b)=>b.date.localeCompare(a.date));

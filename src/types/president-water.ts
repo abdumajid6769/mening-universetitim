@@ -50,7 +50,8 @@ export type Reform = {
   region: string;
   tags: string[];
   kind: keyof typeof kinds;
-  details: { issue: string; action: string; outcome: string };
+  publishedFiles?:{id:string;title:string;uz:string;ru:string;en:string;mime:string}[];files?:{id:string;alt:string;title:string;mime:string}[];cover?:string; attachments?:string; supplement?:{url:string;title:string;number:string};
+  details: { body?:string;work?:string;plan?:string; issue: string; action: string; outcome: string };
   source: Source;
   additionalSources?: SourceRecord[];
   document?: Document;
@@ -63,7 +64,7 @@ export type Coverage = { from: number; to: number; through: string; checked: str
 
 export type Biography = {
   fullName: string;
-  intro: string;
+  water?:string; intro: string;
   birthplace: string;
   birthDate: string;
   education: string;

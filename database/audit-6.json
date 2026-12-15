@@ -1,0 +1,875 @@
+{
+  "rows": [
+    {
+      "entity": "source",
+      "key": "https://lex.uz/uz/acts/-6420836",
+      "stage": "plan",
+      "source": "https://lex.uz/uz/acts/-6420836",
+      "fixed": {
+        "type": "law",
+        "published": "2023-04-03",
+        "checkedAt": "2026-12-15",
+        "linkStatus": "ok"
+      },
+      "fields": {
+        "name": "LexUZ|LexUZ|LexUZ",
+        "label": "Suv resurslaridan foydalanish samaradorligini oshirish bo‘yicha kechiktirib bo‘lmaydigan chora-tadbirlar to‘g‘risida|О неотложных мерах по повышению эффективности использования водных ресурсов|On urgent measures to improve water use efficiency"
+      }
+    },
+    {
+      "entity": "reform",
+      "key": "pq-107",
+      "stage": "plan",
+      "source": "https://lex.uz/uz/acts/-6420836",
+      "fixed": {
+        "date": "2023-04-01",
+        "topics": "management",
+        "kind": "document",
+        "sourceUrl": "https://lex.uz/uz/acts/-6420836",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "title": "Suv olish limitlari bo‘yicha PQ-107|Лимиты водозабора по PQ-107|Water withdrawal limits under PQ-107",
+        "region": "O‘zbekiston|Узбекистан|Uzbekistan",
+        "summary": "Prezident qarori 2023-yil uchun hududiy sug‘orish limitlarini belgilashni ma’qulladi.|Президент одобрил установление региональных лимитов водозабора на орошение в 2023 году.|The President approved regional withdrawal limits for irrigation in 2023.",
+        "issue": "Sug‘orish suvini taqsimlash|Распределение воды для орошения|Irrigation water allocation",
+        "action": "Suv olishni limitlar asosida tashkil etish.|Организовать водозабор в пределах лимитов.|Keep withdrawals within the limits.",
+        "outcome": "Manba ijro yakunini tasdiqlamaydi.|Источник не подтверждает завершение работ.|The source does not confirm completion."
+      }
+    },
+    {
+      "entity": "document",
+      "key": "pq-107",
+      "stage": "plan",
+      "source": "https://lex.uz/uz/acts/-6420836",
+      "fixed": {
+        "number": "PQ-107",
+        "kind": "decision",
+        "legalStatus": "unmarked",
+        "currentUrl": "https://lex.uz/uz/acts/-6420836",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "title": "Suv resurslaridan foydalanish samaradorligini oshirish bo‘yicha kechiktirib bo‘lmaydigan chora-tadbirlar to‘g‘risida|О неотложных мерах по повышению эффективности использования водных ресурсов|On urgent measures to improve water use efficiency",
+        "status": "LexUZda 3-bandga o‘zgartirishlar qayd etilgan. Limitlar 2023-yilga tegishli.|В LexUZ отмечены изменения пункта 3. Лимиты относятся к 2023 году.|LexUZ records amendments to paragraph 3. The limits apply to 2023."
+      }
+    },
+    {
+      "entity": "source",
+      "key": "https://president.uz/oz/lists/view/6894",
+      "stage": "initiative",
+      "source": "https://president.uz/oz/lists/view/6894",
+      "fixed": {
+        "type": "announcement",
+        "published": "2023-11-29",
+        "checkedAt": "2026-12-15",
+        "linkStatus": "ok"
+      },
+      "fields": {
+        "name": "O‘zbekiston Respublikasi Prezidenti|Президент Республики Узбекистан|President of Uzbekistan",
+        "label": "Iqlim o‘zgarishi va kanallardagi yo‘qotishlar|Изменение климата и потери в каналах|Climate change and canal losses"
+      }
+    },
+    {
+      "entity": "reform",
+      "key": "suv-iqlim-2023",
+      "stage": "initiative",
+      "source": "https://president.uz/oz/lists/view/6894",
+      "fixed": {
+        "date": "2023-11-29",
+        "topics": "saving,irrigation",
+        "kind": "initiative",
+        "sourceUrl": "https://president.uz/oz/lists/view/6894",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "title": "Iqlim o‘zgarishi va kanallardagi yo‘qotishlar|Изменение климата и потери в каналах|Climate change and canal losses",
+        "region": "O‘zbekiston|Узбекистан|Uzbekistan",
+        "summary": "Prezident yig‘ilishda suv tanqisligi sharoitida kanal va ariqlarni betonlashni ustuvor vazifa deb belgiladi.|На совещании Президент назвал бетонирование каналов и арыков приоритетом в условиях дефицита воды.|At the meeting the President prioritised concrete lining of canals and ditches amid water scarcity.",
+        "issue": "Suv yo‘qotishlari|Потери воды|Water losses",
+        "action": "Kanal va ariqlarni betonlash.|Бетонировать каналы и арыки.|Line canals and ditches with concrete.",
+        "outcome": "Manba ijro yakunini tasdiqlamaydi.|Источник не подтверждает завершение работ.|The source does not confirm completion."
+      }
+    },
+    {
+      "entity": "source",
+      "key": "https://president.uz/oz/lists/view/6959",
+      "stage": "result",
+      "source": "https://president.uz/oz/lists/view/6959",
+      "fixed": {
+        "type": "announcement",
+        "published": "2024-01-04",
+        "checkedAt": "2026-12-15",
+        "linkStatus": "ok"
+      },
+      "fields": {
+        "name": "O‘zbekiston Respublikasi Prezidenti|Президент Республики Узбекистан|President of Uzbekistan",
+        "label": "Tomchilatib va yomg‘irlatib sug‘orish qamrovi|Охват капельного и дождевального орошения|Drip and sprinkler irrigation coverage"
+      }
+    },
+    {
+      "entity": "reform",
+      "key": "sugorish-taqdimoti-2024",
+      "stage": "result",
+      "source": "https://president.uz/oz/lists/view/6959",
+      "fixed": {
+        "date": "2024-01-04",
+        "topics": "saving",
+        "kind": "result",
+        "sourceUrl": "https://president.uz/oz/lists/view/6959",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "title": "Tomchilatib va yomg‘irlatib sug‘orish qamrovi|Охват капельного и дождевального орошения|Drip and sprinkler irrigation coverage",
+        "region": "O‘zbekiston|Узбекистан|Uzbekistan",
+        "summary": "Prezidentga taqdimotda so‘nggi yillarda 472 ming gektar tomchilatib, 48 ming gektar yomg‘irlatib sug‘orishga o‘tkazilgani bildirildi.|Президенту сообщили, что за последние годы на капельное орошение переведено 472 тыс. га, на дождевание — 48 тыс. га.|The President was informed that 472 thousand ha had shifted to drip irrigation and 48 thousand ha to sprinkler irrigation in recent years.",
+        "issue": "Suv taqchilligi|Дефицит воды|Water scarcity",
+        "action": "Suvdan foydalanish samaradorligi bo‘yicha takliflar ko‘rildi.|Рассмотрены предложения по повышению эффективности водопользования.|Proposals for more efficient water use were reviewed.",
+        "outcome": "2023-yilda 2 mlrd m³ suv tejalganligi bildirildi.|Сообщалось об экономии 2 млрд м³ воды в 2023 году.|Reported water savings in 2023 were 2 billion m³."
+      }
+    },
+    {
+      "entity": "metric",
+      "key": "tejash-2023",
+      "stage": "result",
+      "source": "https://president.uz/oz/lists/view/6959",
+      "fixed": {
+        "kind": "result",
+        "value": "2",
+        "yearFrom": "2023",
+        "yearTo": "2023",
+        "periodEnd": "2023-12-31",
+        "periodStart": "2023-01-01",
+        "reformId": "sugorish-taqdimoti-2024",
+        "classification": "reporting",
+        "sourceUrl": "https://president.uz/oz/lists/view/6959",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "region": "O‘zbekiston|Узбекистан|Uzbekistan",
+        "label": "Tejalgan suv|Сэкономленная вода|Water saved",
+        "unit": "mlrd m³|млрд м³|billion m³",
+        "methodology": "Taqdimotdagi yillik baho. Hisoblash formulasi berilmagan.|Годовая оценка из презентации. Формула не указана.|Annual presentation estimate. No formula supplied.",
+        "scope": "Yillik natija|Годовой результат|Annual result",
+        "period": "2023-yil|2023 год|2023"
+      }
+    },
+    {
+      "entity": "source",
+      "key": "https://president.uz/oz/lists/view/7676",
+      "stage": "result",
+      "source": "https://president.uz/oz/lists/view/7676",
+      "fixed": {
+        "type": "announcement",
+        "published": "2024-11-07",
+        "checkedAt": "2026-12-15",
+        "linkStatus": "ok"
+      },
+      "fields": {
+        "name": "O‘zbekiston Respublikasi Prezidenti|Президент Республики Узбекистан|President of Uzbekistan",
+        "label": "Kanallarni betonlash va suv hisobi|Бетонирование каналов и учёт воды|Canal lining and water accounting"
+      }
+    },
+    {
+      "entity": "reform",
+      "key": "kanal-hisobi-2024",
+      "stage": "result",
+      "source": "https://president.uz/oz/lists/view/7676",
+      "fixed": {
+        "date": "2024-11-07",
+        "topics": "irrigation,management",
+        "kind": "result",
+        "sourceUrl": "https://president.uz/oz/lists/view/7676",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "title": "Kanallarni betonlash va suv hisobi|Бетонирование каналов и учёт воды|Canal lining and water accounting",
+        "region": "O‘zbekiston|Узбекистан|Uzbekistan",
+        "summary": "Prezident raisligidagi yig‘ilishda kanal va ariqlarni betonlash hamda tumanlardagi suv hisobi muhokama qilindi.|На совещании под председательством Президента обсуждались бетонирование каналов и арыков и районный учёт воды.|The President chaired a meeting on lining canals and ditches and district water accounting.",
+        "issue": "Tarmoqlardagi yo‘qotishlar|Потери в сетях|Network losses",
+        "action": "Suv va energiya sarfini kamaytirish.|Сократить расход воды и энергии.|Reduce water and energy use.",
+        "outcome": "550 km kanal va ariq betonlangani bildirildi. Ichki tarmoqlar alohida hisoblangan.|Сообщено о бетонировании 550 км каналов и арыков. Внутренние сети учтены отдельно.|Concrete lining of 550 km of canals and ditches was reported. Internal networks were counted separately."
+      }
+    },
+    {
+      "entity": "metric",
+      "key": "beton-2024",
+      "stage": "result",
+      "source": "https://president.uz/oz/lists/view/7676",
+      "fixed": {
+        "kind": "result",
+        "value": "550",
+        "yearFrom": "2024",
+        "yearTo": "2024",
+        "periodEnd": "2024-11-07",
+        "periodStart": "",
+        "reformId": "kanal-hisobi-2024",
+        "classification": "reporting",
+        "sourceUrl": "https://president.uz/oz/lists/view/7676",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "region": "O‘zbekiston|Узбекистан|Uzbekistan",
+        "label": "Betonlangan kanal va ariqlar|Бетонированные каналы и арыки|Concrete-lined canals and ditches",
+        "unit": "km|км|km",
+        "methodology": "Yig‘ilishdagi jami uzunlik, ichki tarmoqlar kiritilmagan.|Длина по данным совещания без внутренних сетей.|Length reported at the meeting, excluding internal networks.",
+        "scope": "Jami qamrov|Общий охват|Total coverage",
+        "period": "2024-11-07 holatiga|На 2024-11-07|As of 2024-11-07"
+      }
+    },
+    {
+      "entity": "source",
+      "key": "https://www.president.uz/oz/lists/view/8489",
+      "stage": "completed",
+      "source": "https://www.president.uz/oz/lists/view/8489",
+      "fixed": {
+        "type": "announcement",
+        "published": "2025-09-16",
+        "checkedAt": "2026-12-15",
+        "linkStatus": "ok"
+      },
+      "fields": {
+        "name": "O‘zbekiston Respublikasi Prezidenti|Президент Республики Узбекистан|President of Uzbekistan",
+        "label": "Chortoqdagi Ayqiron-1 nasos stansiyasi|Насосная станция Айкирон-1 в Чартаке|Ayqiron-1 pumping station in Chortoq"
+      }
+    },
+    {
+      "entity": "reform",
+      "key": "ayqiron-nasos-2025",
+      "stage": "completed",
+      "source": "https://www.president.uz/oz/lists/view/8489",
+      "fixed": {
+        "date": "2025-09-16",
+        "topics": "irrigation",
+        "kind": "initiative",
+        "sourceUrl": "https://www.president.uz/oz/lists/view/8489",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "title": "Chortoqdagi Ayqiron-1 nasos stansiyasi|Насосная станция Айкирон-1 в Чартаке|Ayqiron-1 pumping station in Chortoq",
+        "region": "Namangan viloyati|Наманганская область|Namangan Region",
+        "summary": "Prezident yangilangan stansiyani ko‘zdan kechirdi. Viloyatdagi boshqa stansiyalarni yangilash topshirig‘i berildi.|Президент осмотрел обновлённую станцию и поручил модернизировать другие станции области.|The President inspected the upgraded station and instructed officials to modernise other stations in the region.",
+        "issue": "Eskirgan agregatlar|Изношенные агрегаты|Ageing pumps",
+        "action": "Energiya tejamkor uskunalar o‘rnatish.|Установить энергоэффективное оборудование.|Install energy-efficient equipment.",
+        "outcome": "Uskunalar o‘rnatilgan. 40 foizgacha tejash imkoniyati amalda o‘lchangan yillik natija emas.|Оборудование установлено. Потенциал экономии до 40 процентов не является годовым замером.|Equipment was installed. The potential saving of up to 40 percent is not a measured annual result."
+      }
+    },
+    {
+      "entity": "metric",
+      "key": "ayqiron-maydon",
+      "stage": "completed",
+      "source": "https://www.president.uz/oz/lists/view/8489",
+      "fixed": {
+        "kind": "result",
+        "value": "815",
+        "yearFrom": "2025",
+        "yearTo": "2025",
+        "periodEnd": "2025-09-16",
+        "periodStart": "",
+        "reformId": "ayqiron-nasos-2025",
+        "classification": "reporting",
+        "sourceUrl": "https://www.president.uz/oz/lists/view/8489",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "region": "Namangan viloyati|Наманганская область|Namangan Region",
+        "label": "Stansiya sug‘oradigan maydon|Площадь орошения станции|Area irrigated by the station",
+        "unit": "gektar|га|ha",
+        "methodology": "Faqat Ayqiron-1 xizmat maydoni.|Только зона обслуживания Айкирон-1.|Ayqiron-1 service area only.",
+        "scope": "Jami qamrov|Общий охват|Total coverage",
+        "period": "2025-09-16 holatiga|На 2025-09-16|As of 2025-09-16"
+      }
+    },
+    {
+      "entity": "source",
+      "key": "https://www.president.uz/oz/lists/view/8783",
+      "stage": "initiative",
+      "source": "https://www.president.uz/oz/lists/view/8783",
+      "fixed": {
+        "type": "announcement",
+        "published": "2025-12-15",
+        "checkedAt": "2026-12-15",
+        "linkStatus": "ok"
+      },
+      "fields": {
+        "name": "O‘zbekiston Respublikasi Prezidenti|Президент Республики Узбекистан|President of Uzbekistan",
+        "label": "Qoraqalpog‘istonda nasoslarni almashtirish taklifi|Предложение о замене насосов в Каракалпакстане|Proposed pump replacement in Karakalpakstan"
+      }
+    },
+    {
+      "entity": "reform",
+      "key": "qoraqalpoq-nasos-2025",
+      "stage": "initiative",
+      "source": "https://www.president.uz/oz/lists/view/8783",
+      "fixed": {
+        "date": "2025-12-15",
+        "topics": "irrigation,aral",
+        "kind": "initiative",
+        "sourceUrl": "https://www.president.uz/oz/lists/view/8783",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "title": "Qoraqalpog‘istonda nasoslarni almashtirish taklifi|Предложение о замене насосов в Каракалпакстане|Proposed pump replacement in Karakalpakstan",
+        "region": "Qoraqalpog‘iston Respublikasi|Республика Каракалпакстан|Republic of Karakalpakstan",
+        "summary": "Prezidentga 276 ta nasosni bosqichma-bosqich almashtirish rejasi taqdim etildi.|Президенту представили план поэтапной замены 276 насосов.|A plan to replace 276 pumps in stages was presented to the President.",
+        "issue": "Energiya sarfi|Расход энергии|Energy consumption",
+        "action": "Nasoslarni tejamkor agregatlarga almashtirish.|Заменить насосы энергосберегающими агрегатами.|Replace pumps with energy-efficient units.",
+        "outcome": "Manba ijro yakunini tasdiqlamaydi.|Источник не подтверждает завершение работ.|The source does not confirm completion."
+      }
+    },
+    {
+      "entity": "metric",
+      "key": "nasos-stansiya-qq",
+      "stage": "initiative",
+      "source": "https://www.president.uz/oz/lists/view/8783",
+      "fixed": {
+        "kind": "result",
+        "value": "274",
+        "yearFrom": "2025",
+        "yearTo": "2025",
+        "periodEnd": "2025-12-15",
+        "periodStart": "",
+        "reformId": "qoraqalpoq-nasos-2025",
+        "classification": "reporting",
+        "sourceUrl": "https://www.president.uz/oz/lists/view/8783",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "region": "Qoraqalpog‘iston Respublikasi|Республика Каракалпакстан|Republic of Karakalpakstan",
+        "label": "Nasos stansiyalari soni|Число насосных станций|Pumping stations",
+        "unit": "ta|шт.|units",
+        "methodology": "Hududdagi mavjud stansiyalar, alohida agregatlar emas.|Действующий фонд станций региона, не число агрегатов.|Regional station inventory, not individual pumps.",
+        "scope": "Jami qamrov|Общий охват|Total coverage",
+        "period": "2025-12-15 holatiga|На 2025-12-15|As of 2025-12-15"
+      }
+    },
+    {
+      "entity": "source",
+      "key": "https://president.uz/oz/lists/view/8974",
+      "stage": "ongoing",
+      "source": "https://president.uz/oz/lists/view/8974",
+      "fixed": {
+        "type": "announcement",
+        "published": "2026-02-26",
+        "checkedAt": "2026-12-15",
+        "linkStatus": "ok"
+      },
+      "fields": {
+        "name": "O‘zbekiston Respublikasi Prezidenti|Президент Республики Узбекистан|President of Uzbekistan",
+        "label": "Termizda To‘palang suv ta’minoti loyihasi|Проект водоснабжения Тупаланг в Термезе|To‘palang water supply project in Termez"
+      }
+    },
+    {
+      "entity": "reform",
+      "key": "topalang-tashrif-2026",
+      "stage": "ongoing",
+      "source": "https://president.uz/oz/lists/view/8974",
+      "fixed": {
+        "date": "2026-02-26",
+        "topics": "drinking",
+        "kind": "initiative",
+        "sourceUrl": "https://president.uz/oz/lists/view/8974",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "title": "Termizda To‘palang suv ta’minoti loyihasi|Проект водоснабжения Тупаланг в Термезе|To‘palang water supply project in Termez",
+        "region": "Surxondaryo viloyati|Сурхандарьинская область|Surkhandarya Region",
+        "summary": "Prezident Termizda To‘palang suv omboridan foydalanadigan 287 mln dollarlik loyiha bilan tanishdi.|В Термезе Президент ознакомился с проектом стоимостью 287 млн долларов с использованием воды Тупалангского водохранилища.|In Termez the President reviewed a 287 million dollar project using water from the To‘palang reservoir.",
+        "issue": "Ichimlik suvi ta’minoti|Питьевое водоснабжение|Drinking water supply",
+        "action": "Markazlashgan ta’minotni kengaytirish.|Расширить централизованное водоснабжение.|Expand centralised water supply.",
+        "outcome": "Viloyatdagi qamrov 67,5 foiz deb bildirildi. Loyiha qiymati sarflangan summa emas.|Охват в области составил 67,5 процента. Стоимость проекта не равна фактическим расходам.|Regional coverage was reported at 67.5 percent. The project value is not actual expenditure."
+      }
+    },
+    {
+      "entity": "metric",
+      "key": "surxon-ichimlik",
+      "stage": "ongoing",
+      "source": "https://president.uz/oz/lists/view/8974",
+      "fixed": {
+        "kind": "result",
+        "value": "67.5",
+        "yearFrom": "2026",
+        "yearTo": "2026",
+        "periodEnd": "2026-02-26",
+        "periodStart": "",
+        "reformId": "topalang-tashrif-2026",
+        "classification": "reporting",
+        "sourceUrl": "https://president.uz/oz/lists/view/8974",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "region": "Surxondaryo viloyati|Сурхандарьинская область|Surkhandarya Region",
+        "label": "Markazlashgan ichimlik suvi qamrovi|Охват централизованным питьевым водоснабжением|Centralised drinking water coverage",
+        "unit": "%|%|%",
+        "methodology": "Viloyat qamrovi. Manba hisoblash formulasini keltirmaydi.|Охват области. Формула не приведена.|Regional coverage. The source gives no formula.",
+        "scope": "Jami qamrov|Общий охват|Total coverage",
+        "period": "2026-02-26 holatiga|На 2026-02-26|As of 2026-02-26"
+      }
+    },
+    {
+      "entity": "source",
+      "key": "https://president.uz/oz/lists/view/9250",
+      "stage": "result",
+      "source": "https://president.uz/oz/lists/view/9250",
+      "fixed": {
+        "type": "announcement",
+        "published": "2026-05-25",
+        "checkedAt": "2026-12-15",
+        "linkStatus": "ok"
+      },
+      "fields": {
+        "name": "O‘zbekiston Respublikasi Prezidenti|Президент Республики Узбекистан|President of Uzbekistan",
+        "label": "Magistral kanallarni betonlash holati|Ход бетонирования магистральных каналов|Progress in lining main canals"
+      }
+    },
+    {
+      "entity": "reform",
+      "key": "magistral-kanal-2026",
+      "stage": "result",
+      "source": "https://president.uz/oz/lists/view/9250",
+      "fixed": {
+        "date": "2026-05-25",
+        "topics": "irrigation",
+        "kind": "result",
+        "sourceUrl": "https://president.uz/oz/lists/view/9250",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "title": "Magistral kanallarni betonlash holati|Ход бетонирования магистральных каналов|Progress in lining main canals",
+        "region": "O‘zbekiston|Узбекистан|Uzbekistan",
+        "summary": "Prezident suv fondi yerlari va sel suvlaridan foydalanish masalalarini ko‘rib chiqdi.|Президент рассмотрел использование земель водного фонда и селевых вод.|The President reviewed the use of water fund land and flood flows.",
+        "issue": "Suvni saqlash|Сохранение воды|Water conservation",
+        "action": "Tarmoqlarni yangilash.|Обновить сети.|Upgrade networks.",
+        "outcome": "Taqdimot sanasigacha 2 ming km magistral kanal betonlangani bildirildi.|К дате презентации сообщалось о бетонировании 2 тыс. км магистральных каналов.|Concrete lining of 2 thousand km of main canals was reported by the presentation date."
+      }
+    },
+    {
+      "entity": "metric",
+      "key": "magistral-beton",
+      "stage": "result",
+      "source": "https://president.uz/oz/lists/view/9250",
+      "fixed": {
+        "kind": "result",
+        "value": "2000",
+        "yearFrom": "2026",
+        "yearTo": "2026",
+        "periodEnd": "2026-05-25",
+        "periodStart": "",
+        "reformId": "magistral-kanal-2026",
+        "classification": "reporting",
+        "sourceUrl": "https://president.uz/oz/lists/view/9250",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "region": "O‘zbekiston|Узбекистан|Uzbekistan",
+        "label": "Betonlangan magistral kanallar|Бетонированные магистральные каналы|Concrete-lined main canals",
+        "unit": "km|км|km",
+        "methodology": "Taqdimotdagi jami magistral kanallar, yillik o‘sish emas.|Общая длина магистральных каналов, не годовой прирост.|Cumulative main canal length, not annual growth.",
+        "scope": "Jami qamrov|Общий охват|Total coverage",
+        "period": "2026-05-25 holatiga|На 2026-05-25|As of 2026-05-25"
+      }
+    },
+    {
+      "entity": "source",
+      "key": "https://president.uz/oz/lists/view/9755",
+      "stage": "initiative",
+      "source": "https://president.uz/oz/lists/view/9755",
+      "fixed": {
+        "type": "announcement",
+        "published": "2026-10-20",
+        "checkedAt": "2026-12-15",
+        "linkStatus": "ok"
+      },
+      "fields": {
+        "name": "O‘zbekiston Respublikasi Prezidenti|Президент Республики Узбекистан|President of Uzbekistan",
+        "label": "Suv omborlarida qutqaruv xizmati taklifi|Предложение о спасательной службе на водохранилищах|Reservoir rescue service proposal"
+      }
+    },
+    {
+      "entity": "reform",
+      "key": "ombor-taqdimot-2026",
+      "stage": "initiative",
+      "source": "https://president.uz/oz/lists/view/9755",
+      "fixed": {
+        "date": "2026-10-20",
+        "topics": "management",
+        "kind": "initiative",
+        "sourceUrl": "https://president.uz/oz/lists/view/9755",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "title": "Suv omborlarida qutqaruv xizmati taklifi|Предложение о спасательной службе на водохранилищах|Reservoir rescue service proposal",
+        "region": "O‘zbekiston|Узбекистан|Uzbekistan",
+        "summary": "Prezidentga suv omborlaridan foydalanish bo‘yicha taqdimotda Karkidonda professional qutqaruv xizmatini tashkil etish taklif qilindi.|На презентации Президенту предложено создать профессиональную спасательную службу на Каркидонском водохранилище.|A professional rescue service at Karkidon reservoir was proposed at a presentation to the President.",
+        "issue": "Suv omborlaridan xavfsiz foydalanish|Безопасное использование водохранилищ|Safe reservoir use",
+        "action": "Qutqaruv xizmatini kengaytirish.|Расширить спасательную службу.|Expand rescue services.",
+        "outcome": "Manba ijro yakunini tasdiqlamaydi.|Источник не подтверждает завершение работ.|The source does not confirm completion."
+      }
+    },
+    {
+      "entity": "metric",
+      "key": "suv-olchov-2026",
+      "stage": "result",
+      "source": "https://gov.uz/oz/suvchi/news/view/236619",
+      "fixed": {
+        "kind": "result",
+        "value": "48",
+        "yearFrom": "2026",
+        "yearTo": "2026",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-09-30",
+        "classification": "reporting",
+        "sourceUrl": "https://gov.uz/oz/suvchi/news/view/236619",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "region": "O‘zbekiston|Узбекистан|Uzbekistan",
+        "label": "Chegaralarda o‘rnatilgan suv o‘lchash qurilmalari|Установленные на границах водомеры|Water meters installed at boundaries",
+        "unit": "ta|шт.|units",
+        "methodology": "PF-22 ijrosi doirasida respublika va viloyatlar chegaralaridagi qurilmalar. Axborot tizimlari alohida.|При исполнении PF-22 учтены приборы на границах страны и областей. Информационные системы отдельно.|PF-22 reporting counts devices at national and regional boundaries. Information systems are separate.",
+        "scope": "Qisman davr|Часть года|Partial period",
+        "period": "2026-yil yanvar–sentabr|Январь–сентябрь 2026 года|January–September 2026"
+      }
+    },
+    {
+      "entity": "metric",
+      "key": "nasos-qq-2026",
+      "stage": "result",
+      "source": "https://gov.uz/oz/suvchi/news/view/236619",
+      "fixed": {
+        "kind": "result",
+        "value": "304",
+        "yearFrom": "2026",
+        "yearTo": "2026",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-09-30",
+        "classification": "reporting",
+        "sourceUrl": "https://gov.uz/oz/suvchi/news/view/236619",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "region": "Qoraqalpog‘iston Respublikasi|Республика Каракалпакстан|Republic of Karakalpakstan",
+        "label": "Qoraqalpog‘istonda almashtirilgan nasoslar|Заменённые насосы в Каракалпакстане|Pumps replaced in Karakalpakstan",
+        "unit": "ta|шт.|units",
+        "methodology": "PF-22 hisobotidagi agregatlar soni. Stansiyalar soni va avvalgi reja bilan tenglashtirilmaydi.|Число агрегатов по отчёту PF-22. Не приравнивается к числу станций или прежнему плану.|Units reported under PF-22. Not equivalent to station counts or an earlier plan.",
+        "scope": "Qisman davr|Часть года|Partial period",
+        "period": "2026-yil yanvar–sentabr|Январь–сентябрь 2026 года|January–September 2026"
+      }
+    },
+    {
+      "entity": "metric",
+      "key": "pq250-nasos-reja",
+      "stage": "plan",
+      "source": "https://lex.uz/uz/docs/-7686130",
+      "fixed": {
+        "kind": "target",
+        "value": "562",
+        "yearFrom": "2025",
+        "yearTo": "2028",
+        "periodStart": "",
+        "periodEnd": "",
+        "classification": "plan",
+        "sourceUrl": "https://lex.uz/uz/docs/-7686130",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "region": "O‘zbekiston|Узбекистан|Uzbekistan",
+        "label": "Almashtirish rejalashtirilgan nasoslar|Насосы, запланированные к замене|Pumps scheduled for replacement",
+        "unit": "ta|шт.|units",
+        "methodology": "PQ-250 bo‘yicha vazirlik balansidagi nasoslar. Elektr dvigatellari alohida.|Насосы на балансе министерства по PQ-250. Электродвигатели отдельно.|Ministry pumps under PQ-250. Electric motors are counted separately.",
+        "scope": "Ko‘p yillik reja|Многолетний план|Multi-year plan",
+        "period": "2025–2028-yillar|2025–2028 годы|2025–2028"
+      }
+    },
+    {
+      "entity": "metric",
+      "key": "pq250-gidropost-reja",
+      "stage": "plan",
+      "source": "https://lex.uz/uz/docs/-7686130",
+      "fixed": {
+        "kind": "target",
+        "value": "6",
+        "yearFrom": "2025",
+        "yearTo": "2028",
+        "periodStart": "",
+        "periodEnd": "",
+        "classification": "plan",
+        "sourceUrl": "https://lex.uz/uz/docs/-7686130",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "region": "O‘zbekiston|Узбекистан|Uzbekistan",
+        "label": "Avtomatlashtirish ko‘zda tutilgan gidrologik postlar|Гидропосты, намеченные к автоматизации|Hydrological stations planned for automation",
+        "unit": "ta|шт.|units",
+        "methodology": "PQ-250 dasturi 1a-ilovasi. Budjetga qarab aniqlashtiriladigan prognoz.|Приложение 1а программы PQ-250. Прогноз уточняется с учётом бюджета.|Annex 1a to the PQ-250 programme. Forecast subject to budget revisions.",
+        "scope": "Ko‘p yillik reja|Многолетний план|Multi-year plan",
+        "period": "2025–2028-yillar|2025–2028 годы|2025–2028"
+      }
+    },
+    {
+      "entity": "metric",
+      "key": "pq250-xalqaro-reja",
+      "stage": "plan",
+      "source": "https://lex.uz/uz/docs/-7686130",
+      "fixed": {
+        "kind": "target",
+        "value": "300",
+        "yearFrom": "2025",
+        "yearTo": "2028",
+        "periodStart": "",
+        "periodEnd": "",
+        "classification": "plan",
+        "sourceUrl": "https://lex.uz/uz/docs/-7686130",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "region": "O‘zbekiston|Узбекистан|Uzbekistan",
+        "label": "Xalqaro moliya institutlari mablag‘larini o‘zlashtirish rejasi|План освоения средств международных финансовых институтов|Planned use of international financial institution funds",
+        "unit": "mln AQSh dollari|млн долларов США|million USD",
+        "methodology": "PQ-250 dasturidagi irrigatsiya tarmoqlari bo‘yicha maqsad. Amaldagi to‘lov emas.|Цель PQ-250 по ирригационным сетям. Не фактическая выплата.|PQ-250 irrigation network target. Not an actual disbursement.",
+        "scope": "Ko‘p yillik reja|Многолетний план|Multi-year plan",
+        "period": "2025–2028-yillar|2025–2028 годы|2025–2028"
+      }
+    },
+    {
+      "entity": "source",
+      "key": "https://president.uz/oz/lists/view/9133",
+      "stage": "unknown",
+      "source": "https://president.uz/oz/lists/view/9133",
+      "fixed": {
+        "type": "announcement",
+        "published": "2026-04-22",
+        "checkedAt": "2026-12-15",
+        "linkStatus": "ok"
+      },
+      "fields": {
+        "label": "Orol havzasida suv boshqaruvi bo‘yicha Ostona yig‘ilishi|Заседание в Астане по управлению водами бассейна Арала|Astana meeting on water management in the Aral Sea basin",
+        "name": "O‘zbekiston Respublikasi Prezidenti|Президент Республики Узбекистан|President of Uzbekistan"
+      }
+    },
+    {
+      "entity": "reform",
+      "key": "orol-9133",
+      "stage": "initiative",
+      "source": "https://president.uz/oz/lists/view/9133",
+      "fixed": {
+        "date": "2026-04-22",
+        "topics": "aral,cooperation,management",
+        "kind": "initiative",
+        "sourceUrl": "https://president.uz/oz/lists/view/9133",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "title": "Orol havzasida suv boshqaruvi bo‘yicha Ostona yig‘ilishi|Заседание в Астане по управлению водами бассейна Арала|Astana meeting on water management in the Aral Sea basin",
+        "region": "Orol dengizi havzasi|Бассейн Аральского моря|Aral Sea basin",
+        "summary": "Shavkat Mirziyoyev Orolni qutqarish xalqaro jamg‘armasi kengashida iqlim o‘zgarishi va suvga talab ortishini muhokama qildi.|На заседании совета Международного фонда спасения Арала Шавкат Мирзиёев обсудил изменение климата и рост спроса на воду.|At the International Fund for Saving the Aral Sea council meeting, Shavkat Mirziyoyev discussed climate change and growing water demand.",
+        "action": "Orol havzasidagi suvni kelishib boshqarish.|Согласованное управление водами бассейна Арала.|Coordinate water management across the Aral Sea basin.",
+        "issue": "Suv tanqisligi|Дефицит воды|Water scarcity",
+        "outcome": "Suv hajmidagi o‘zgarish tasdiqlanmagan.|Изменение объёма воды не подтверждено.|No change in water volume was confirmed."
+      }
+    },
+    {
+      "entity": "source",
+      "key": "https://president.uz/oz/lists/view/9833",
+      "stage": "unknown",
+      "source": "https://president.uz/oz/lists/view/9833",
+      "fixed": {
+        "type": "announcement",
+        "published": "2026-11-09",
+        "checkedAt": "2026-12-15",
+        "linkStatus": "ok"
+      },
+      "fields": {
+        "label": "Orol havzasida suv monitoringi takliflari|Предложения по мониторингу вод бассейна Арала|Proposals for water monitoring in the Aral Sea basin",
+        "name": "O‘zbekiston Respublikasi Prezidenti|Президент Республики Узбекистан|President of Uzbekistan"
+      }
+    },
+    {
+      "entity": "reform",
+      "key": "orol-9833",
+      "stage": "initiative",
+      "source": "https://president.uz/oz/lists/view/9833",
+      "fixed": {
+        "date": "2026-11-09",
+        "topics": "aral,cooperation,management",
+        "kind": "initiative",
+        "sourceUrl": "https://president.uz/oz/lists/view/9833",
+        "checkedAt": "2026-12-15"
+      },
+      "fields": {
+        "title": "Orol havzasida suv monitoringi takliflari|Предложения по мониторингу вод бассейна Арала|Proposals for water monitoring in the Aral Sea basin",
+        "region": "Orol dengizi havzasi|Бассейн Аральского моря|Aral Sea basin",
+        "summary": "Prezident O‘zbekistonning 2027–2029-yillardagi raisligi uchun suv hisobini avtomatlashtirish takliflarini ko‘rib chiqdi.|Президент рассмотрел предложения по автоматизации учёта воды в период председательства Узбекистана в 2027–2029 годах.|The President reviewed proposals to automate water accounting during Uzbekistan’s 2027–2029 chairmanship.",
+        "action": "Amudaryo va Sirdaryo havzalari uchun umumiy ma’lumotlar bazasini yaratish.|Создать общую базу данных по бассейнам Амударьи и Сырдарьи.|Create a shared database for the Amu Darya and Syr Darya basins.",
+        "issue": "Suv tanqisligi|Дефицит воды|Water scarcity",
+        "outcome": "Suv hajmidagi o‘zgarish tasdiqlanmagan.|Изменение объёма воды не подтверждено.|No change in water volume was confirmed."
+      }
+    }
+  ],
+  "reg": [
+    {
+      "id": "qoraqalpogiston",
+      "total": 211.3,
+      "years": [
+        39.8,
+        45.3,
+        61.6,
+        64.6
+      ]
+    },
+    {
+      "id": "andijon",
+      "total": 122.4,
+      "years": [
+        41.9,
+        19.2,
+        29.3,
+        32
+      ]
+    },
+    {
+      "id": "buxoro",
+      "total": 222.3,
+      "years": [
+        59.5,
+        49.4,
+        52.4,
+        61
+      ]
+    },
+    {
+      "id": "jizzax",
+      "total": 158,
+      "years": [
+        27.7,
+        50.3,
+        45.2,
+        34.8
+      ]
+    },
+    {
+      "id": "qashqadaryo",
+      "total": 203.3,
+      "years": [
+        36.8,
+        41.3,
+        55.2,
+        70
+      ]
+    },
+    {
+      "id": "navoiy",
+      "total": 263.3,
+      "years": [
+        62.5,
+        67.2,
+        75.2,
+        58.4
+      ]
+    },
+    {
+      "id": "namangan",
+      "total": 229.7,
+      "years": [
+        42.3,
+        56.5,
+        66.8,
+        64.1
+      ]
+    },
+    {
+      "id": "samarqand",
+      "total": 114.6,
+      "years": [
+        12.5,
+        26.4,
+        34.7,
+        41
+      ]
+    },
+    {
+      "id": "surxondaryo",
+      "total": 228.2,
+      "years": [
+        41.5,
+        44.3,
+        53.8,
+        88.6
+      ]
+    },
+    {
+      "id": "sirdaryo",
+      "total": 238.1,
+      "years": [
+        78.9,
+        43.1,
+        54.8,
+        61.2
+      ]
+    },
+    {
+      "id": "toshkent-viloyati",
+      "total": 179.5,
+      "years": [
+        22.3,
+        46.1,
+        50.8,
+        60.3
+      ]
+    },
+    {
+      "id": "fargona",
+      "total": 199.2,
+      "years": [
+        63.3,
+        43.4,
+        45.5,
+        47
+      ]
+    },
+    {
+      "id": "xorazm",
+      "total": 181.7,
+      "years": [
+        57.6,
+        41.7,
+        38.9,
+        43.5
+      ]
+    }
+  ],
+  "notes": {
+    "https://president.uz/oz/lists/view/426": "2017–2021-yillar dasturi. Imzo sanasi 20-aprel.",
+    "https://lex.uz/uz/docs/-3586971": "Alohida vazirlik. Farmon 08.07.2022 dan kuchini yo‘qotgan.",
+    "https://lex.uz/uz/docs/-4568384?ONDATE=26.10.2019+00": "Subsidiyalar. PQ-107 bo‘yicha 11-band va 2-ilova bekor qilingan.",
+    "https://lex.uz/uz/docs/-4892953?ONDATE=11.07.2020+00": "2020–2030-yillar konsepsiyasi, istiqbol ko‘rsatkichlari.",
+    "https://lex.uz/uz/docs/-5307918?ONDATE=25.02.2021+00": "2021–2023-yillar strategiyasi muddati yakunlangan.",
+    "https://president.uz/oz/lists/view/4373": "18-maydagi BMT qarori. Ovoz berish natijasi tasdiqlangan.",
+    "https://lex.uz/uz/docs/-5884584?ONDATE=02.03.2022+00": "2022-yil prognozlari va subsidiyalar.",
+    "https://president.uz/oz/lists/view/5750": "Qoraqalpog‘istonda avvalgi 260 mln dollarli loyiha va keyingi takliflar farqlanadi.",
+    "https://lex.uz/uz/docs/-6508429?ONDATE=21.06.2023+00": "Boshqaruv va yo‘l xaritasi. 6-ilova PF-6200 bilan bog‘liq.",
+    "https://lex.uz/uz/docs/-6913766?ONDATE=08.05.2024+00": "1-band. Yagona balans va suv kadastri.",
+    "https://www.president.uz/oz/lists/view/7452": "Transchegaraviy suvdan foydalanish bo‘yicha kelishuv.",
+    "https://lex.uz/uz/docs/-7655336": "Suv kodeksi. 5-modda, kuchga kirishi 31.10.2025.",
+    "https://lex.uz/uz/docs/-7686130": "Dastur 2-ilovasi. 2 551,5 km reja. Hududiy jamida 0,1 km tafovut bor.",
+    "https://president.uz/oz/lists/view/8901": "2,6 mln gektar va 60 foiz — holat sanasidagi jami.",
+    "https://lex.uz/uz/docs/-8036872": "2026–2028-yil maqsadlari.",
+    "https://gov.uz/oz/suvchi/news/view/236619": "PF-22 ijrosi. 654,2 ming gektar lazerli tekislashni ham qamraydi.",
+    "https://api-portal.gov.uz/uploads/25/2026/02/28/70c6fde2-bf4e-1b1a-81fc-07967e3068bb_media_.pdf#page=1": "2025-yil yakuni, 1-bet. 10 mlrd m³. Prezident topshirig‘iga aniq havola kerak.",
+    "https://gov.uz/oz/suvchi/news/view/110158": "Vazir axboroti 12.12.2025.",
+    "https://gov.uz/oz/suvchi/news/view/245445": "1-noyabr boshlanish, 10-noyabr e’lon. 1 477 km reja. Prezident bilan bog‘lanishni tekshiring.",
+    "https://gov.uz/oz/suvchi/news/view/245786": "10-noyabr materialida tadbirlar kesimi.",
+    "https://gov.uz/oz/suvchi/news/view/249915": "10 mlrd 690 mln m³, yanvar–oktabr. Prezident bilan bog‘lanishni tekshiring.",
+    "https://lex.uz/acts/-5017983?ONDATE=26.09.2020+00": "1-band. 2020-yil 1-oktabrdan ulanish tartibi.",
+    "https://lex.uz/docs/-3099705?ONDATE=30.01.2017+00": "2017–2021-yillar Orolbo‘yi dasturi.",
+    "https://lex.uz/docs/-4087011?ONDATE=30.11.2018+00": "2019-yil manzilli dastur. PQ-343 bilan qisman o‘zgargan.",
+    "https://lex.uz/uz/docs/-4611198?ONDATE=27.11.2019+00": "Suv ta’minoti korxonalarini qayta tashkil etish.",
+    "https://lex.uz/uz/docs/-6734972?ONDATE=08.01.2024+00": "Tuman xizmatlari va 2025-yildan limitlar.",
+    "https://president.uz/oz/lists/view/2": "7-dekabr ma’ruzasi. Ichimlik suviga jalb etilgan 100 mln AQSh dollari.",
+    "https://www.lex.uz/acts/-5360449?ONDATE=07.04.2021+00": "21.06.2023 dan kuchini yo‘qotgan.",
+    "https://www.lex.uz/acts/-7775508?ONDATE=15.10.2025+00": "50 mlrd so‘m 2026-yil budjetiga topshiriq, faktik xarajat emas.",
+    "https://www.lex.uz/acts/3356821?ONDATE=26.09.2017+00": "Daryo o‘zanlari va qirg‘oqlarni muhofaza qilish.",
+    "https://www.lex.uz/docs/-6648585?ONDATE=31.10.2023+00": "2024–2026-yillarga hududiy dastur.",
+    "https://www.lex.uz/mact/-6126864?ONDATE=24.10.2022+00": "Ichimlik suvi va oqova suv xizmatlari. 24.10.2022 dagi tahrir."
+  }
+}

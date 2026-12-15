@@ -6,7 +6,8 @@ import { portrait } from "@/data/sources";
 import { useWaterText } from "./use-water-text";
 import { type Catalog, type PresidentProfile } from "@/types/president-water";
 import type { Section } from "@/lib/sections";
-import { useTranslations } from "next-intl";
+import {atlasText} from "@/lib/atlas-text"
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useWaterApi } from "./use-water-api";
 import { WaterDocuments, WaterMetrics, WaterSources } from "./water-collections";
@@ -76,6 +77,7 @@ export function PresidentWater({ section }: { section: Section }) {
 
 export function PresidentWaterContent({ overview, catalog, section }: { section: Section; overview: PresidentProfile; catalog: Catalog }) {
   const { t, formatDate } = useWaterText();
+  const locale=useLocale();
   const labels = useTranslations();
 
   const { biography, coverage } = overview;
@@ -98,7 +100,7 @@ export function PresidentWaterContent({ overview, catalog, section }: { section:
           <p className={styles.intro}>
             {biography.intro}
           </p>
-          <a href={biography.source.url} className={styles.textLink}>
+          {biography.water&&<p>{biography.water}</p>}<a href={biography.source.url} className={styles.textLink}>
             {biography.source.name} <ExternalLink size={14} aria-hidden="true" />
           </a>
         </div>
@@ -136,11 +138,7 @@ export function PresidentWaterContent({ overview, catalog, section }: { section:
             </ol></>}
             {section !== "career" && <><h3 id="prezidentlik">{t("presidency")}</h3>
             <ol className={styles.bioHistory}>
-              {[...biography.presidency,
-                ...[["2021-10-24","4742"],["2023-07-09","6274"]]
-                  .filter(([date])=>!biography.presidency.some(item=>item.date===date))
-                  .map(([date,id])=>({date,text:t("election"),source:{url:"https://president.uz/oz/lists/view/"+id}}))
-              ].sort((a,b)=>a.date.localeCompare(b.date)).map((item) => (
+              {[...biography.presidency].sort((a,b)=>a.date.localeCompare(b.date)).map((item) => (
                 <li key={item.date}>
                   <strong>
                     <time dateTime={item.date}>{formatDate(item.date)}</time>
@@ -180,6 +178,7 @@ export function PresidentWaterContent({ overview, catalog, section }: { section:
             <h2 className="sr-only" id="metrics-heading">{t("figures")}</h2>
             <p className={styles.intro}>{t("figuresIntro")}</p>
           </div>
+          <Link href="/analytics">{atlasText(locale).overview} →</Link>
           <WaterMetrics catalog={catalog} />
         </div>
       </section>}

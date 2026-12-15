@@ -14,7 +14,7 @@ export function PortraitImage({ alt, src }: { alt: string; src: string }) {
       alt={alt}
       fill
       preload
-      unoptimized={src.startsWith("https://")}
+      unoptimized
       sizes="(max-width: 760px) 92vw, (max-width: 1200px) 41vw, 440px"
       onError={() => setFailed(true)}
     />

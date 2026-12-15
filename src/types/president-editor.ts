@@ -15,6 +15,11 @@ const checked: Field = { key: "checkedAt", label: "Tekshirilgan sana", input: "d
 const source: Field = { key: "sourceUrl", label: "Manba URLi", input: "url" };
 export const editorFields: Record<EditorEntity, Field[]> = {
   reform: [
+    {key:"body",label:"Batafsil ma’lumot",input:"area",optional:true},
+    {key:"work",label:"Amalga oshirilgan ish",input:"area",optional:true},
+    {key:"plan",label:"Kelajakdagi reja",input:"area",optional:true},
+    {key:"cover",label:"Muqova",optional:true},
+    {key:"attachments",label:"Rasmlar va PDF",optional:true},
     { key: "title", label: "Sarlavha" }, { key: "date", label: "Voqea sanasi", input: "date" },
     { key: "kind", label: "Mazmun turi", options: Object.entries(kinds) }, { key: "region", label: "Hudud" },
     { key: "topics", label: "Yo‘nalishlar", input: "topics", options: Object.entries(topics) },
@@ -42,6 +47,7 @@ export const editorFields: Record<EditorEntity, Field[]> = {
     { key: "methodology", label: "Metodologiya", input: "area" },
   ],
   source: [
+    {key:"linkStatus",label:"Havola holati",options:[["ok","Tekshirildi"],["broken","Ishlamaydi"]],optional:true},
     { key: "label", label: "Manba sarlavhasi" }, { key: "name", label: "Tashkilot" },
     { key: "type", label: "Manba turi", options: Object.entries(sourceTypes) },
     { key: "published", label: "E’lon sanasi", input: "date" }, checked,

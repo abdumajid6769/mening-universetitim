@@ -1,3 +1,4 @@
+import {domainAllowed,logChange} from "./cms"
 import type { DatabaseSync, SQLOutputValue } from "node:sqlite";
 import { editorFields, type EditorEntity, type EditorRecord, type EditorState, type ReformChoice, type SourceDependencies } from "@/types/president-editor";
 import { topics } from "@/types/president-water";
@@ -15,7 +16,7 @@ const locations = {
 } as const;
 type Row = Record<string, SQLOutputValue>;
 type Data = Record<string, string>;
-type Action = "save" | "verify" | "publish" | "archive";
+type Action = "unpublish" | "restore" | "save" | "verify" | "publish" | "archive";
 
 export class EditorError extends Error {
   constructor(message: string, readonly status = 400) { super(message); }
@@ -151,7 +152,7 @@ function calendar(value: string, label: string) {
 
 function activeSource(db: DatabaseSync, url: string, cutoff: string, acceptUndated: boolean) {
   const source = getLive(db, "source", officialUrl(url));
-  if (!source || source.archived || !source.checked_at || (source.published ? string(source.published) > cutoff : !acceptUndated)) {
+  if (!domainAllowed(db,url)||!source || source.archived || !source.checked_at || (source.published ? string(source.published) > cutoff : !acceptUndated)) {
     throw new EditorError("Davrga mos, tekshirilgan va nashrdagi manbani tanlang.");
   }
   return string(source.url);
@@ -241,6 +242,14 @@ function validate(db: DatabaseSync, entity: EditorEntity, key: string, data: Dat
     if (!value && !field.optional && !(entity === "source" && field.key === "published" && previous?.published === null)) throw new EditorError(`${field.label} maydonini to‘ldiring.`);
     if (value && field.options && field.input !== "topics" && !field.options.some(([option]) => option === value)) throw new EditorError(`${field.label} noto‘g‘ri.`);
   }
+  if(entity==="source" && (!domainAllowed(db,key)||data.linkStatus==="broken"||(!previous&&data.linkStatus!=="ok")))throw new EditorError("Ishonchli domen va havola holatini tekshiring.");
+  if(entity==="document" && !domainAllowed(db,data.currentUrl))throw new EditorError("Hujjat domeni tasdiqlanmagan.");
+  if(entity==="reform"){
+    for(const id of [data.cover,...split(data.attachments)].filter(Boolean)){
+      const file=db.prepare("SELECT mime FROM president_media WHERE id=?").get(id)
+      if(!file || (id===data.cover && file.mime!=="image/webp"))throw new EditorError("Media faylini tekshiring.")
+    }
+  }
   const checked = calendar(data.checkedAt, "Tekshirish sanasi");
   if (checked > today) throw new EditorError("Tekshirish sanasi kelajakda bo‘lishi mumkin emas.");
   if (entity === "source" && data.published && (calendar(data.published, "E’lon sanasi") > cutoff || data.published > checked)) {
@@ -275,6 +284,7 @@ function validate(db: DatabaseSync, entity: EditorEntity, key: string, data: Dat
     if (string(reform.date) > checked) throw new EditorError("Hujjatning tekshirish sanasi voqeadan oldin bo‘lishi mumkin emas.");
     const canonical = officialUrl(data.currentUrl);
     if (getLive(db, "source", canonical)?.archived) throw new EditorError("Hujjatga bog‘langan manba arxivda.");
+    if(db.prepare("SELECT 1 FROM president_config WHERE name='supplement' AND lower(json_extract(live,'$.number'))=lower(?)").get(data.number))throw new EditorError("Qo‘shimcha hujjat raqami mavjud.",409)
     const numbers = db.prepare("SELECT json_extract(content,'$.number') AS number FROM president_documents WHERE reform_id <> ?").all(key);
     if (numbers.some((row) => normalize(string(row.number)) === normalize(data.number))) throw new EditorError("Bu hujjat raqami bazada mavjud.", 409);
   }
@@ -310,7 +320,13 @@ function publish(db: DatabaseSync, entity: EditorEntity, key: string, data: Data
         ON CONFLICT(id) DO UPDATE SET date=excluded.date,region=excluded.region,source_url=excluded.source_url,content=excluded.content,checked_at=excluded.checked_at,archived=0`)
         .run(key, data.date, data.region, officialUrl(data.sourceUrl), JSON.stringify({ title: data.title, kind: data.kind, summary: data.summary,
           referenceNumber: data.referenceNumber || undefined, topics: split(data.topics), tags: split(data.tags),
-          details: { issue: data.issue, action: data.action, outcome: data.outcome } }), data.checkedAt);
+          publishedFiles:data.cover||data.attachments?[...new Set([data.cover,...split(data.attachments)].filter(Boolean))].map(id=>{
+            const row=db.prepare("SELECT metadata,mime FROM president_media WHERE id=?").get(id)!
+            const {title,uz,ru,en}=JSON.parse(String(row.metadata))
+            return {id,title,uz,ru,en,mime:row.mime}
+          }):undefined,
+          cover:data.cover||undefined,attachments:split(data.attachments).join(",")||undefined,
+          details: {body:data.body||undefined,work:data.work||undefined,plan:data.plan||undefined, issue: data.issue, action: data.action, outcome: data.outcome } }), data.checkedAt);
       db.prepare("DELETE FROM president_reform_sources WHERE reform_id = ?").run(key);
       for (const url of additionalUrls(data.additionalSourceUrls)) {
         db.prepare("INSERT INTO president_reform_sources (reform_id, source_url) VALUES (?, ?)").run(key, url);
@@ -338,7 +354,7 @@ function archivePublished(db: DatabaseSync, entity: EditorEntity, key: string) {
   db.prepare(`UPDATE ${table} SET archived=1 WHERE ${identifier}=?`).run(key);
 }
 
-export function changeEditorRecord(entity: EditorEntity, key: string, action: Action, revision: number, actor: string, input?: unknown, create = false) {
+export function changeEditorRecord(entity: EditorEntity, key: string, action: Action, revision: number, actor: string, input?: unknown, create = false, reason = "") {
   return accessPresidentDatabase((db) => {
     db.exec("BEGIN IMMEDIATE");
     const old = resolveRecord(db, entity, key);
@@ -357,6 +373,11 @@ export function changeEditorRecord(entity: EditorEntity, key: string, action: Ac
         return [key, value.trim()];
       }));
       validateDraft(db, entity, key, data);
+    } else if(action==="restore"){
+      if(old?.state!=="archived")throw new EditorError("Yozuv arxivda emas.")
+    } else if(action==="unpublish"){
+      if(!old?.live)throw new EditorError("Yozuv nashrda emas.")
+      archivePublished(db,entity,key)
     } else if (action === "archive") {
       if (!old?.archivable) throw new EditorError("Yozuv allaqachon arxivda yoki arxivlashga yaroqsiz.", 409);
       if (getLive(db, entity, key)?.archived === 0) archivePublished(db, entity, key);
@@ -371,8 +392,9 @@ export function changeEditorRecord(entity: EditorEntity, key: string, action: Ac
     db.prepare(`INSERT INTO president_editor_drafts VALUES (?,?,?,?,?,?,?)
       ON CONFLICT(entity,record_key) DO UPDATE SET content=excluded.content,state=excluded.state,revision=excluded.revision,changed_at=excluded.changed_at,changed_by=excluded.changed_by`)
       .run(entity, key, JSON.stringify(data), state, revision + 1, now, actor);
-    if (action === "publish" || (action === "archive" && old?.live)) db.prepare("UPDATE president_profile SET coverage=json_set(coverage,'$.updated',?) WHERE id=1").run(today);
+    if (action === "publish" || (["archive","unpublish"].includes(action) && old?.live)) db.prepare("UPDATE president_profile SET coverage=json_set(coverage,'$.updated',?) WHERE id=1").run(today);
     const result = resolveRecord(db, entity, key)!;
+    logChange(db,entity,key,actor,action+" · "+reason,old,result)
     db.exec("COMMIT");
     return result;
   }, true);

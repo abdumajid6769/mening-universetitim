@@ -1,9 +1,10 @@
 "use client";
 
-import { cabinet } from "@/data/government-document";
+
 import { ChevronDown, ExternalLink, Link2, Search } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 import { type Catalog, type Reform, type ReformPage, type ReformSummary } from "@/types/president-water";
+import Image from "next/image";
 import { useMessages } from "next-intl";
 import { useWaterText } from "./use-water-text";
 import { useWaterFilters } from "./use-water-filters";
@@ -16,11 +17,15 @@ export function EventDetails({ event }: { event: Reform }) {
   const metric = event.metric;
   return (
     <>
+      {event.files?.map(({id,alt,title,mime},i)=>id===event.cover||mime==="image/webp"?<Image key={id} unoptimized src={"/api/president-water/media/"+id} width={960} height={540} style={{width:"100%",height:"auto"}} alt={alt}/>:<a key={i} className={styles.textLink} href={"/api/president-water/media/"+id}>{alt||title}</a>)}
+      {event.details.body&&<p>{event.details.body}</p>}
       <dl>
         <dt>{t("issue")}</dt>
         <dd>{event.details.issue}</dd>
         <dt>{t("action")}</dt>
         <dd>{event.details.action}</dd>
+        {event.details.work&&<><dt>{t("completedWork")}</dt><dd>{event.details.work}</dd></>}
+        {event.details.plan&&<><dt>{t("futurePlan")}</dt><dd>{event.details.plan}</dd></>}
         <dt>{t("outcome")}</dt>
         <dd>{event.details.outcome}</dd>
       </dl>
@@ -66,7 +71,7 @@ export function EventDetails({ event }: { event: Reform }) {
           </a>
         </p>
       )}
-      {event.id === cabinet.reform && <p><a className={styles.textLink} href={cabinet.url}>{cabinet.number} · {t("cabinetTitle")}</a></p>}
+      {event.supplement && <p><a className={styles.textLink} href={event.supplement.url}>{event.supplement.number} · {event.supplement.title}</a></p>}
       {!!event.additionalSources?.length && (
         <ul aria-label={t("moreSources")}>
           {event.additionalSources.map((source) => (
