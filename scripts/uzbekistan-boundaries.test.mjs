@@ -7,7 +7,7 @@ import { polygons, renderSvg, resource, ringArea } from "./build-uzbekistan-boun
 const read = (name) => readFileSync(new URL(name, resource), "utf8");
 const regions = JSON.parse(read("regions.json"));
 const geoJson = JSON.parse(read("boundaries.geojson"));
-const svg = read("boundaries.svg");
+const svg = read("boundaries.svg").replaceAll("\r\n", "\n");
 const codes = ["1703", "1706", "1708", "1710", "1712", "1714", "1718", "1722", "1724", "1726", "1727", "1730", "1733", "1735"];
 const rings = geoJson.features.flatMap(({ properties: { mhobt }, geometry }) =>
   polygons(geometry).flatMap((polygon) => polygon.map((ring, index) => ({ mhobt, ring, hole: index > 0 }))));

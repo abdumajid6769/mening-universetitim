@@ -2,18 +2,11 @@ import { cmsDefaults } from "./cms-seed.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync, linkSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import {validStrategy} from "../src/lib/strategy-model.ts";
 import { backup, DatabaseSync } from "node:sqlite";
 import { presidentDatabasePath } from "../src/lib/president-water-db.ts";
 
-const migrations = [
-  "001-initial",
-  "002-editorial",
-  "003-editor-integrity",
-  "004-reform-sources",
-  "005-translations",
-  "006-cms",
-  "007-quality","008-atlas",
-];
+import { migrations, validVersions } from "./president-migrations.mjs";
 // Fixed order respects foreign keys. Never derive identifiers from an import file.
 const tables = {
   sources: "url name label published verification type checked_at archived",
@@ -26,7 +19,10 @@ const tables = {
   editor_drafts: "entity record_key content state revision changed_at",
 };
 const legacy = "president-water/v1";
-const format = "president-water/v5";
+const prior = "president-water/v5";
+const v6="president-water/v6";
+const format="president-water/v7";
+const monitoring={watch:"id config",updates:"id source url number digest state revision draft live",watch_log:"id at actor source action item detail"};
 tables.translations = "entity record_key locale source_hash content state revision live_hash live_content";
 const cms = {
   history: "id entity record_key actor created reason previous next",
@@ -34,7 +30,7 @@ const cms = {
   config: "name draft live state revision",
 };
 const quality = { quality: "id content revision updated", link_checks: "url status checked" };
-Object.assign(tables,cms,quality,{atlas:"id draft live state revision"});
+Object.assign(tables,cms,quality,{atlas:"id draft live state revision",strategies:"id draft live state revision"},monitoring);
 const hash = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 function check(ok, reason) {
   if (!ok) throw new Error(reason);
@@ -46,12 +42,12 @@ function inspect(db) {
   check(!db.prepare("PRAGMA foreign_key_check").get(), "Tashqi kalit xatosi");
   const versions = db.prepare("SELECT version FROM president_migrations ORDER BY version").all();
   check(
-    ["1,2,3,4", "1,2,3,4,5", "1,2,3,4,5,6", "1,2,3,4,5,6,7","1,2,3,4,5,6,7,8"].includes(versions.map((row) => row.version).join()),
+    versions.length >= 4 && validVersions(versions),
     "Sxema versiyasi mos emas",
   );
   const data = {};
   for (const [name, fields] of Object.entries(tables)) {
-    if ((name==="atlas"&&versions.length<8)||(name in cms && versions.length < 6) || (name in quality && versions.length < 7)) {
+    if ((name in monitoring && versions.length<11)||(name==="strategies"&&versions.length<9)||(name==="atlas"&&versions.length<8)||(name in cms && versions.length < 6) || (name in quality && versions.length < 7)) {
       data[name] = [];
       continue;
     }
@@ -132,6 +128,13 @@ function validate(data) {
       check(row && Object.keys(row).join(" ") === fields, "Yozuv tarkibi mos emas: " + name);
     }
   }
+  for(const item of data.strategies){
+    for(const key of ["draft","live"]){
+      if(key==="live"&&item.live===null)continue;
+      const record=JSON.parse(item[key]);
+      check(record.id===item.id&&validStrategy(record,key==="live"),"Strategiya yoki manba tekshiruvdan o‘tmadi");
+    }
+  }
   check(data.config.map((c) => c.name).join() === "profile,settings,supplement", "CMS sozlamalari yetishmaydi");
   for (const item of data.media) {
     const bytes = Buffer.from(item.payload, "base64");
@@ -163,6 +166,7 @@ function restore(path, data) {
       db.exec(readFileSync(new URL("../database/president-water/" + file + ".sql", import.meta.url), "utf8"));
       db.prepare("INSERT INTO president_migrations VALUES (?)").run(index + 1);
     });
+    db.exec(readFileSync(new URL("../database/president-water/indexes.sql", import.meta.url), "utf8"));
     for (const [name, fields] of Object.entries(tables)) {
       const columns = fields.split(" ");
       const drafts = name === "editor_drafts";
@@ -210,18 +214,20 @@ async function run([command, first, second, ...extra]) {
   check(command === "import" && first && second, "import <export.json> <new.sqlite> yoki verify <restored.sqlite>");
   const bundle = JSON.parse(readFileSync(first, "utf8"));
   check(
-    [format, legacy, "president-water/v2", "president-water/v3","president-water/v4"].includes(bundle.format) &&
+    [format, v6, prior, legacy, "president-water/v2", "president-water/v3","president-water/v4"].includes(bundle.format) &&
       bundle.sha256 === hash(bundle.data),
     "Eksport formati yoki SHA-256 mos emas",
   );
   const data = bundle.data;
   if (bundle.format === legacy && !Object.hasOwn(data, "translations")) data.translations = [];
-  if (![format, "president-water/v3","president-water/v4"].includes(bundle.format)) {
+  if (![format, v6, prior, "president-water/v3","president-water/v4"].includes(bundle.format)) {
     for (const k in cms) data[k] = [];
     data.config = cmsDefaults(data.profile[0]);
   }
-  if (![format,"president-water/v4"].includes(bundle.format)) for (const k in quality) data[k] = [];
-  if(bundle.format!==format)data.atlas=[];
+  if (![format,v6,prior,"president-water/v4"].includes(bundle.format)) for (const k in quality) data[k] = [];
+  if(![format,v6,prior].includes(bundle.format))data.atlas=[];
+  if(![format,v6].includes(bundle.format))data.strategies=[];
+  if(bundle.format!==format)for(const name of Object.keys(monitoring))data[name]=[];
   validate(data);
   check(/\.sqlite$/i.test(second), "Yangi .sqlite faylini ko‘rsating");
   if (existsSync(second)) {

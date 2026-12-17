@@ -1,5 +1,10 @@
 "use client";
 
+import {words} from "@/lib/strategy-text"
+import {useLocale} from "next-intl"
+import {MonitorEditor} from "./monitor-editor"
+import {watchText} from "@/lib/monitor-text"
+import {StrategyEditor} from "./strategy-editor"
 import {AtlasEditor} from "./atlas-editor"
 import { QualityPanel } from "./quality-panel";
 import { CmsPanel, menu, Preview, type Board } from "./cms-panel";
@@ -43,6 +48,7 @@ async function send<T>(body: object, login = false): Promise<T> {
   } catch {
     throw new Error("Server bilan aloqa uzildi. Qayta urinib ko‘ring.");
   }
+  if(!login && result.status===401)window.dispatchEvent(new Event("editor-expired"))
   const response = await result.json().catch(() => ({}));
   if (!result.ok) throw Object.assign(new Error(response.error), { status: result.status });
   return response as T;
@@ -728,11 +734,13 @@ function Workspace({
   const [state, setState] = useState("");
   const [year, setYear] = useState("");
   const [busy, setBusy] = useState(false);
+  const monitorName=watchText(useLocale()).monitor
+  const strategyName=words(useLocale())("name")
   const [tab, show] = useState("home");
   const [sort, order] = useState("title");
   const translations = tab === "translations";
   const panel = !translations && !Object.hasOwn(editorEntities, tab);
-  const board = useWaterApi<Board>(panel && tab !== "atlas" && tab !== "quality" ? endpoint + "?lookup=dashboard&tab=" + tab : null);
+  const board = useWaterApi<Board>(panel && tab !== "monitor" && tab !== "strategies" && tab !== "atlas" && tab !== "quality" ? endpoint + "?lookup=dashboard&tab=" + tab : null);
   function navigate(name: string, key = "") {
     if (busy || !confirmLeave(dirty)) return;
     list.retry();
@@ -775,6 +783,8 @@ function Workspace({
   return (
     <div className={styles.shell}>
       <nav className={styles.side}>
+        <button type="button" disabled={busy} aria-pressed={tab==="monitor"} onClick={()=>navigate("monitor")}>{monitorName}</button>
+        <button type="button" disabled={busy} aria-pressed={tab==="strategies"} onClick={()=>navigate("strategies")}>{strategyName}</button>
         {Object.entries(menu).map(([k, title]) => (
           <button type="button" disabled={busy} aria-pressed={tab === k} key={k} onClick={() => navigate(k)}>
             {labelFor(title)}
@@ -807,7 +817,7 @@ function Workspace({
             {logoutError}
           </p>
         )}
-        {tab==="atlas"?<AtlasEditor send={send} changed={setDirty}/>:tab === "quality" ? (
+        {tab==="monitor"?<MonitorEditor send={send} changed={setDirty}/>:tab==="strategies"?<StrategyEditor send={send} changed={setDirty}/>:tab==="atlas"?<AtlasEditor send={send} changed={setDirty}/>:tab === "quality" ? (
           <QualityPanel send={send} changed={setDirty} />
         ) : panel ? (
           board.state === "success" ? (
@@ -975,6 +985,7 @@ export function WaterEditor({
 }) {
   const { editor, language, confirmLeave } = useEditorLabels();
   const router = useRouter();
+  useEffect(()=>{const refresh=()=>router.refresh();window.addEventListener("editor-expired",refresh);return ()=>window.removeEventListener("editor-expired",refresh)},[router])
   const [dirty, setDirty] = useState(false);
   useEffect(() => {
     if (!dirty) return;

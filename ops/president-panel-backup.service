@@ -1,0 +1,15 @@
+[Unit]
+Description=Encrypted portal database snapshot
+[Service]
+Type=oneshot
+User=president-panel
+WorkingDirectory=/srv/president-panel/current
+LoadCredential=snapshot:/etc/president-panel/snapshot.key
+Environment=PRESIDENT_DB_PATH=/var/lib/president-panel/panel.sqlite
+Environment=PANEL_BACKUPS=/var/backups/president-panel
+ExecStart=/usr/bin/node ops/snapshot.mjs save
+UMask=0077
+ProtectSystem=strict
+ReadWritePaths=/var/backups/president-panel /var/lib/president-panel
+PrivateNetwork=true
+NoNewPrivileges=true

@@ -5,7 +5,7 @@ export const slug = (id: string) => (id === "samarqand" ? "samarkand" : id);
 export function areaBySlug(key: string) {
   return regions.find((r) => r.id === key || slug(r.id) === key);
 }
-export const layers = ["count", "saving", "lining", "irrigation", "pumps", "investment", "projects"] as const;
+export const layers = ["count", "drinking", "drainage", "saving", "lining", "irrigation", "pumps", "investment", "projects"] as const;
 export const stages = ["initiative", "plan", "ongoing", "completed", "result", "unknown"];
 export const objects = ["reservoir", "canal", "station", "project", "technology"];
 export type AtlasFields = Record<string, string>;
@@ -15,6 +15,8 @@ export const defaults: AtlasFields = {
   layer: "projects",
   stage: "unknown",
   source: "",
+  citation: "",
+  issued: "",
   date: "",
   object: "",
   lat: "",
@@ -58,6 +60,7 @@ export type Entry = {
   period: string;
   source: string;
   checked: string;
+  issued?: string;
   series: string;
   object: string;
   point?: number[];

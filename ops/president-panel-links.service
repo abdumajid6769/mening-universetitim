@@ -1,0 +1,18 @@
+[Unit]
+Description=Check registered official source availability
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=president-panel
+Group=president-panel
+WorkingDirectory=/srv/president-panel/current
+Environment=PRESIDENT_DB_PATH=/var/lib/president-panel/panel.sqlite
+ExecStart=/usr/bin/node ops/links.mjs
+TimeoutStartSec=15min
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal

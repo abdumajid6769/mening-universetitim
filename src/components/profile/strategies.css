@@ -1,0 +1,239 @@
+.strategy-wrap {
+  padding-block: 2.4rem 5rem;
+}
+.strategy,
+.strategy-wrap {
+  overflow-wrap: anywhere;
+  color: var(--deep);
+}
+.strategy header {
+  padding: clamp(1.5rem, 4vw, 4rem);
+  background: var(--deep);
+  color: white;
+  border-bottom: 4px solid #66dccb;
+  border-radius: 1rem;
+  margin-block: 1.5rem;
+}
+.strategy header span,
+.strategy-grid article > span {
+  letter-spacing: 0.09em;
+  font-size: 0.83rem;
+  font-weight: 750;
+  color: #85e4d9;
+}
+.strategy h1,
+.strategy h2,
+.strategy h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.strategy header h1 {
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  margin-block: 0.8rem;
+  color: white;
+}
+.strategy header p {
+  font-size: 1.12rem;
+  max-width: 54rem;
+  margin-block: 1rem;
+}
+.strategy h2 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  margin: 2rem 0 1rem;
+}
+.strategy h3 {
+  font-size: 1.58rem;
+  margin-block: 0.6rem;
+}
+.strategy-grid,
+.goal-charts,
+.strategy dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+.strategy-grid article,
+.goal-charts figure,
+.strategy dl div,
+.strategy form,
+.strategy-edit fieldset,
+.law-note {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  padding: 1.3rem;
+}
+.strategy-grid article {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 7rem;
+  border-top: 3px solid var(--sea);
+}
+.strategy-grid article > span,
+.strategy a,
+.strategy-wrap nav a {
+  color: var(--sea);
+}
+.strategy-wrap nav a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.strategy a:hover,
+.strategy-wrap nav a:hover {
+  text-decoration: underline;
+}
+.strategy-grid p {
+  padding-bottom: 1rem;
+}
+.strategy-grid footer {
+  margin-top: auto;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.8rem;
+  font-size: 0.88rem;
+}
+.strategy form,
+.strategy-links,
+.strategy-actions {
+  display: flex;
+  align-items: end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.strategy form label,
+.strategy-edit label {
+  flex: 1 1 12rem;
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.strategy input,
+.strategy select,
+.strategy-edit :is(input:not([type="checkbox"]), textarea, select) {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #72868a;
+  border-radius: 0.5rem;
+  background: white;
+  color: var(--deep);
+  padding: 0.55rem;
+}
+.strategy button,
+.strategy-links a,
+.strategy-edit button,
+.strategy form > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 0.5rem;
+  background: #e2f2ef;
+  color: #075856;
+  font-weight: 650;
+  padding: 0.6rem 0.9rem;
+}
+.strategy button,
+.strategy-edit button {
+  background: var(--sea);
+  color: white;
+  cursor: pointer;
+}
+.strategy-edit button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.strategy dt {
+  font-size: 0.87rem;
+}
+.strategy dd,
+.goal-charts figcaption {
+  font-weight: 700;
+}
+.goal-table {
+  overflow: auto;
+  background: white;
+  border-radius: 0.6rem;
+}
+.goal-table table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.goal-table :is(td, th) {
+  text-align: left;
+  padding: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+  min-width: 7rem;
+}
+.goal-table thead th {
+  overflow-wrap: normal;
+  min-width: 8.5rem;
+}
+.goal-table thead {
+  background: var(--deep);
+  color: white;
+}
+.goal-table a {
+  text-decoration: underline;
+}
+.goal-charts figure > div {
+  margin-top: 0.8rem;
+}
+.goal-charts figure > div > div {
+  background: #e6edee;
+}
+.goal-charts i {
+  display: block;
+  height: 0.65rem;
+  background: #677e8f;
+}
+.goal-charts .target {
+  background: var(--sea);
+}
+.goal-charts .actual {
+  background: #996121;
+}
+.strategy-edit {
+  padding: 1rem;
+  min-width: 0;
+}
+.strategy-edit fieldset {
+  min-width: 0;
+  margin-block: 1rem;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+.strategy-edit legend {
+  font-weight: bold;
+}
+.strategy-edit textarea {
+  min-height: 7rem;
+}
+.strategy-edit label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+}
+.strategy-edit input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.strategy-edit :is(button, select) {
+  max-width: 100%;
+}
+.strategy-edit :is(p, summary) {
+  margin-block: 0.8rem;
+}
+.strategy-edit details {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 40rem) {
+  .strategy form label {
+    flex-basis: 100%;
+  }
+  .strategy-edit {
+    padding: 0.25rem;
+  }
+}

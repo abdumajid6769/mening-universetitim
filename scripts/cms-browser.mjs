@@ -1,9 +1,10 @@
 import { PDFDocument } from "pdf-lib";
 import { chromium } from "playwright-core";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { randomBytes, scryptSync } from "node:crypto";
 import { DatabaseSync, backup } from "node:sqlite";
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, unlinkSync } from "node:fs";
+import { isAbsolute, resolve } from "node:path";
 import assert from "node:assert/strict";
 import sharp from "sharp";
 const base = "http://127.0.0.1:3495",
@@ -12,18 +13,28 @@ const base = "http://127.0.0.1:3495",
 const password = randomBytes(18).toString("hex"),
   salt = randomBytes(16).toString("hex");
 const hash = scryptSync(password, salt, 64, { N: 32768, r: 8, p: 3, maxmem: 67108864 }).toString("hex");
-const path = ".data/cms-browser-" + Date.now() + ".sqlite";
-const source = new DatabaseSync(process.env.PRESIDENT_DB_PATH || ".data/president-water.sqlite", { readOnly: true });
+const sourcePath = process.env.PRESIDENT_DB_PATH;
+assert(sourcePath && isAbsolute(sourcePath), "PRESIDENT_DB_PATH must be an absolute path");
+assert(existsSync(sourcePath), `CMS test database does not exist: ${sourcePath}`);
+const path = resolve(".data", "cms-browser-" + Date.now() + ".sqlite");
+const source = new DatabaseSync(resolve(sourcePath), { readOnly: true });
 try {
   await backup(source, path);
 } finally {
   source.close();
 }
+const migration = spawnSync(process.execPath, ["scripts/init-president-db.mjs"], {
+  cwd: process.cwd(),
+  env: { ...process.env, PRESIDENT_DB_PATH: path },
+  encoding: "utf8",
+  windowsHide: true,
+});
+assert.equal(migration.status, 0, migration.stderr || migration.stdout);
 const testDb = new DatabaseSync(path);
 const start = Number(testDb.prepare("SELECT coalesce(max(id),0) n FROM president_history").get().n);
 testDb.exec("DELETE FROM president_editor_sessions; DELETE FROM president_editor_attempts");
 testDb.close();
-mkdirSync("audit-6", { recursive: true });
+mkdirSync(".data/audit-6", { recursive: true });
 const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", "3495"], {
   stdio: "inherit",
   windowsHide: true,
@@ -51,7 +62,7 @@ try {
     field = (name) => p.locator("form").getByLabel(name).first();
   const shot = async (name) => {
     await p.waitForTimeout(200);
-    await p.screenshot({ path: "audit-6/" + name + ".png" });
+    await p.screenshot({ path: ".data/audit-6/" + name + ".png" });
   };
   const action = async (name) => {
     const [res] = await Promise.all([
@@ -69,6 +80,16 @@ try {
   await p.locator("form button").click();
   await p.getByText("Jami yozuvlar", { exact: false }).waitFor();
   await shot("panel");
+  const monitoringResponse = await p.request.get(api + "?lookup=monitor");
+  assert.equal(monitoringResponse.status(), 200);
+  const monitoring = await monitoringResponse.json();
+  assert.equal(monitoring.paused, true);
+  assert(monitoring.sources.length > 0);
+  assert(monitoring.sources.every((source) => !source.enabled && !source.auto));
+  assert.equal(monitoring.rows.length, 0);
+  await click("Avtomatik monitoring");
+  await p.locator("[data-monitor]").waitFor();
+  await shot("monitor");
   await click("Media kutubxonasi");
   await p.locator("input[type=file]").setInputFiles({
     name: "suv.png",
@@ -126,7 +147,7 @@ try {
   const publicPage = await browser.newPage();
   await publicPage.goto(url);
   await publicPage.getByText(title, { exact: true }).first().waitFor({ timeout: 4000 });
-  await publicPage.screenshot({ path: "audit-6/public.png" });
+  await publicPage.screenshot({ path: ".data/audit-6/public.png" });
   assert.equal((await fetch(base + media)).status, 200);
   await click("Tarjimalar");
   await click("EN");
@@ -311,4 +332,8 @@ try {
 } finally {
   await browser?.close();
   server.kill();
+  await new Promise((resolveWait) => setTimeout(resolveWait, 350));
+  for (const file of [path, path + "-shm", path + "-wal"]) {
+    try { unlinkSync(file); } catch (error) { if (error.code !== "ENOENT") throw error; }
+  }
 }

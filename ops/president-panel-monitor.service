@@ -1,0 +1,16 @@
+[Unit]
+Description=Collect official water reform updates for editor review
+After=network-online.target
+[Service]
+Type=oneshot
+User=president-panel
+WorkingDirectory=/srv/president-panel/current
+Environment=PRESIDENT_DB_PATH=/var/lib/president-panel/panel.sqlite
+ExecStartPre=/usr/bin/test -s /var/lib/president-panel/panel.sqlite
+ExecStart=/usr/bin/node scripts/monitor.mjs
+UMask=0077
+TimeoutStartSec=15min
+ReadWritePaths=/var/lib/president-panel
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true

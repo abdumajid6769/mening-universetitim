@@ -1,0 +1,1 @@
+-- Version marker: scripts/init-president-db.mjs applies the allowlisted public seed.

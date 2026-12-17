@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Pick<LayoutProps, "params">):
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: "meta" });
-  return { title: { default: t("siteName"), template: `%s | ${t("siteName")}` } };
+  return { icons: { icon: "/favicon.svg" }, title: { default: t("siteName"), template: `%s | ${t("siteName")}` } };
 }
 
 export default async function LocaleLayout({ children, params }: LayoutProps) {

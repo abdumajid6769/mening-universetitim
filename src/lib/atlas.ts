@@ -238,14 +238,20 @@ export function atlas(locale: Language): AtlasData {
   const bindings = accessPresidentDatabase((db) =>
     db
       .prepare(
-        `SELECT a.id,a.live FROM president_atlas a JOIN president_sources s ON s.url=json_extract(a.live,'$.source') AND s.archived=0 WHERE a.live IS NOT NULL AND s.verification='verified' AND s.checked_at IS NOT NULL`,
+        `SELECT a.id,a.live FROM president_atlas a LEFT JOIN president_sources s ON s.url=json_extract(a.live,'$.source') AND s.archived=0 WHERE a.live IS NOT NULL AND a.state!='archived' AND ((s.verification='verified' AND s.checked_at IS NOT NULL) OR (json_extract(a.live,'$.source')='' AND json_extract(a.live,'$.citation')<>'')) ORDER BY a.id`,
       )
       .all(),
   );
   for (const b of bindings) {
     const d = JSON.parse(String(b.live)) as AtlasFields;
     const area = regions.find((a) => a.id === d.area);
-    if (!area || !events.some((e) => e.id === d.event)) continue;
+    if (!area || (d.event && !events.some((e) => e.id === d.event))) continue;
+    if (!d.source) {
+      if (!d.issued || !URL.canParse(d.citation)) continue;
+      const url = new URL(d.citation);
+      if (url.protocol !== "https:" || url.username || url.password || url.port ||
+          !["api.siat.stat.uz","president.uz","gov.uz","www.president.uz"].includes(url.hostname)) continue;
+    }
     entries.push({
       id: String(b.id),
       event: d.event,
@@ -259,8 +265,9 @@ export function atlas(locale: Language): AtlasData {
       label: d[locale],
       unit: atlasUnit(d.unit, locale),
       method: d["method_" + locale],
-      source: d.source,
+      source: d.source || d.citation,
       checked: d.date,
+      issued: d.issued,
       value: d.value === "" ? null : +d.value,
       series: series(d.layer, d.uz, d.unit, d.method_uz),
       object: d.object,

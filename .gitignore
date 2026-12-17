@@ -9,3 +9,17 @@ next-env.d.ts
 *.log
 .npm-cache/
 .data/
+*.sqlite*
+*.db
+*.gcm
+*.pem
+*.key
+*.dpapi
+.env.*
+!.env.example
+DEFENCE*
+audit-*/
+/database/strategy-drafts.json
+/database/regional-series.json
+*.key.bin
+*.bak

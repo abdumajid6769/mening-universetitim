@@ -1,0 +1,28 @@
+[Unit]
+Description=Presidential water portal
+After=network.target
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+User=president-panel
+Group=president-panel
+WorkingDirectory=/srv/president-panel/current
+EnvironmentFile=/etc/president-panel/panel.env
+Environment=NODE_ENV=production
+ExecStartPre=/usr/bin/test -s /var/lib/president-panel/panel.sqlite
+ExecStartPre=/usr/bin/node scripts/init-president-db.mjs
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3847
+Restart=on-failure
+RestartSec=8
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/president-panel /srv/president-panel/current/.next/cache
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

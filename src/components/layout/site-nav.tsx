@@ -1,7 +1,7 @@
 "use client";
 
-import { domAnimation, LazyMotion, MotionConfig } from "framer-motion";
-import * as m from "framer-motion/m";
+import {watchText} from "@/lib/monitor-text"
+import {words} from "@/lib/strategy-text"
 import { Menu, Search, X } from "lucide-react";
 import {useLocale, useTranslations } from "next-intl";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
@@ -26,7 +26,7 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
   }
   const sectionLink = (section:Section) => item("/"+section,t(`${section}.title`));
   function group(title:string, links:readonly Section[]) {
-    if (onNavigate) return links.map(sectionLink);
+    if (onNavigate) return <>{item("/updates",watchText(lang).updates)}{links.map(sectionLink)}</>;
     return <li><details ref={menu} className="reference-menu"
       onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open=false;}}
       onKeyDown={e=>{
@@ -36,7 +36,7 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
         }
       }}>
       <summary>{title}</summary>
-      <ul>{links.map(sectionLink)}</ul>
+      <ul>{item("/updates",watchText(lang).updates)}{links.map(sectionLink)}</ul>
     </details></li>;
   }
   return (
@@ -44,6 +44,7 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
       <ul className="nav-links">
         {item("/",nav("home"))}
         {sectionLink("water-reforms")}
+        {item("/strategies",words(lang)("name"))}
         {item("/regions",lang==="uz"?"Xarita":lang==="ru"?"Карта":"Map")}
         {sectionGroups.evidence.map(sectionLink)}
         {group(nav("profile"),["biography","career","timeline"])}
@@ -84,13 +85,8 @@ export function SiteNav() {
       </Button>
       <div id={menuId} className="mobile-panel" hidden={!open}>
         {open && (
-          <LazyMotion features={domAnimation}>
-            <MotionConfig reducedMotion="user">
-              <m.div initial={{ y: -5 }} animate={{ y: 0 }} transition={{ duration: 0.16 }}>
-                <NavigationLinks onNavigate={() => setOpen(false)} />
-              </m.div>
-            </MotionConfig>
-          </LazyMotion>
+          <div className="panel-enter"><NavigationLinks onNavigate={() => setOpen(false)} />
+              </div>
         )}
       </div>
     </div>
